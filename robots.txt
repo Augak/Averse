@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://augak.github.io/Averse/sitemap.xml
