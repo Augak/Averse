@@ -27,3 +27,29 @@ footer{padding:28px 0}.footer-inner{display:flex;align-items:center;justify-cont
 .section-head p{max-width:350px;color:var(--muted);font-size:.92rem}
 .kicker{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 @media(max-width:850px){.section-head{display:block}.section-head p{margin-top:15px}}
+
+/* Flat, quiet interface */
+.brand-symbol,.mark,.initial,.product-icon{display:none!important}
+.nav-cta{border:0!important;padding:0!important}
+.menu{border:0!important;padding:8px 0!important;font:500 14px var(--sans)!important}
+.status{border:0!important;padding:0!important;font:500 13px var(--sans)!important;text-transform:none!important}
+.status.live,.status.paused,.status.prototype{color:var(--muted)!important}
+.dark-card,.card,.notice{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}
+.grid,.team-grid,.detail-list{border:0!important;gap:0!important}
+.grid .card,.team-grid .card,.detail{border:0!important;border-top:1px solid var(--line)!important;min-height:0!important;padding:25px 0!important}
+.principle{border-top:1px solid var(--line)!important}
+.hero-foot,.work-number{display:none!important}
+.eyebrow,.kicker,.crumb{font:500 13px/1.5 var(--sans)!important;letter-spacing:0!important;text-transform:none!important;color:var(--muted)!important}
+.links a,.text-link,.work-meta,.work-item a,.footer-inner,.footer-links,.role,.fine-print,.muted{font:400 14px/1.6 var(--sans)!important;letter-spacing:0!important}
+.work-item{grid-template-columns:1fr!important;padding:30px 0!important}
+.work-meta{gap:12px!important;text-transform:none!important}
+.hero h1{letter-spacing:-.07em!important}
+.hero-bottom .text-link:after,.text-link span{display:none!important}
+.work-item a{margin-right:24px!important}
+.footer-inner{font-size:14px!important}.footer-brand{font-size:18px!important}
+.contact-band{background:var(--panel)!important;color:var(--ink)!important}
+.contact-band .eyebrow,.contact-band p:not(.eyebrow){color:var(--muted)!important}
+.contact-band .btn{border-color:var(--line)!important;color:var(--ink)!important}
+.btn,.btn-primary,.btn-ghost{border:0!important;border-bottom:1px solid currentColor!important;background:transparent!important;border-radius:0!important;padding:8px 0!important;min-height:0!important;color:var(--accent)!important;font:500 15px/1.5 var(--sans)!important}
+.section{padding:90px 0!important}
+@media(max-width:850px){.section{padding:65px 0!important}.links{padding:20px 22px!important}.links a{font-size:16px!important}}
