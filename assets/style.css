@@ -183,3 +183,6 @@ label.chk{display:flex;gap:.6rem;align-items:flex-start;min-height:32px}label.ch
 .type>[aria-hidden]{display:inline-block;min-width:8ch;text-align:left;color:#ffb37a;border-right:3px solid #ffb37a;line-height:1;animation:blink 1s step-end infinite}
 @keyframes blink{50%{border-right-color:transparent}}
 @media(prefers-reduced-motion:reduce){.type>[aria-hidden]{animation:none;border:0;min-width:0}}
+
+/* Averse hosting and package prices */
+.service-jump{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;margin:1rem 0 2rem}.service-jump a{font-weight:700;color:var(--navy);text-decoration-thickness:1px;text-underline-offset:.2em}.service-jump a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}.price-value{font-size:1.7rem;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}.price-value small{font-size:.9rem;font-weight:400;color:var(--text)}#service-catalog [id],#website-packages,#hosting-plans{scroll-margin-top:6rem}
