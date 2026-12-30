@@ -1,1 +1,38 @@
-(()=>{const $=(s,r=document)=>r.querySelector(s);const menu=$('.menu'),links=$('.links');if(menu&&links){menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'Close':'Menu'});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Menu'}))}document.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());})();
+(() => {
+  const menu = document.querySelector('.menu');
+  const links = document.querySelector('.links');
+
+  if (menu && links) {
+    const setMenu = (open) => {
+      links.classList.toggle('open', open);
+      menu.setAttribute('aria-expanded', String(open));
+      menu.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      menu.textContent = open ? 'Close' : 'Menu';
+    };
+
+    menu.addEventListener('click', () => {
+      setMenu(menu.getAttribute('aria-expanded') !== 'true');
+    });
+    links.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenu(false));
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        menu.focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (menu.getAttribute('aria-expanded') === 'true' && !links.contains(event.target) && !menu.contains(event.target)) {
+        setMenu(false);
+      }
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900 && menu.getAttribute('aria-expanded') === 'true') setMenu(false);
+    });
+  }
+
+  document.querySelectorAll('[data-year]').forEach((element) => {
+    element.textContent = new Date().getFullYear();
+  });
+})();
