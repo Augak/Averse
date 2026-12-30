@@ -62,8 +62,16 @@
   const footerLinks = document.querySelector('footer .footer-links');
   const privacy = footerLinks?.querySelector('a[href$="privacy.html"]');
   if (!footerLinks || !privacy || footerLinks.querySelector('a[href$="sitemap.html"]')) return;
+
+  // Resolve the site root from the shared script URL. This works for both
+  // root pages and nested routes such as /founders/ and /products/.
+  const script = document.querySelector('script[src*="assets/js/main.js"]');
+  if (!script) return;
+  const scriptUrl = new URL(script.getAttribute('src'), window.location.href);
+  const siteRoot = new URL('../../', scriptUrl);
   const link = document.createElement('a');
-  link.href = '../sitemap.html';
+  link.href = new URL('sitemap.html', siteRoot).href;
   link.textContent = 'Sitemap';
+  link.setAttribute('aria-label', 'HTML sitemap');
   privacy.insertAdjacentElement('afterend', link);
 })();
