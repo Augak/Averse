@@ -1,23 +1,18 @@
-/* Founder profiles: a clear, responsive editorial header. */
-main:has(.founder-brand-block) .head{padding:0;border-bottom:1px solid var(--line);background:var(--cream);color:var(--navy)}
-main:has(.founder-brand-block) .head>.wrap{box-sizing:border-box;display:grid;grid-template-columns:minmax(170px,250px) minmax(0,1fr);grid-template-areas:"crumb crumb" "brand role" "brand title" "brand lead";column-gap:clamp(2rem,6vw,5.5rem);align-items:center;max-width:1120px;min-height:390px;padding:2rem 1.5rem 3rem}
-main:has(.founder-brand-block) .head .crumbs{grid-area:crumb;margin:0 0 1rem;color:#596878;font-size:.9rem}
+/* Founder profile headers: the supplied Averse artwork is the only banner. */
+main:has(.founder-brand-block) .head{padding:0;border-bottom:1px solid var(--line);background:#fff!important;background-image:none!important;color:var(--navy)}
+main:has(.founder-brand-block) .head::before,main:has(.founder-brand-block) .head::after,main:has(.founder-brand-block) .founder-brand-banner::before{content:none!important;display:none!important;background:none!important}
+main:has(.founder-brand-block) .head>.wrap{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"crumb" "role" "title" "lead" "brand";align-items:start;gap:.55rem;max-width:1120px;min-height:0;padding:1.5rem 1.5rem 2.5rem}
+main:has(.founder-brand-block) .head .crumbs{grid-area:crumb;margin:0 0 .5rem;color:#596878;font-size:.9rem}
 main:has(.founder-brand-block) .head .crumbs a{color:inherit;text-decoration:underline;text-underline-offset:.18em}
-main:has(.founder-brand-block) .head .badge{grid-area:role;justify-self:start;margin:0 0 .65rem;padding:0;color:#536171;background:none;border:0;border-radius:0;font-size:.95rem;font-weight:650;line-height:1.4}
-main:has(.founder-brand-block) .head h1{grid-area:title;max-width:18ch;margin:0;color:#13233a;font-size:clamp(2.35rem,5vw,4.2rem);line-height:1.03;letter-spacing:-.04em}
+main:has(.founder-brand-block) .head .badge{grid-area:role;justify-self:start;margin:0;padding:0;color:#536171;background:none;border:0;border-radius:0;font-size:.95rem;font-weight:650;line-height:1.4}
+main:has(.founder-brand-block) .head h1{grid-area:title;max-width:100%;margin:0;color:#13233a!important;font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.06;letter-spacing:-.035em}
 main:has(.founder-brand-block) .head h1 b{display:block;margin-top:.18em;color:var(--orange,#d26a3a);font-size:.58em;font-weight:600;letter-spacing:-.02em}
-main:has(.founder-brand-block) .head .lead{grid-area:lead;max-width:42rem;margin:.8rem 0 0;color:#465668;font-size:1.08rem;line-height:1.55}
-main:has(.founder-brand-block) .founder-brand-block{grid-area:brand;width:100%;margin:1.5rem 0 0}
-main:has(.founder-brand-block) .founder-brand-banner{position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:220px;overflow:hidden;padding:1.25rem;background:#172b4d;border:1px solid rgba(255,255,255,.18);border-radius:2px}
-main:has(.founder-brand-block) .founder-brand-banner:before{position:absolute;inset:0;content:"";background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
-main:has(.founder-brand-block) .founder-brand-banner img{position:relative;z-index:1;display:block;width:min(145px,68%);height:auto}
-main:has(.founder-brand-block) .founder-brand-portrait{position:relative;display:flex;justify-content:flex-end;margin:-4.1rem 1.1rem 0 0}
-main:has(.founder-brand-block) .founder-brand-portrait .portrait.face{box-sizing:border-box;width:132px;height:132px;margin:0;border:5px solid var(--cream);border-radius:50%;background:#e9eef2;object-fit:cover;object-position:center}
+main:has(.founder-brand-block) .head .lead{grid-area:lead;max-width:48rem;margin:.15rem 0 .75rem;color:#465668!important;font-size:1.05rem;line-height:1.55}
+main:has(.founder-brand-block) .founder-brand-block{grid-area:brand;width:100%;max-width:100%;margin:.25rem 0 0}
+main:has(.founder-brand-block) .founder-brand-banner{display:block;position:static;box-sizing:border-box;width:100%;height:auto!important;min-height:0;overflow:hidden;padding:0!important;background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important}
+main:has(.founder-brand-block) .founder-brand-banner img{position:static;z-index:auto;display:block;width:100%!important;max-width:none!important;height:auto!important;object-fit:contain}
+main:has(.founder-brand-block) .founder-brand-portrait{position:relative;display:flex;justify-content:center;margin:-2.75rem 0 0}
+main:has(.founder-brand-block) .founder-brand-portrait .portrait.face{box-sizing:border-box;width:112px;height:112px;margin:0;border:5px solid #fff;border-radius:50%;background:#e9eef2;object-fit:cover;object-position:center}
 main:has(.founder-brand-block) .head a:focus-visible{outline:3px solid var(--orange,#d26a3a);outline-offset:3px}
-[data-theme=dark] main:has(.founder-brand-block) .head{background:#101b2d;color:#eef2fa;border-color:#34445d}
-[data-theme=dark] main:has(.founder-brand-block) .head .crumbs,[data-theme=dark] main:has(.founder-brand-block) .head .badge{color:#c3cedb}
-[data-theme=dark] main:has(.founder-brand-block) .head h1{color:#f2f5fa}
-[data-theme=dark] main:has(.founder-brand-block) .head .lead{color:#d1d9e5}
-[data-theme=dark] main:has(.founder-brand-block) .founder-brand-portrait .portrait.face{border-color:#101b2d}
-@media(max-width:720px){main:has(.founder-brand-block) .head>.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"crumb" "brand" "role" "title" "lead";gap:.5rem;min-height:0;padding:1rem 1rem 2.25rem}main:has(.founder-brand-block) .head .crumbs{margin-bottom:.35rem}main:has(.founder-brand-block) .founder-brand-block{width:min(100%,420px);margin:0 auto .4rem}main:has(.founder-brand-block) .founder-brand-banner{height:155px}main:has(.founder-brand-block) .founder-brand-portrait{justify-content:center;margin:-3rem 0 0}main:has(.founder-brand-block) .founder-brand-portrait .portrait.face{width:96px;height:96px;border-width:4px}main:has(.founder-brand-block) .head .badge{margin:.2rem 0 0}main:has(.founder-brand-block) .head h1{max-width:100%;font-size:clamp(2.1rem,9vw,3.2rem)}main:has(.founder-brand-block) .head .lead{margin:.25rem 0 0;font-size:1rem}}
+@media(max-width:720px){main:has(.founder-brand-block) .head>.wrap{padding:1rem 1rem 2rem;gap:.4rem}main:has(.founder-brand-block) .founder-brand-block{margin:.35rem 0 0}main:has(.founder-brand-block) .founder-brand-portrait{margin:-2.1rem 0 0}main:has(.founder-brand-block) .founder-brand-portrait .portrait.face{width:88px;height:88px;border-width:4px}}
 @media(prefers-reduced-motion:reduce){main:has(.founder-brand-block) .head *{scroll-behavior:auto}}
