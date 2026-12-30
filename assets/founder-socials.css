@@ -1,3 +1,4 @@
+@import url("founder-profile.css");
 /* Founder cards and their profile links */
 .founder-team{background:var(--cream)}
 .members .founder-card{min-height:100%;padding:1.75rem 1.5rem 1.5rem;border:1px solid var(--line);border-radius:6px;background:#fff}

@@ -1,48 +1,23 @@
-/* Founder profile pages: editorial, responsive header treatment. */
-.founder-profile-page { color: #13233a; }
-.founder-profile-page .founder-profile-hero { padding: 1.25rem 0 2.75rem; background: #fff; }
-.founder-profile-page .founder-hero-inner { max-width: 1200px; }
-.founder-profile-page .profile-crumbs { margin: 0 0 1rem; color: #536171; font-size: .9rem; }
-.founder-profile-page .profile-crumbs a { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
-.founder-profile-page .profile-crumbs span { padding: 0 .45rem; color: #8792a0; }
-.founder-profile-page .profile-banner { position: relative; min-height: clamp(175px, 24vw, 270px); overflow: hidden; display: flex; align-items: center; justify-content: flex-end; padding: clamp(1.25rem, 4vw, 3rem); background-color: #142c4e; }
-.founder-profile-page .profile-banner::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.075) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.075) 1px, transparent 1px); background-size: 34px 34px; mask-image: linear-gradient(90deg, transparent 3%, #000 90%); pointer-events: none; }
-.founder-profile-page .profile-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,44,78,.04), rgba(20,44,78,.32)); pointer-events: none; }
-.founder-profile-page .profile-banner-logo { position: relative; z-index: 1; display: block; width: min(137px, 24vw); height: auto; }
-.founder-profile-page .profile-summary { position: relative; display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; gap: 1.5rem; align-items: center; margin-top: -3.8rem; }
-.founder-profile-page .profile-avatar { position: relative; z-index: 2; width: 132px; height: 132px; overflow: hidden; border: 5px solid #fff; border-radius: 50%; background: #e9eef2; }
-.founder-profile-page .profile-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.founder-profile-page .profile-copy { min-width: 0; padding-top: 3.9rem; }
-.founder-profile-page .profile-role { margin: 0 0 .35rem; color: #536171; font-size: .95rem; font-weight: 600; }
-.founder-profile-page .profile-copy h1 { margin: 0; color: #13233a; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.06; letter-spacing: -.035em; }
-.founder-profile-page .profile-copy h1 b { font-size: .55em; font-weight: 500; letter-spacing: -.015em; }
-.founder-profile-page .profile-lead { max-width: 42rem; margin: .75rem 0 1rem; color: #465668; font-size: 1.05rem; line-height: 1.55; }
-.founder-profile-page .profile-socials { display: flex; align-items: center; gap: .55rem; }
-.founder-profile-page .profile-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: .7rem; padding-top: 3.9rem; }
-.founder-profile-page .profile-action { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: .68rem 1rem; border: 1px solid #152b49; color: #152b49; font-size: .95rem; font-weight: 600; line-height: 1.2; text-decoration: none; transition: background-color .18s ease, color .18s ease; }
-.founder-profile-page .profile-action.primary { background: #152b49; color: #fff; }
-.founder-profile-page .profile-action:hover { background: #e8edf2; color: #13233a; }
-.founder-profile-page .profile-action.primary:hover { background: #213e63; color: #fff; }
-.founder-profile-page .profile-action:focus-visible { outline: 3px solid #d26a3a; outline-offset: 3px; }
-.founder-profile-page > section { scroll-margin-top: 1rem; }
-@media (max-width: 760px) {
- .founder-profile-page .founder-profile-hero { padding: .75rem 0 2rem; }
- .founder-profile-page .profile-banner { min-height: 180px; }
- .founder-profile-page .profile-summary { grid-template-columns: 94px minmax(0, 1fr); gap: .85rem 1rem; margin-top: -2.8rem; }
- .founder-profile-page .profile-avatar { width: 94px; height: 94px; border-width: 4px; }
- .founder-profile-page .profile-copy { padding-top: 2.9rem; }
- .founder-profile-page .profile-copy h1 { font-size: clamp(1.8rem, 8vw, 2.5rem); }
- .founder-profile-page .profile-lead { font-size: 1rem; }
- .founder-profile-page .profile-actions { grid-column: 1 / -1; justify-content: flex-start; padding-top: .25rem; }
-}
-@media (max-width: 430px) {
- .founder-profile-page .profile-summary { grid-template-columns: 74px minmax(0, 1fr); gap: .75rem; }
- .founder-profile-page .profile-avatar { width: 74px; height: 74px; }
- .founder-profile-page .profile-copy { padding-top: 2.65rem; }
- .founder-profile-page .profile-copy h1 { font-size: 1.75rem; }
- .founder-profile-page .profile-copy h1 b { display: block; margin-top: .3rem; }
- .founder-profile-page .profile-socials { gap: .35rem; }
-}
-@media (prefers-reduced-motion: reduce) {
- .founder-profile-page .profile-action { transition: none; }
-}
+/* Founder profiles: a clear, responsive editorial header. */
+main:has(.founder-brand-block) .head{padding:0;border-bottom:1px solid var(--line);background:var(--cream);color:var(--navy)}
+main:has(.founder-brand-block) .head>.wrap{box-sizing:border-box;display:grid;grid-template-columns:minmax(170px,250px) minmax(0,1fr);grid-template-areas:"crumb crumb" "brand role" "brand title" "brand lead";column-gap:clamp(2rem,6vw,5.5rem);align-items:center;max-width:1120px;min-height:390px;padding:2rem 1.5rem 3rem}
+main:has(.founder-brand-block) .head .crumbs{grid-area:crumb;margin:0 0 1rem;color:#596878;font-size:.9rem}
+main:has(.founder-brand-block) .head .crumbs a{color:inherit;text-decoration:underline;text-underline-offset:.18em}
+main:has(.founder-brand-block) .head .badge{grid-area:role;justify-self:start;margin:0 0 .65rem;padding:0;color:#536171;background:none;border:0;border-radius:0;font-size:.95rem;font-weight:650;line-height:1.4}
+main:has(.founder-brand-block) .head h1{grid-area:title;max-width:18ch;margin:0;color:#13233a;font-size:clamp(2.35rem,5vw,4.2rem);line-height:1.03;letter-spacing:-.04em}
+main:has(.founder-brand-block) .head h1 b{display:block;margin-top:.18em;color:var(--orange,#d26a3a);font-size:.58em;font-weight:600;letter-spacing:-.02em}
+main:has(.founder-brand-block) .head .lead{grid-area:lead;max-width:42rem;margin:.8rem 0 0;color:#465668;font-size:1.08rem;line-height:1.55}
+main:has(.founder-brand-block) .founder-brand-block{grid-area:brand;width:100%;margin:1.5rem 0 0}
+main:has(.founder-brand-block) .founder-brand-banner{position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:220px;overflow:hidden;padding:1.25rem;background:#172b4d;border:1px solid rgba(255,255,255,.18);border-radius:2px}
+main:has(.founder-brand-block) .founder-brand-banner:before{position:absolute;inset:0;content:"";background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+main:has(.founder-brand-block) .founder-brand-banner img{position:relative;z-index:1;display:block;width:min(145px,68%);height:auto}
+main:has(.founder-brand-block) .founder-brand-portrait{position:relative;display:flex;justify-content:flex-end;margin:-4.1rem 1.1rem 0 0}
+main:has(.founder-brand-block) .founder-brand-portrait .portrait.face{box-sizing:border-box;width:132px;height:132px;margin:0;border:5px solid var(--cream);border-radius:50%;background:#e9eef2;object-fit:cover;object-position:center}
+main:has(.founder-brand-block) .head a:focus-visible{outline:3px solid var(--orange,#d26a3a);outline-offset:3px}
+[data-theme=dark] main:has(.founder-brand-block) .head{background:#101b2d;color:#eef2fa;border-color:#34445d}
+[data-theme=dark] main:has(.founder-brand-block) .head .crumbs,[data-theme=dark] main:has(.founder-brand-block) .head .badge{color:#c3cedb}
+[data-theme=dark] main:has(.founder-brand-block) .head h1{color:#f2f5fa}
+[data-theme=dark] main:has(.founder-brand-block) .head .lead{color:#d1d9e5}
+[data-theme=dark] main:has(.founder-brand-block) .founder-brand-portrait .portrait.face{border-color:#101b2d}
+@media(max-width:720px){main:has(.founder-brand-block) .head>.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"crumb" "brand" "role" "title" "lead";gap:.5rem;min-height:0;padding:1rem 1rem 2.25rem}main:has(.founder-brand-block) .head .crumbs{margin-bottom:.35rem}main:has(.founder-brand-block) .founder-brand-block{width:min(100%,420px);margin:0 auto .4rem}main:has(.founder-brand-block) .founder-brand-banner{height:155px}main:has(.founder-brand-block) .founder-brand-portrait{justify-content:center;margin:-3rem 0 0}main:has(.founder-brand-block) .founder-brand-portrait .portrait.face{width:96px;height:96px;border-width:4px}main:has(.founder-brand-block) .head .badge{margin:.2rem 0 0}main:has(.founder-brand-block) .head h1{max-width:100%;font-size:clamp(2.1rem,9vw,3.2rem)}main:has(.founder-brand-block) .head .lead{margin:.25rem 0 0;font-size:1rem}}
+@media(prefers-reduced-motion:reduce){main:has(.founder-brand-block) .head *{scroll-behavior:auto}}
