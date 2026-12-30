@@ -182,3 +182,13 @@ label.chk{display:flex;gap:.6rem;align-items:flex-start;min-height:32px}label.ch
 
 /* Averse hosting and package prices */
 .service-jump{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;margin:1rem 0 2rem}.service-jump a{font-weight:700;color:var(--navy);text-decoration-thickness:1px;text-underline-offset:.2em}.service-jump a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}.price-value{font-size:1.7rem;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}.price-value small{font-size:.9rem;font-weight:400;color:var(--text)}#service-catalog [id],#website-packages,#hosting-plans{scroll-margin-top:6rem}
+/* Accessible, seamless product marquee */
+.strip .mq{overflow:hidden}
+.strip .mq-row{width:max-content;flex-wrap:nowrap;justify-content:flex-start;animation:product-marquee 42s linear infinite}
+.strip .mq-row a[aria-hidden="true"]{display:inline-flex}
+.strip .mq:hover .mq-row,.strip .mq:focus-within .mq-row{animation-play-state:paused}
+@keyframes product-marquee{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){
+ .strip .mq-row{animation:none;transform:none;will-change:auto;flex-wrap:wrap;justify-content:center;width:auto}
+ .strip .mq-row a[aria-hidden="true"]{display:none}
+}
