@@ -207,3 +207,6 @@ label.chk{display:flex;gap:.6rem;align-items:flex-start;min-height:32px}label.ch
 [data-theme=dark] .price-value small{color:#d3dbea}
 [data-theme=dark] .price-value{color:#fff!important}
 [data-theme=dark] .price-value small{color:#d3dbea}
+/* Dark-mode pricing section links need a readable surface. */
+[data-theme=dark] .service-jump a{background:#17233b;color:#eef2fa!important;border:1px solid #8b9ac0;border-radius:4px;padding:.65rem 1rem;text-decoration:none}
+[data-theme=dark] .service-jump a:hover{background:#243657;color:#fff!important;text-decoration:underline}
