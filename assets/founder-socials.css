@@ -18,3 +18,23 @@
 
 /* Use the founder-supplied photo for Kastine throughout the site. */
 img[src$="/kastine.jpg"]{content:url("img/kastine-upload-photo.svg")}
+
+
+/* Keep each founder's social row inside its own card on every breakpoint.
+   Use a div rather than the site-wide navigation element so mobile menu
+   positioning and visibility rules can never affect these links. */
+.members{align-items:stretch}
+.members .founder-card{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;height:100%;gap:0}
+.founder-card .founder-portrait{display:block;flex:0 0 auto}
+.founder-card h2,.founder-card .kind,.founder-card>p:not(.kind){width:100%;text-align:center}
+.founder-card>p:not(.kind){max-width:34ch;margin:0 auto 1rem}
+.founder-card .founder-profile{align-self:center;margin-top:auto;padding-top:.35rem}
+.founder-card .founder-socials{position:static;inset:auto;display:flex;flex:0 0 auto;flex-direction:row;align-items:center;justify-content:center;flex-wrap:wrap;width:100%;max-width:100%;height:auto;max-height:none;overflow:visible;margin:1.15rem 0 0;padding:1rem 0 0;background:transparent;border:0;border-top:1px solid var(--line);gap:.5rem}
+.founder-card .founder-socials a{position:static;flex:0 0 42px;width:42px;height:42px;margin:0;padding:0}
+@media(max-width:900px){
+  .members{grid-template-columns:minmax(0,1fr);align-items:stretch}
+  .members .founder-card{width:100%;min-height:0;padding:1.75rem 1.25rem}
+}
+@media(min-width:901px){
+  .members .founder-card{min-height:100%}
+}
