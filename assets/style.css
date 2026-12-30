@@ -202,3 +202,8 @@ label.chk{display:flex;gap:.6rem;align-items:flex-start;min-height:32px}label.ch
 .top a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .hero-bg::after{background:linear-gradient(90deg,rgb(14 34 64/.88) 35%,rgb(14 34 64/.76))}
 @media(max-width:900px){.hero-bg::after{background:rgb(14 34 64/.88)}}
+
+[data-theme=dark] .price-value{color:#fff!important}
+[data-theme=dark] .price-value small{color:#d3dbea}
+[data-theme=dark] .price-value{color:#fff!important}
+[data-theme=dark] .price-value small{color:#d3dbea}
