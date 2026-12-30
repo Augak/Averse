@@ -117,6 +117,76 @@ if (apply) apply.addEventListener('submit', e => {
   const out = document.getElementById('apply-out'); out.hidden = false; out.scrollIntoView({block: 'nearest'});
 });
 
+// Progressive scroll reveals: only non-interactive headings and introductory copy are animated.
+// Nothing is hidden until JavaScript and IntersectionObserver are both available.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const revealStyle = document.createElement('style');
+  revealStyle.dataset.averseReveal = '';
+  revealStyle.textContent = `
+    [data-averse-reveal] { opacity: 0; transform: translate3d(var(--averse-x, 0), var(--averse-y, 0), 0); transition: opacity 460ms ease-out, transform 460ms cubic-bezier(.2,.7,.2,1); }
+    [data-averse-reveal].is-visible { opacity: 1; transform: translate3d(0,0,0); }
+    @media (prefers-reduced-motion: reduce) { [data-averse-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; } }
+  `;
+  const targets = [...document.querySelectorAll('main > section:not(.hero) h2, main > section:not(.hero) p.intro')]
+    .filter(el => !el.querySelector('a,button,input,select,textarea,[tabindex]'));
+  if (!targets.length) return;
+  let observer;
+  try {
+    observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    }), { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+    document.head.append(revealStyle);
+    targets.forEach((el, index) => {
+      const direction = index % 3;
+      el.style.setProperty('--averse-x', direction === 0 ? '-18px' : direction === 1 ? '18px' : '0');
+      el.style.setProperty('--averse-y', direction === 2 ? '-14px' : '0');
+      el.style.transitionDelay = `${Math.min(index % 3 * 45, 90)}ms`;
+      el.dataset.averseReveal = '';
+      observer.observe(el);
+    });
+  } catch {
+    observer?.disconnect();
+    targets.forEach(el => { delete el.dataset.averseReveal; el.classList.remove('is-visible'); el.style.removeProperty('--averse-x'); el.style.removeProperty('--averse-y'); el.style.removeProperty('transition-delay'); });
+    revealStyle.remove();
+  }
+})();
+
+// Show the existing back-to-top link only after the hero has left the viewport.
+(() => {
+  const top = document.querySelector('.top-fab'), hero = document.querySelector('.hero');
+  if (!top || !hero) return;
+  top.hidden = true;
+  top.style.display = 'none';
+  top.setAttribute('aria-hidden', 'true');
+  top.tabIndex = -1;
+  const sync = () => {
+    const shouldShow = hero.getBoundingClientRect().bottom <= 0 || document.activeElement === top;
+    top.hidden = !shouldShow;
+    top.style.display = shouldShow ? '' : 'none';
+    top.setAttribute('aria-hidden', String(!shouldShow));
+    top.tabIndex = shouldShow ? 0 : -1;
+  };
+  addEventListener('scroll', sync, { passive: true });
+  addEventListener('resize', sync, { passive: true });
+  top.addEventListener('blur', sync);
+  sync();
+})();
+
+// Keep the homepage loader name stable while its percentage counter runs.
+(() => {
+  const loader = document.querySelector('.loader'), label = loader?.querySelector('.box span');
+  if (!label || !('MutationObserver' in window)) return;
+  const keepName = new MutationObserver(() => { if (label.textContent !== 'Averse') label.textContent = 'Averse'; });
+  keepName.observe(label, { childList: true, characterData: true, subtree: true });
+  const removalWatch = new MutationObserver(() => {
+    if (!loader.isConnected) { keepName.disconnect(); removalWatch.disconnect(); }
+  });
+  removalWatch.observe(loader.parentNode, { childList: true });
+})();
+
 // On phones the floating buttons would sit on top of form fields, so they step aside while a form is on screen.
 const forms = document.querySelectorAll('#apply-form, #inquiry');
 if (forms.length && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(en => document.body.classList.toggle('in-form', en.isIntersecting))).observe(forms[0]);
