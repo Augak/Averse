@@ -35,3 +35,15 @@ footer{padding:43px 0 28px;background:var(--navy);color:#e8edf5}.footer-top{disp
 @media(max-width:900px){.industry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.industry-grid{grid-template-columns:1fr;gap:18px}.industry-copy{padding:20px}.industry-copy>p:not(.industry-kicker){min-height:0}.industry-image{aspect-ratio:16/9}}
 @media(prefers-reduced-motion:reduce){.industry-card,.industry-image img{opacity:1;transform:none;transition:none}.industry-card:hover{box-shadow:none}}
+
+
+/* Footer motion backdrop: keep media behind content and respect reading contrast. */
+footer.averse-footer{position:relative;isolation:isolate;overflow:hidden;overflow:clip;background:#071a31}
+footer.averse-footer>.footer-video,footer.averse-footer>.footer-shade{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+footer.averse-footer>.footer-video{z-index:-2}
+footer.averse-footer>.footer-video video{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%;opacity:.42}
+footer.averse-footer>.footer-shade{z-index:-1;background:linear-gradient(110deg,rgba(4,16,34,.84),rgba(5,22,43,.78) 52%,rgba(4,16,34,.88))}
+footer.averse-footer>:not(.footer-video):not(.footer-shade){position:relative;z-index:0}
+footer.averse-footer a{overflow-wrap:anywhere}
+@media(max-width:700px){footer.averse-footer>.footer-video video{opacity:.28}}
+@media(prefers-reduced-motion:reduce),(prefers-reduced-data:reduce){footer.averse-footer>.footer-video{display:none}}
