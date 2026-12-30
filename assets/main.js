@@ -140,7 +140,7 @@ if (apply) apply.addEventListener('submit', e => {
     document.head.append(revealStyle);
     targets.forEach((el, index) => {
       const direction = index % 3;
-      el.style.setProperty('--averse-x', direction === 0 ? '-18px' : direction === 1 ? '18px' : '0');
+      el.style.setProperty('--averse-x', direction === 0 ? '-12px' : direction === 1 ? '12px' : '0');
       el.style.setProperty('--averse-y', direction === 2 ? '-14px' : '0');
       el.style.transitionDelay = `${Math.min(index % 3 * 45, 90)}ms`;
       el.dataset.averseReveal = '';

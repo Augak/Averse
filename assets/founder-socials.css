@@ -1,20 +1,26 @@
 @import url("founder-profile.css");
 /* Founder cards and their profile links */
 .founder-team{background:var(--cream)}
-.members .founder-card{min-height:100%;padding:1.75rem 1.5rem 1.5rem;border:1px solid var(--line);border-radius:6px;background:#fff}
+.members .founder-card{display:flex;flex-direction:column;align-items:center;box-sizing:border-box;min-width:0;min-height:100%;padding:1.75rem 1.5rem 1.5rem;border:1px solid var(--line);border-radius:6px;background:#fff;text-align:center}
 .founder-portrait{width:7.25rem;height:7.25rem;aspect-ratio:1;margin:0 auto 1.1rem;border:1px solid var(--line);border-radius:50%;object-fit:cover;object-position:center;background:var(--cream)}
 .founder-card h2{margin:0 0 .4rem;font-size:1.55rem}
 .founder-card .kind{min-height:3rem;margin:0 0 .7rem;line-height:1.45}
 .founder-card>p:not(.kind){max-width:30ch;margin:0 0 1rem}
 .founder-profile{display:inline-flex;align-items:center;gap:.35rem;margin-top:auto;color:var(--navy);font-weight:700;text-decoration:none}
 .founder-profile:hover{text-decoration:underline}
-.founder-socials{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem;width:100%;margin:1.2rem 0 0;padding-top:1rem;border-top:1px solid var(--line)}
-.founder-socials a{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;color:var(--navy);text-decoration:none;transition:background-color .15s ease,color .15s ease}
-.founder-socials a:hover{background:var(--navy);color:#fff}.founder-socials a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-.founder-socials svg{width:18px;height:18px;fill:currentColor;display:block}
+.founder-socials{position:static;display:flex;align-self:stretch;flex-wrap:wrap;align-items:center;justify-content:center;gap:.55rem;width:100%;max-width:100%;box-sizing:border-box;max-height:none;margin:1.2rem 0 0;padding:1rem .25rem 0;overflow:visible;background:transparent;border-top:1px solid var(--line);border-bottom:0}
+.founder-socials a{display:inline-flex;flex:0 0 44px;align-items:center;justify-content:center;width:44px;height:44px;box-sizing:border-box;padding:0;line-height:1;border:2px solid var(--navy);border-radius:50%;background:var(--peach);color:var(--navy);text-decoration:none;animation:founder-social-drop 680ms cubic-bezier(.2,.8,.25,1.1) both;animation-delay:calc(var(--social-order,0)*70ms);transition:background-color .16s ease,color .16s ease,border-color .16s ease}
+.founder-socials a:nth-child(1){--social-order:0}.founder-socials a:nth-child(2){--social-order:1}.founder-socials a:nth-child(3){--social-order:2}.founder-socials a:nth-child(4){--social-order:3}.founder-socials a:nth-child(5){--social-order:4}
+.founder-socials a:hover,.founder-socials a:focus-visible{background:var(--navy);color:var(--peach);border-color:var(--navy)}
+.founder-socials a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.founder-socials svg{width:20px;height:20px;fill:currentColor;display:block}
+@keyframes founder-social-drop{0%{opacity:0;transform:translateY(-18px)}70%{opacity:1;transform:translateY(3px)}100%{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion: reduce){.founder-socials a{animation:none;transition:none}}
 [data-theme=dark] .members .founder-card{background:#17233b}
-[data-theme=dark] .founder-profile,[data-theme=dark] .founder-socials a{color:#eef2fa}
-[data-theme=dark] .founder-socials a:hover{background:#eef2fa;color:#17233b}
+[data-theme=dark] .founder-profile{color:#eef2fa}
+[data-theme=dark] .founder-socials a{background:var(--peach);border-color:var(--peach);color:var(--navy)}
+[data-theme=dark] .founder-socials a:hover,[data-theme=dark] .founder-socials a:focus-visible{background:var(--navy);border-color:var(--peach);color:var(--peach)}
+[data-theme=dark] .founder-socials a:focus-visible{outline-color:var(--peach)}
 
 /* Use the founder-supplied photo for Kastine throughout the site. */
 img[src$="/kastine.jpg"]{content:url("img/kastine-upload-photo.svg")}
