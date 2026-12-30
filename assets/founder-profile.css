@@ -1,0 +1,48 @@
+/* Founder profile pages: editorial, responsive header treatment. */
+.founder-profile-page { color: #13233a; }
+.founder-profile-page .founder-profile-hero { padding: 1.25rem 0 2.75rem; background: #fff; }
+.founder-profile-page .founder-hero-inner { max-width: 1200px; }
+.founder-profile-page .profile-crumbs { margin: 0 0 1rem; color: #536171; font-size: .9rem; }
+.founder-profile-page .profile-crumbs a { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
+.founder-profile-page .profile-crumbs span { padding: 0 .45rem; color: #8792a0; }
+.founder-profile-page .profile-banner { position: relative; min-height: clamp(175px, 24vw, 270px); overflow: hidden; display: flex; align-items: center; justify-content: flex-end; padding: clamp(1.25rem, 4vw, 3rem); background-color: #142c4e; }
+.founder-profile-page .profile-banner::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.075) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.075) 1px, transparent 1px); background-size: 34px 34px; mask-image: linear-gradient(90deg, transparent 3%, #000 90%); pointer-events: none; }
+.founder-profile-page .profile-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,44,78,.04), rgba(20,44,78,.32)); pointer-events: none; }
+.founder-profile-page .profile-banner-logo { position: relative; z-index: 1; display: block; width: min(137px, 24vw); height: auto; }
+.founder-profile-page .profile-summary { position: relative; display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; gap: 1.5rem; align-items: center; margin-top: -3.8rem; }
+.founder-profile-page .profile-avatar { position: relative; z-index: 2; width: 132px; height: 132px; overflow: hidden; border: 5px solid #fff; border-radius: 50%; background: #e9eef2; }
+.founder-profile-page .profile-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.founder-profile-page .profile-copy { min-width: 0; padding-top: 3.9rem; }
+.founder-profile-page .profile-role { margin: 0 0 .35rem; color: #536171; font-size: .95rem; font-weight: 600; }
+.founder-profile-page .profile-copy h1 { margin: 0; color: #13233a; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.06; letter-spacing: -.035em; }
+.founder-profile-page .profile-copy h1 b { font-size: .55em; font-weight: 500; letter-spacing: -.015em; }
+.founder-profile-page .profile-lead { max-width: 42rem; margin: .75rem 0 1rem; color: #465668; font-size: 1.05rem; line-height: 1.55; }
+.founder-profile-page .profile-socials { display: flex; align-items: center; gap: .55rem; }
+.founder-profile-page .profile-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: .7rem; padding-top: 3.9rem; }
+.founder-profile-page .profile-action { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: .68rem 1rem; border: 1px solid #152b49; color: #152b49; font-size: .95rem; font-weight: 600; line-height: 1.2; text-decoration: none; transition: background-color .18s ease, color .18s ease; }
+.founder-profile-page .profile-action.primary { background: #152b49; color: #fff; }
+.founder-profile-page .profile-action:hover { background: #e8edf2; color: #13233a; }
+.founder-profile-page .profile-action.primary:hover { background: #213e63; color: #fff; }
+.founder-profile-page .profile-action:focus-visible { outline: 3px solid #d26a3a; outline-offset: 3px; }
+.founder-profile-page > section { scroll-margin-top: 1rem; }
+@media (max-width: 760px) {
+ .founder-profile-page .founder-profile-hero { padding: .75rem 0 2rem; }
+ .founder-profile-page .profile-banner { min-height: 180px; }
+ .founder-profile-page .profile-summary { grid-template-columns: 94px minmax(0, 1fr); gap: .85rem 1rem; margin-top: -2.8rem; }
+ .founder-profile-page .profile-avatar { width: 94px; height: 94px; border-width: 4px; }
+ .founder-profile-page .profile-copy { padding-top: 2.9rem; }
+ .founder-profile-page .profile-copy h1 { font-size: clamp(1.8rem, 8vw, 2.5rem); }
+ .founder-profile-page .profile-lead { font-size: 1rem; }
+ .founder-profile-page .profile-actions { grid-column: 1 / -1; justify-content: flex-start; padding-top: .25rem; }
+}
+@media (max-width: 430px) {
+ .founder-profile-page .profile-summary { grid-template-columns: 74px minmax(0, 1fr); gap: .75rem; }
+ .founder-profile-page .profile-avatar { width: 74px; height: 74px; }
+ .founder-profile-page .profile-copy { padding-top: 2.65rem; }
+ .founder-profile-page .profile-copy h1 { font-size: 1.75rem; }
+ .founder-profile-page .profile-copy h1 b { display: block; margin-top: .3rem; }
+ .founder-profile-page .profile-socials { gap: .35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .founder-profile-page .profile-action { transition: none; }
+}
