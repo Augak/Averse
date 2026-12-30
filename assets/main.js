@@ -289,6 +289,7 @@ if (!calmMotion && 'IntersectionObserver' in window) {
   const poster = 'https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=1600';
   const layer = document.createElement('div');
   layer.className = 'footer-video';
+  layer.style.backgroundImage = 'url("' + poster + '")';
   layer.setAttribute('aria-hidden','true');
   const video = document.createElement('video');
   video.muted = true; video.defaultMuted = true; video.loop = true;
@@ -301,7 +302,8 @@ if (!calmMotion && 'IntersectionObserver' in window) {
     : 'https://videos.pexels.com/video-files/' + id + '/' + id + '-hd_1920_1080_25fps.mp4';
   source.type = 'video/mp4';
   video.append(source);
-  video.addEventListener('error', () => { video.hidden = true; }, { once: true });
+  video.addEventListener('playing', () => layer.classList.add('is-playing'), { once: true });
+  video.addEventListener('error', () => { video.hidden = true; layer.classList.remove('is-playing'); }, { once: true });
   layer.append(video);
   const shade = document.createElement('div');
   shade.className = 'footer-shade'; shade.setAttribute('aria-hidden','true');
