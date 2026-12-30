@@ -1,3 +1,22 @@
+// Use a still, page-specific footer photograph. No video is loaded or played.
+(() => {
+  const footer = document.querySelector('footer');
+  if (!footer) return;
+  footer.classList.add('averse-footer');
+  footer.querySelectorAll('video, .footer-video, .footer-shade, .footer-image').forEach(el => el.remove());
+  const pageKey = location.pathname.replace(/\\/+$/, '') || '/';
+  const image = document.createElement('div');
+  image.className = 'footer-image';
+  image.setAttribute('aria-hidden', 'true');
+  image.style.backgroundImage = 'url("https://picsum.photos/seed/averse-' + encodeURIComponent(pageKey) + '/1800/900")';
+  const shade = document.createElement('div');
+  shade.className = 'footer-shade';
+  shade.setAttribute('aria-hidden', 'true');
+  footer.prepend(shade);
+  footer.prepend(image);
+})();
+
+
 // Put your WhatsApp number here: country code + number, digits only (e.g. 2567XXXXXXXX).
 const WHATSAPP = '';
 const EMAIL = 'kastineaugak@gmail.com';
@@ -219,25 +238,6 @@ if (!calmMotion && 'IntersectionObserver' in window) {
     tick();
   });
 }
-
-
-// Use a still, page-specific footer photograph. No video is loaded or played.
-(() => {
-  const footer = document.querySelector('footer');
-  if (!footer) return;
-  footer.classList.add('averse-footer');
-  footer.querySelectorAll('video, .footer-video, .footer-shade, .footer-image').forEach(el => el.remove());
-  const pageKey = location.pathname.replace(/\\/+$/, '') || '/';
-  const image = document.createElement('div');
-  image.className = 'footer-image';
-  image.setAttribute('aria-hidden', 'true');
-  image.style.backgroundImage = 'url("https://picsum.photos/seed/averse-' + encodeURIComponent(pageKey) + '/1800/900")';
-  const shade = document.createElement('div');
-  shade.className = 'footer-shade';
-  shade.setAttribute('aria-hidden', 'true');
-  footer.prepend(shade);
-  footer.prepend(image);
-})();
 
 
 // Keep the human-readable sitemap beside the privacy link in the site-wide legal footer.
