@@ -208,6 +208,7 @@ if (!calmMotion && 'IntersectionObserver' in window) {
 
   document.querySelectorAll('.type').forEach(box => {
     const word = box.dataset.word, shown = box.querySelector('[aria-hidden]');
+    if (still) { shown.textContent = word; return; }
     let n = 0, dir = 1;
     const tick = () => {
       shown.textContent = word.slice(0, n) || '\u200b';
