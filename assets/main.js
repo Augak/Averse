@@ -174,17 +174,7 @@ if (apply) apply.addEventListener('submit', e => {
   sync();
 })();
 
-// Keep the homepage loader name stable while its percentage counter runs.
-(() => {
-  const loader = document.querySelector('.loader'), label = loader?.querySelector('.box span');
-  if (!label || !('MutationObserver' in window)) return;
-  const keepName = new MutationObserver(() => { if (label.textContent !== 'Averse') label.textContent = 'Averse'; });
-  keepName.observe(label, { childList: true, characterData: true, subtree: true });
-  const removalWatch = new MutationObserver(() => {
-    if (!loader.isConnected) { keepName.disconnect(); removalWatch.disconnect(); }
-  });
-  removalWatch.observe(loader.parentNode, { childList: true });
-})();
+
 
 // On phones the floating buttons would sit on top of form fields, so they step aside while a form is on screen.
 const forms = document.querySelectorAll('#apply-form, #inquiry');
@@ -208,6 +198,7 @@ if (!calmMotion && 'IntersectionObserver' in window) {
 
   document.querySelectorAll('.type').forEach(box => {
     const word = box.dataset.word, shown = box.querySelector('[aria-hidden]');
+    if (still) { shown.textContent = word; return; }
     let n = 0, dir = 1;
     const tick = () => {
       shown.textContent = word.slice(0, n) || '\u200b';
