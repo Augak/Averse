@@ -182,3 +182,8 @@ label.chk{display:flex;gap:.6rem;align-items:flex-start;min-height:32px}label.ch
 
 /* Averse hosting and package prices */
 .service-jump{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;margin:1rem 0 2rem}.service-jump a{font-weight:700;color:var(--navy);text-decoration-thickness:1px;text-underline-offset:.2em}.service-jump a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}.price-value{font-size:1.7rem;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}.price-value small{font-size:.9rem;font-weight:400;color:var(--text)}#service-catalog [id],#website-packages,#hosting-plans{scroll-margin-top:6rem}
+/* Founder profile banners */
+.founder-banner{position:relative;isolation:isolate;width:min(100%,52rem);aspect-ratio:3/1;min-height:12rem;max-height:18rem;margin:2rem 0 0;display:grid;place-items:center;overflow:hidden;border:1px solid rgb(255 255 255/.35);border-radius:4px;background:#f6f5f0}
+.founder-banner-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.founder-banner .portrait.face{position:relative;z-index:1;width:clamp(8rem,18vw,11rem);height:auto;aspect-ratio:1;margin:0;border:5px solid var(--navy);object-fit:cover;object-position:top}
+@media(max-width:700px){.founder-banner{aspect-ratio:1.8/1;min-height:12rem}.founder-banner .portrait.face{width:8rem}}
