@@ -192,3 +192,13 @@ label.chk{display:flex;gap:.6rem;align-items:flex-start;min-height:32px}label.ch
  .strip .mq-row{animation:none;transform:none;will-change:auto;flex-wrap:wrap;justify-content:center;width:auto}
  .strip .mq-row a[aria-hidden="true"]{display:none}
 }
+/* Homepage quote bar and hero photo visibility */
+.top{background:var(--navy);color:#fff}
+.top .wrap{min-height:48px;height:auto}
+.top .quote-btn{display:inline-flex;align-items:center;min-height:36px;background:var(--peach);color:var(--navy);border-color:var(--peach)}
+.top .quote-btn:hover{background:#fff;border-color:#fff;color:var(--navy)}
+.top .call{display:inline-flex;align-items:center;min-height:36px;background:#fff;color:var(--navy);border:1px solid #fff;border-radius:2px;padding:.3rem 1rem;font-size:.875rem;font-weight:700}
+.top .call:hover{background:var(--peach);border-color:var(--peach)}
+.top a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero-bg::after{background:linear-gradient(90deg,rgb(14 34 64/.88) 35%,rgb(14 34 64/.76))}
+@media(max-width:900px){.hero-bg::after{background:rgb(14 34 64/.88)}}
