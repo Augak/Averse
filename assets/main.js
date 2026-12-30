@@ -76,7 +76,6 @@ themeBtn.addEventListener('click', () => {
 const bg = document.querySelector('.hero-bg');
 if (bg) bg.querySelectorAll('img').forEach(i => i.addEventListener('error', () => i.remove()));
 
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
 // Help centre search: every word typed must appear in an article or answer. Nothing leaves the browser.
 const q = document.getElementById('q');
