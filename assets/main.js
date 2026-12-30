@@ -4,7 +4,7 @@
   if (!footer) return;
   footer.classList.add('averse-footer');
   footer.querySelectorAll('video, .footer-video, .footer-shade, .footer-image').forEach(el => el.remove());
-  const pageKey = location.pathname.replace(/\\/+$/, '') || '/';
+  const pageKey = location.pathname.endsWith('/') ? (location.pathname.slice(0, -1) || '/') : location.pathname;
   const image = document.createElement('div');
   image.className = 'footer-image';
   image.setAttribute('aria-hidden', 'true');
