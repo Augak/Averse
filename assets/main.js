@@ -126,6 +126,7 @@ if (apply) apply.addEventListener('submit', e => {
     [data-averse-reveal] { opacity: 0; transform: translate3d(var(--averse-x, 0), var(--averse-y, 0), 0); transition: opacity 460ms ease-out, transform 460ms cubic-bezier(.2,.7,.2,1); }
     [data-averse-reveal].is-visible { opacity: 1; transform: translate3d(0,0,0); }
     @media (prefers-reduced-motion: reduce) { [data-averse-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; } }
+    @media (max-width: 1260px) { [data-averse-reveal] { --averse-x: 0 !important; } }
   `;
   const targets = [...document.querySelectorAll('main > section:not(.hero) h2, main > section:not(.hero) p.intro')]
     .filter(el => !el.querySelector('a,button,input,select,textarea,[tabindex]'));

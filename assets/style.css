@@ -211,3 +211,26 @@ label.chk{display:flex;gap:.6rem;align-items:flex-start;min-height:32px}label.ch
 /* Dark-mode pricing section links need a readable surface. */
 [data-theme=dark] .service-jump a{background:#17233b;color:#eef2fa!important;border:1px solid #8b9ac0;border-radius:4px;padding:.65rem 1rem;text-decoration:none}
 [data-theme=dark] .service-jump a:hover{background:#243657;color:#fff!important;text-decoration:underline}
+
+
+/* Homepage imagery: keep the hero LCP fast and the lower-page media deferred. */
+.hero{position:relative}
+.hero-bg{z-index:0}
+.hero-bg img{object-position:center}
+.hero.has-hero-carousel .hero-carousel-controls{position:absolute;right:1rem;bottom:1rem;z-index:2;display:flex;gap:.5rem}
+.hero-carousel-controls{display:none}
+.hero-carousel-controls button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid rgb(255 255 255/.58);border-radius:4px;background:rgb(14 34 64/.78);color:#fff;cursor:pointer}
+.hero-carousel-controls button:hover{background:rgb(14 34 64/.96)}
+.hero-carousel-controls button:focus-visible{outline:3px solid var(--peach);outline-offset:3px}
+.hero-carousel-controls svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tiles .industry-photo{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:3px}
+.tiles .industry-photo+h3{margin-top:.35rem}
+.home-footer{overflow:hidden}
+.home-footer .footer-scene{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.home-footer .footer-scene-poster,.home-footer .footer-scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%}
+.home-footer .footer-scene video{opacity:0;transition:opacity .35s ease}
+.home-footer .footer-scene video.is-playing{opacity:1}
+.home-footer .footer-scene::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgb(14 34 64/.95),rgb(14 34 64/.84))}
+.home-footer>.wrap{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.hero-bg img,.home-footer .footer-scene video{transition:none!important}.home-footer .footer-scene video{display:none}}
+@media(max-width:640px){.hero.has-hero-carousel .hero-carousel-controls{right:.75rem;bottom:.75rem}.hero-carousel-controls button{width:44px;height:44px}}
