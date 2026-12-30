@@ -3,3 +3,6 @@
 .founder-socials a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid currentColor;border-radius:50%;color:inherit;text-decoration:none;transition:opacity .15s ease}
 .founder-socials a:hover{opacity:.68}.founder-socials a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .founder-socials svg{width:19px;height:19px;fill:currentColor;display:block}
+
+/* Use the founder-supplied photo for Kastine throughout the site. */
+img[src$="/kastine.jpg"]{content:url("img/kastine-upload-photo.svg")}
