@@ -1,8 +1,19 @@
-/* Founder social links */
-.founder-socials{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:1rem 0}
-.founder-socials a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid currentColor;border-radius:50%;color:inherit;text-decoration:none;transition:opacity .15s ease}
-.founder-socials a:hover{opacity:.68}.founder-socials a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-.founder-socials svg{width:19px;height:19px;fill:currentColor;display:block}
+/* Founder cards and their profile links */
+.founder-team{background:var(--cream)}
+.members .founder-card{min-height:100%;padding:1.75rem 1.5rem 1.5rem;border:1px solid var(--line);border-radius:6px;background:#fff}
+.founder-portrait{width:7.25rem;height:7.25rem;aspect-ratio:1;margin:0 auto 1.1rem;border:1px solid var(--line);border-radius:50%;object-fit:cover;object-position:center;background:var(--cream)}
+.founder-card h2{margin:0 0 .4rem;font-size:1.55rem}
+.founder-card .kind{min-height:3rem;margin:0 0 .7rem;line-height:1.45}
+.founder-card>p:not(.kind){max-width:30ch;margin:0 0 1rem}
+.founder-profile{display:inline-flex;align-items:center;gap:.35rem;margin-top:auto;color:var(--navy);font-weight:700;text-decoration:none}
+.founder-profile:hover{text-decoration:underline}
+.founder-socials{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem;width:100%;margin:1.2rem 0 0;padding-top:1rem;border-top:1px solid var(--line)}
+.founder-socials a{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;color:var(--navy);text-decoration:none;transition:background-color .15s ease,color .15s ease}
+.founder-socials a:hover{background:var(--navy);color:#fff}.founder-socials a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.founder-socials svg{width:18px;height:18px;fill:currentColor;display:block}
+[data-theme=dark] .members .founder-card{background:#17233b}
+[data-theme=dark] .founder-profile,[data-theme=dark] .founder-socials a{color:#eef2fa}
+[data-theme=dark] .founder-socials a:hover{background:#eef2fa;color:#17233b}
 
 /* Use the founder-supplied photo for Kastine throughout the site. */
 img[src$="/kastine.jpg"]{content:url("img/kastine-upload-photo.svg")}
