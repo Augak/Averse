@@ -41,11 +41,10 @@ if (form) {
 
 
 
-// Carousels: advance on their own unless the visitor is using them or prefers less motion.
+// Carousels are intentionally user-controlled: no automatic movement.
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('.crs').forEach(c => {
-  const track = c.querySelector('.track'), pause = c.querySelector('[data-pause]');
-  let stopped = still, held = false;
+  const track = c.querySelector('.track');
   const slides = () => [...track.children];
   const go = dir => {
     const all = slides(); if (all.length < 2) return;
@@ -62,12 +61,6 @@ document.querySelectorAll('.crs').forEach(c => {
   });
   c.querySelector('[data-prev]').onclick = () => go(-1);
   c.querySelector('[data-next]').onclick = () => go(1);
-  if (still) pause.hidden = true;
-  pause.onclick = () => { stopped = !stopped; pause.textContent = stopped ? 'Play' : 'Pause'; pause.setAttribute('aria-pressed', stopped); };
-  c.addEventListener('mouseenter', () => held = true); c.addEventListener('mouseleave', () => held = false);
-  track.addEventListener('focusin', () => held = true); track.addEventListener('focusout', () => held = false);
-  track.addEventListener('touchstart', () => { held = true; clearTimeout(c.t); c.t = setTimeout(() => held = false, 8000); }, {passive: true});
-  setInterval(() => { if (!stopped && !held && !document.hidden) go(1); }, 4500);
 });
 
 const themeBtn = document.querySelector('.theme'), root = document.documentElement;
@@ -79,21 +72,9 @@ themeBtn.addEventListener('click', () => {
   setPressed();
 });
 
-// Background pictures behind the home headline. A picture that fails to load is removed.
+// Keep the homepage background still; no automatic image rotation.
 const bg = document.querySelector('.hero-bg');
-if (bg) {
-  bg.querySelectorAll('img').forEach(i => i.addEventListener('error', () => i.remove()));
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let at = 0;
-    bg.querySelectorAll('img').forEach(i => i.loading = 'eager');
-    setInterval(() => {
-      const all = [...bg.querySelectorAll('img')].filter(i => i.complete && i.naturalWidth);
-      if (document.hidden || all.length < 2) return;
-      at = (at + 1) % all.length;
-      bg.querySelectorAll('img').forEach(i => i.classList.toggle('on', i === all[at]));
-    }, 5000);
-  }
-}
+if (bg) bg.querySelectorAll('img').forEach(i => i.addEventListener('error', () => i.remove()));
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
@@ -123,13 +104,6 @@ document.querySelectorAll('.feedback').forEach(box => box.querySelectorAll('butt
   if (b.dataset.v === 'yes') { said.textContent = 'Good to hear. Your answer stays on this device and is not sent.'; return; }
   said.innerHTML = `Tell us what was missing: <a href="mailto:${EMAIL}?subject=${encodeURIComponent('Help article: ' + box.dataset.title)}">email the studio</a>.`;
 })));
-
-const mqStop = document.querySelector('.mq-stop');
-if (mqStop) mqStop.addEventListener('click', () => {
-  const on = mqStop.parentElement.classList.toggle('stop');
-  mqStop.setAttribute('aria-pressed', on);
-  mqStop.textContent = on ? 'Play' : 'Pause';
-});
 
 // Join form: there is no server, so the answers become an email the applicant sends.
 const apply = document.getElementById('apply-form');
