@@ -324,3 +324,16 @@ if (!calmMotion && 'IntersectionObserver' in window) {
     observer.observe(footer);
   } else start();
 })();
+
+
+// Keep the human-readable sitemap beside the privacy link in the site-wide legal footer.
+(() => {
+  const legal = document.querySelector('footer .legal');
+  const privacy = legal?.querySelector('a[href$="privacy.html"]');
+  if (!legal || !privacy || legal.querySelector('a[href$="sitemap.html"]')) return;
+  const link = document.createElement('a');
+  link.href = 'sitemap.html';
+  link.textContent = 'Sitemap';
+  privacy.insertAdjacentText('afterend', ' · ');
+  privacy.insertAdjacentElement('afterend', link);
+})();
