@@ -139,3 +139,15 @@
     observer.observe(footer);
   } else start();
 })();
+
+
+// Add the sitemap beside the privacy link in product-page footers.
+(() => {
+  const footerLinks = document.querySelector('footer .footer-links');
+  const privacy = footerLinks?.querySelector('a[href$="privacy.html"]');
+  if (!footerLinks || !privacy || footerLinks.querySelector('a[href$="sitemap.html"]')) return;
+  const link = document.createElement('a');
+  link.href = '../sitemap.html';
+  link.textContent = 'Sitemap';
+  privacy.insertAdjacentElement('afterend', link);
+})();
