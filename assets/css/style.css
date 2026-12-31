@@ -96,3 +96,15 @@ footer.averse-footer>:not(.footer-image){position:relative;z-index:1}
 .privacy-banner :focus-visible,.privacy-panel :focus-visible{outline:3px solid #8e410d;outline-offset:3px}
 @media(max-width:620px){.privacy-banner{left:.5rem;right:.5rem;bottom:.5rem;display:block;padding:.9rem}.privacy-actions{margin-top:.8rem}.privacy-actions button{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* Contact-number chooser used by the shared script on legacy pages. */
+.contact-choice-backdrop{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:1rem;background:rgba(5,14,28,.62)}
+.contact-choice-dialog{width:min(100%,390px);padding:1.35rem;background:#fff;color:#14233b;border:1px solid #c8d0dc;box-shadow:0 18px 55px rgba(0,0,0,.3)}
+.contact-choice-dialog h2{margin:0 0 .45rem;font-size:1.3rem;color:#14233b}
+.contact-choice-dialog p{margin:.2rem 0 1rem;color:#43516a;font-size:.95rem}
+.contact-choice-option{display:flex;align-items:center;min-height:48px;margin:.5rem 0;padding:.65rem .85rem;border:1px solid #c5ceda;color:#14233b;text-decoration:none;font-weight:700}
+.contact-choice-option:hover{background:#edf4fb;border-color:#526a89}
+.contact-choice-close{min-height:44px;margin-top:.55rem;padding:.55rem 1rem;border:1px solid #14233b;background:#14233b;color:#fff;font:inherit;cursor:pointer}
+.contact-choice-dialog :focus-visible{outline:3px solid #8e410d;outline-offset:3px}
+.privacy-settings-link{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
