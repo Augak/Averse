@@ -58,3 +58,24 @@ footer.averse-footer>:not(.footer-image):not(.footer-shade){position:relative;z-
 footer.averse-footer .wrap{min-width:0}
 footer.averse-footer a{overflow-wrap:anywhere}
 @media(max-width:700px){footer.averse-footer>.footer-image{opacity:.38}footer.averse-footer .footer-credit{margin-left:0}}
+
+
+/* Mobile and keyboard refinements for legacy product and founder pages. */
+html,body{max-width:100%;overflow-x:clip}
+img,svg,video,iframe{max-width:100%}
+.wrap,.nav,.links,.team-grid,.grid,.card,main,footer{min-width:0}
+p,li,a,button,summary{overflow-wrap:anywhere}
+.menu{min-width:44px;min-height:44px}
+.links a{display:inline-flex;min-height:44px;align-items:center}
+input,select,textarea{max-width:100%;font-size:16px}
+:focus-visible{outline:3px solid #8e410d;outline-offset:3px}
+@media(max-width:700px){
+  .wrap{width:min(100% - 32px,var(--max))}
+  .section{padding:54px 0}
+  .section-head,.contact-inner{align-items:flex-start;flex-direction:column}
+  .person{grid-template-columns:54px minmax(0,1fr);gap:12px}
+  .person .role,.person p{grid-column:2}
+  .footer-top{grid-template-columns:minmax(0,1fr)}
+  .footer-links{flex-wrap:wrap}
+}
+@media(max-width:360px){.wrap{width:calc(100% - 24px)}.page-hero h1{font-size:clamp(36px,12vw,48px)}}
