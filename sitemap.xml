@@ -2,33 +2,47 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://averse-bzn.pages.dev/</loc></url>
   <url><loc>https://averse-bzn.pages.dev/about.html</loc></url>
-  <url><loc>https://averse-bzn.pages.dev/faq.html</loc></url>
   <url><loc>https://averse-bzn.pages.dev/team.html</loc></url>
   <url><loc>https://averse-bzn.pages.dev/moses-kamps.html</loc></url>
   <url><loc>https://averse-bzn.pages.dev/kastine-augak.html</loc></url>
   <url><loc>https://averse-bzn.pages.dev/paul-byamukama.html</loc></url>
-  <url><loc>https://averse-bzn.pages.dev/services.html</loc></url>
-  <url><loc>https://averse-bzn.pages.dev/projects.html</loc></url>
-  <url><loc>https://averse-bzn.pages.dev/products.html</loc></url>
-  <url><loc>https://averse-bzn.pages.dev/pricing.html</loc></url>
-  <url><loc>https://averse-bzn.pages.dev/contact.html</loc></url>
   <url><loc>https://averse-bzn.pages.dev/journey.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/join.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/services.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/services/web-development.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/services/ai-product-development.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/services/software-engineering.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/services/product-strategy.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/services/specialties.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/products.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/products/somagpt.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/products/soma-analytics.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/products/jobora.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/products/iverifyai.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/projects.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/portfolio/case-studies.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/pricing.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/industries.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/resources.html</loc></url>
   <url><loc>https://averse-bzn.pages.dev/blog.html</loc></url>
   <url><loc>https://averse-bzn.pages.dev/blog-why-averse.html</loc></url>
   <url><loc>https://averse-bzn.pages.dev/blog-school-ict.html</loc></url>
   <url><loc>https://averse-bzn.pages.dev/blog-how-we-build.html</loc></url>
-  <url><loc>https://averse-bzn.pages.dev/join.html</loc></url>
-  <url><loc>https://averse-bzn.pages.dev/support.html</loc></url>
-  <url><loc>https://averse-bzn.pages.dev/help.html</loc></url>
-    <url><loc>https://averse-bzn.pages.dev/industries.html</loc></url>
-  <url><loc>https://averse-bzn.pages.dev/privacy.html</loc></url>
-  <url><loc>https://averse-bzn.pages.dev/terms.html</loc></url>
-  <url><loc>https://averse-bzn.pages.dev/refunds.html</loc></url>
   <url><loc>https://averse-bzn.pages.dev/guide-web-design.html</loc></url>
   <url><loc>https://averse-bzn.pages.dev/guide-seo.html</loc></url>
   <url><loc>https://averse-bzn.pages.dev/guide-ecommerce.html</loc></url>
   <url><loc>https://averse-bzn.pages.dev/guide-digital-marketing.html</loc></url>
   <url><loc>https://averse-bzn.pages.dev/guide-custom-software.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/guide-ai-for-business.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/guide-analytics.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/guide-business-email.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/guide-cybersecurity-basics.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/guide-hosting-domains.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/guide-mobile-app-planning.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/guide-website-content.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/guide-website-performance.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/help.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/faq.html</loc></url>
   <url><loc>https://averse-bzn.pages.dev/help-start-project.html</loc></url>
   <url><loc>https://averse-bzn.pages.dev/help-choose-service.html</loc></url>
   <url><loc>https://averse-bzn.pages.dev/help-prepare-content.html</loc></url>
@@ -49,17 +63,9 @@
   <url><loc>https://averse-bzn.pages.dev/help-site-down.html</loc></url>
   <url><loc>https://averse-bzn.pages.dev/help-browser.html</loc></url>
   <url><loc>https://averse-bzn.pages.dev/help-account-safety.html</loc></url>
-  <url><loc>https://averse-bzn.pages.dev/products/somagpt.html</loc></url>
-  <url><loc>https://averse-bzn.pages.dev/products/soma-analytics.html</loc></url>
-  <url><loc>https://averse-bzn.pages.dev/products/jobora.html</loc></url>
-  <url><loc>https://averse-bzn.pages.dev/products/iverifyai.html</loc></url>
-  <url><loc>https://averse-bzn.pages.dev/resources.html</loc></url>
-  <url><loc>https://averse-bzn.pages.dev/service-details.html</loc></url>
-  <url><loc>https://averse-bzn.pages.dev/guide-ai-for-business.html</loc></url>
-  <url><loc>https://averse-bzn.pages.dev/guide-analytics.html</loc></url>
-  <url><loc>https://averse-bzn.pages.dev/guide-cybersecurity-basics.html</loc></url>
-  <url><loc>https://averse-bzn.pages.dev/guide-hosting-domains.html</loc></url>
-  <url><loc>https://averse-bzn.pages.dev/guide-mobile-app-planning.html</loc></url>
-  <url><loc>https://averse-bzn.pages.dev/guide-website-content.html</loc></url>
-  <url><loc>https://averse-bzn.pages.dev/guide-website-performance.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/contact.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/support.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/privacy.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/terms.html</loc></url>
+  <url><loc>https://averse-bzn.pages.dev/refunds.html</loc></url>
 </urlset>
