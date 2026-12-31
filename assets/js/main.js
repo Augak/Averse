@@ -17,9 +17,17 @@
   const scriptUrl = new URL(document.currentScript.src, location.href);
   const siteRoot = new URL('../../', scriptUrl);
   const imageUrl = new URL('assets/img/' + file, siteRoot).href;
-  footer.style.backgroundImage = 'linear-gradient(110deg,rgba(4,16,34,.88),rgba(5,22,43,.78) 52%,rgba(4,16,34,.9)),url("' + imageUrl + '")';
-  footer.style.backgroundPosition = 'center, center 48%';
-  footer.style.backgroundSize = 'cover, cover';
+  const loadFooterImage = () => {
+    footer.style.backgroundImage = 'linear-gradient(110deg,rgba(4,16,34,.88),rgba(5,22,43,.78) 52%,rgba(4,16,34,.9)),url("' + imageUrl + '")';
+    footer.style.backgroundPosition = 'center, center 48%';
+    footer.style.backgroundSize = 'cover, cover';
+  };
+  if ('IntersectionObserver' in window) {
+    const footerObserver = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) { loadFooterImage(); footerObserver.disconnect(); }
+    }, { rootMargin: '240px' });
+    footerObserver.observe(footer);
+  } else loadFooterImage();
 })();
 
 
