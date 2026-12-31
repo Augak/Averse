@@ -10,4 +10,4 @@ h1{color:#fff;font-size:1.8rem;margin:1rem 0 .5rem}.row{display:flex;flex-wrap:w
 <div class="row"><a class="main" data-to="" href="/Averse/">Go to home page</a><button type="button" onclick="location.reload()">Refresh</button><button type="button" onclick="history.length>1?history.back():location.assign(document.querySelector('[data-to]').href)">Go back</button></div>
 <p><a data-to="services.html" href="/Averse/services.html">Services</a> · <a data-to="projects.html" href="/Averse/projects.html">Our work</a> · <a data-to="contact.html" href="/Averse/contact.html">Contact us</a></p></main>
 <script>// Opened as a local file there is no site root, so use relative links.
-if(location.protocol==='file:')document.querySelectorAll('[data-to]').forEach(a=>a.href=a.dataset.to||'index.html')</script></body></html>
+if(location.protocol==='file:')document.querySelectorAll('[data-to]').forEach(a=>a.href=a.dataset.to||'index.html')</script><script src="assets/main.js" defer></script></body></html>
