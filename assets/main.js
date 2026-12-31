@@ -297,7 +297,7 @@ if (!calmMotion && 'IntersectionObserver' in window) {
   panel.innerHTML = '<div class="privacy-panel-inner" role="dialog" aria-modal="true" aria-labelledby="privacy-panel-title"><h2 id="privacy-panel-title">Privacy settings</h2><p>Essential storage keeps the site working and remembers your choices. Optional analytics are not currently installed and will not run unless you opt in after they are introduced.</p><label class="privacy-choice"><input type="checkbox" checked disabled> Essential storage (always active)</label><label class="privacy-choice"><input type="checkbox" class="privacy-analytics" disabled> Optional analytics (not installed)</label><div class="privacy-actions"><button type="button" class="privacy-save">Save choices</button><button type="button" class="privacy-essential">Use essential only</button><button type="button" class="privacy-close">Close</button></div></div>';
   document.body.append(banner,panel);
   let privacyOpener = null;
-  const openPanel = opener => { privacyOpener = opener || document.activeElement; panel.hidden = false; panel.setAttribute('aria-hidden','false'); panel.querySelector('.privacy-analytics').focus(); };
+  const openPanel = opener => { privacyOpener = opener || document.activeElement; panel.hidden = false; panel.setAttribute('aria-hidden','false'); panel.querySelector('.privacy-save').focus(); };
   const closePanel = () => { panel.hidden = true; panel.setAttribute('aria-hidden','true'); privacyOpener?.focus(); };
   panel.addEventListener('keydown',e=>{
     if(e.key!=='Tab') return;
@@ -314,7 +314,6 @@ if (!calmMotion && 'IntersectionObserver' in window) {
   panel.querySelector('.privacy-close').addEventListener('click',closePanel);
   const stored = readChoice();
   if (!stored) { banner.hidden = false; }
-  else if (stored.analytics) { panel.querySelector('.privacy-analytics').checked = true; }
   const footer = document.querySelector('footer .legal');
   if (footer && !footer.querySelector('[data-privacy-settings]')) {
     const link = document.createElement('button');
