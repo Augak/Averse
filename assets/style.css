@@ -346,3 +346,26 @@ input,select,textarea{max-width:100%;font-size:16px}
 
 /* Team photography: responsive crop, stable dimensions and readable caption. */
 .about-team-photo{margin:0;min-width:0;overflow:hidden;background:#eef2f4;border:1px solid #d8e0e5}.about-team-photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center 28%}.about-team-photo figcaption{padding:.8rem 1rem;color:#465668;font-size:.9rem;line-height:1.5}
+
+
+/* WhatsApp footer icon: use a clear, brand-green contrast treatment. */
+.site-footer .footer-social a[data-wa]{
+  color:#fff;
+  background:#25d366;
+  border-color:#25d366;
+}
+.site-footer .footer-social a[data-wa]:hover{
+  background:#128c4a;
+  border-color:#128c4a;
+  transform:translateY(-2px);
+}
+.site-footer .footer-social a[data-wa] svg{
+  display:block;
+  width:22px;
+  height:22px;
+  fill:#fff;
+}
+.site-footer .footer-social a[data-wa]:focus-visible{
+  outline:3px solid #ffbf8b;
+  outline-offset:4px;
+}
