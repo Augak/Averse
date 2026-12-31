@@ -40,7 +40,7 @@
 
 // Put your WhatsApp number here: country code + number, digits only (e.g. 2567XXXXXXXX).
 const WHATSAPP = '256775991642';
-const WHATSAPP_GROUP = 'https://chat.whatsapp.com/DRfy8Es1vZmEEKLu9Mpsku?s=cl&p=a&iam=2';
+const WHATSAPP_BUSINESS_URL = 'https://wa.me/256775991642?text=Hello%20Averse%20Labs%2C%20I%27d%20like%20some%20help.';
 const EMAIL = 'averselabs@gmail.com';
 const waLink = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
@@ -55,21 +55,21 @@ addEventListener('keydown', e => {
 });
 
 
-if (WHATSAPP_GROUP) document.querySelectorAll('a[data-wa], a.wa').forEach(a => {
-  a.href = WHATSAPP_GROUP; a.target = '_blank'; a.rel = 'noopener noreferrer';
-  a.setAttribute('aria-label', 'Join Averse WhatsApp group');
+if (WHATSAPP_BUSINESS_URL) document.querySelectorAll('a[data-wa], a.wa').forEach(a => {
+  a.href = WHATSAPP_BUSINESS_URL; a.target = '_blank'; a.rel = 'noopener noreferrer';
+  a.setAttribute('aria-label', 'Message Averse on WhatsApp Business');
   const label = a.querySelector('.sr-only');
-  if (label) label.textContent = 'Join Averse WhatsApp group';
+  if (label) label.textContent = 'Message Averse on WhatsApp Business';
 });
 
-// Place the WhatsApp group invitation as the final element at the bottom of every footer.
+// Place the WhatsApp Business contact as the final element at the bottom of every footer.
 (() => {
   const footer = document.querySelector('footer.site-footer');
   if (!footer || footer.querySelector('.averse-wa-qr')) return;
   const section = document.createElement('section');
   section.className = 'averse-wa-qr';
   section.setAttribute('aria-labelledby', 'averse-wa-qr-title');
-  section.innerHTML = '<div class="averse-wa-qr-card"><div class="averse-wa-qr-brand"><img src="assets/img/logo.png" width="104" height="104" loading="lazy" decoding="async" alt="Averse logo"></div><h2 id="averse-wa-qr-title">Averselabs WhatsApp help chat</h2><p class="averse-wa-qr-subtitle">WhatsApp group</p><a class="averse-wa-qr-link" href="https://chat.whatsapp.com/DRfy8Es1vZmEEKLu9Mpsku?s=qs&p=a&iam=2" target="_blank" rel="noopener noreferrer" aria-label="Open the Averse WhatsApp help group"><img src="assets/img/averse-whatsapp-group-qr.svg" width="300" height="300" loading="lazy" decoding="async" alt="Scan this QR code to join the Averse WhatsApp help group"></a><p class="averse-wa-qr-hint">Scan the QR code with your phone camera to join the group, or tap the code to open WhatsApp.</p></div>';
+  section.innerHTML = '<div class="averse-wa-qr-card"><div class="averse-wa-qr-brand"><img src="assets/img/logo.png" width="104" height="104" loading="lazy" decoding="async" alt="Averse logo"></div><h2 id="averse-wa-qr-title">Averse WhatsApp Business</h2><p class="averse-wa-qr-subtitle">WhatsApp Business</p><a class="averse-wa-qr-link" href="https://wa.me/256775991642?text=Hello%20Averse%20Labs%2C%20I%27d%20like%20some%20help." target="_blank" rel="noopener noreferrer" aria-label="Message Averse on WhatsApp Business"><img src="https://api.qrserver.com/v1/create-qr-code/?size=512x512&amp;format=svg&amp;data=https%3A%2F%2Fwa.me%2F256775991642%3Ftext%3DHello%2520Averse%2520Labs%252C%2520I%2527d%2520like%2520some%2520help." width="300" height="300" loading="lazy" decoding="async" alt="Scan this QR code to message Averse on WhatsApp Business"></a><p class="averse-wa-qr-hint">Scan the QR code to start a WhatsApp Business chat, or tap the code to message Averse.</p></div>';
   footer.append(section);
 })();
 const waNote = document.getElementById('wa-note');
