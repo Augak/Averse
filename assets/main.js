@@ -40,6 +40,7 @@
 
 // Put your WhatsApp number here: country code + number, digits only (e.g. 2567XXXXXXXX).
 const WHATSAPP = '256775991642';
+const WHATSAPP_GROUP = 'https://chat.whatsapp.com/DRfy8Es1vZmEEKLu9Mpsku?s=cl&p=a&iam=2';
 const EMAIL = 'averselabs@gmail.com';
 const waLink = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
@@ -53,8 +54,11 @@ addEventListener('keydown', e => {
   document.activeElement.blur();
 });
 
-if (WHATSAPP) document.querySelectorAll('[data-wa]').forEach(a => {
-  a.href = waLink('Hello Averse, I would like to talk about a project.'); a.target = '_blank'; a.rel = 'noopener';
+if (WHATSAPP_GROUP) document.querySelectorAll('[data-wa]').forEach(a => {
+  a.href = WHATSAPP_GROUP; a.target = '_blank'; a.rel = 'noopener noreferrer';
+  a.setAttribute('aria-label', 'Join Averse WhatsApp group');
+  const label = a.querySelector('.sr-only');
+  if (label) label.textContent = 'Join Averse WhatsApp group';
 });
 const waNote = document.getElementById('wa-note');
 if (waNote && WHATSAPP) waNote.textContent = 'Opens a chat with the studio.';
