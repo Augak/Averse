@@ -79,3 +79,20 @@ input,select,textarea{max-width:100%;font-size:16px}
   .footer-links{flex-wrap:wrap}
 }
 @media(max-width:360px){.wrap{width:calc(100% - 24px)}.page-hero h1{font-size:clamp(36px,12vw,48px)}}
+
+
+/* Shared privacy controls and local footer imagery for legacy-layout pages. */
+footer.averse-footer{position:relative;isolation:isolate;overflow:hidden;background-color:#071a31}
+footer.averse-footer>.footer-image{position:absolute;inset:0;z-index:0;pointer-events:none;background-position:center 48%;background-size:cover;background-repeat:no-repeat;opacity:.24}
+footer.averse-footer>:not(.footer-image){position:relative;z-index:1}
+.privacy-banner{position:fixed;z-index:120;left:1rem;right:1rem;bottom:1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:860px;margin-inline:auto;padding:1rem;background:#fff;color:#18243a;border:1px solid #9aa6b8;box-shadow:0 12px 36px rgba(9,24,46,.22)}
+.privacy-banner[hidden],.privacy-panel[hidden]{display:none}
+.privacy-copy{min-width:0}.privacy-copy strong{display:block;color:#0e2240}.privacy-copy p{margin:.25rem 0;font-size:.9rem;line-height:1.45}.privacy-copy a{font-weight:700}
+.privacy-actions{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}.privacy-actions button{min-height:44px;padding:.55rem .85rem;border:1px solid #0e2240;background:#0e2240;color:#fff;font:700 .9rem Roboto,Arial,sans-serif;cursor:pointer}
+.privacy-actions .privacy-settings,.privacy-actions .privacy-close{background:#fff;color:#0e2240}
+.privacy-panel{position:fixed;z-index:121;inset:0;display:grid;place-items:center;padding:1rem;background:rgba(9,24,46,.55)}
+.privacy-panel-inner{width:min(100%,540px);max-height:90vh;overflow:auto;padding:1.5rem;background:#fff;color:#18243a;border:1px solid #9aa6b8;box-shadow:0 16px 48px rgba(0,0,0,.25)}
+.privacy-choice{display:flex;align-items:center;gap:.7rem;margin:1rem 0}.privacy-choice input{width:1.15rem;height:1.15rem;margin:0}
+.privacy-banner :focus-visible,.privacy-panel :focus-visible{outline:3px solid #8e410d;outline-offset:3px}
+@media(max-width:620px){.privacy-banner{left:.5rem;right:.5rem;bottom:.5rem;display:block;padding:.9rem}.privacy-actions{margin-top:.8rem}.privacy-actions button{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
