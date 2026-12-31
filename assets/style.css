@@ -386,3 +386,55 @@ footer.averse-footer::before{display:none!important}
 .averse-wa-qr-link:focus-visible{outline:3px solid #25d366;outline-offset:5px}
 @media(max-width:600px){.averse-wa-qr{padding:2.5rem .75rem .75rem;margin-top:1.75rem}.averse-wa-qr-card{padding:4.7rem 1rem 1.5rem;border-radius:14px}.averse-wa-qr-brand{width:6rem;height:6rem}.averse-wa-qr-link{width:min(100%,20rem);padding:.75rem;border-radius:16px}}
 @media(prefers-reduced-motion:reduce){.averse-wa-qr *{scroll-behavior:auto}}
+
+
+/* Compact WhatsApp Business QR: anchored to the bottom-right of the footer. */
+.site-footer .averse-wa-qr{
+  display:flex;
+  justify-content:flex-end;
+  width:100%;
+  margin:1.25rem 0 0;
+  padding:1rem clamp(1rem,3vw,2.5rem) 1rem;
+  text-align:center;
+}
+.site-footer .averse-wa-qr-card{
+  width:min(100%,15.5rem);
+  max-width:15.5rem;
+  margin:0;
+  padding:1.1rem 1rem 1rem;
+  border-radius:12px;
+  box-shadow:0 8px 24px rgba(0,0,0,.18);
+}
+.site-footer .averse-wa-qr-brand{display:none}
+.site-footer .averse-wa-qr h2{
+  margin:0 0 .3rem;
+  font-size:1rem;
+  line-height:1.3;
+}
+.site-footer .averse-wa-qr .averse-wa-qr-subtitle{
+  margin:0 0 .7rem;
+  font-size:.78rem;
+}
+.site-footer .averse-wa-qr-link{
+  width:8.5rem;
+  max-width:100%;
+  padding:.4rem;
+  border-radius:8px;
+}
+.site-footer .averse-wa-qr-hint{
+  margin:.6rem auto 0;
+  font-size:.72rem;
+  line-height:1.4;
+}
+@media(max-width:600px){
+  .site-footer .averse-wa-qr{
+    justify-content:flex-end;
+    padding:.8rem 1rem 1rem;
+    margin-top:1rem;
+  }
+  .site-footer .averse-wa-qr-card{
+    width:min(100%,12.5rem);
+    padding:.9rem .75rem;
+  }
+  .site-footer .averse-wa-qr-link{width:7rem;padding:.35rem}
+}
