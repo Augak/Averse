@@ -54,7 +54,7 @@ addEventListener('keydown', e => {
   document.activeElement.blur();
 });
 
-if (WHATSAPP_GROUP) document.querySelectorAll('[data-wa]').forEach(a => {
+if (WHATSAPP_GROUP) document.querySelectorAll('a[data-wa], a.wa').forEach(a => {
   a.href = WHATSAPP_GROUP; a.target = '_blank'; a.rel = 'noopener noreferrer';
   a.setAttribute('aria-label', 'Join Averse WhatsApp group');
   const label = a.querySelector('.sr-only');
