@@ -1,19 +1,25 @@
-// Use a still, page-specific footer photograph. No video is loaded or played.
+// Use a lightweight local footer photograph; do not request remote image services.
 (() => {
   const footer = document.querySelector('footer');
-  if (!footer) return;
-  footer.classList.add('averse-footer');
-  footer.querySelectorAll('video, .footer-video, .footer-shade, .footer-image').forEach(el => el.remove());
-  const pageKey = location.pathname.endsWith('/') ? (location.pathname.slice(0, -1) || '/') : location.pathname;
-  const image = document.createElement('div');
-  image.className = 'footer-image';
-  image.setAttribute('aria-hidden', 'true');
-  image.style.backgroundImage = 'url("https://picsum.photos/seed/averse-' + encodeURIComponent(pageKey) + '/1800/900")';
-  const shade = document.createElement('div');
-  shade.className = 'footer-shade';
-  shade.setAttribute('aria-hidden', 'true');
-  footer.prepend(shade);
-  footer.prepend(image);
+  if (!footer || footer.dataset.averseFooterReady === 'true') return;
+  footer.dataset.averseFooterReady = 'true';
+  const path = location.pathname.toLowerCase();
+  const images = [
+    [/moses-kamps/, 'moses-ncc.jpg'], [/kastine-augak/, 'kastine.jpg'],
+    [/paul-byamukama/, 'image_7d098c07.jpg'], [/somagpt/, 'somagpt.jpg'],
+    [/soma-analytics|analytics/, 'soma-analytics-dashboard.svg'], [/jobora/, 'jobora.jpg'],
+    [/iverifyai/, 'iverifyai.jpg'], [/contact|support|join/, 'moses-ncc.jpg'],
+    [/blog|guide|resource/, 'jobora.jpg'], [/service|pricing/, 'soma-analytics-dashboard.svg']
+  ];
+  const match = images.find(([pattern]) => pattern.test(path));
+  const fallback = ['image_7d098c07.jpg','somagpt.jpg','jobora.jpg','iverifyai.jpg','kastine.jpg'];
+  const file = match ? match[1] : fallback[[...path].reduce((n,c)=>n+c.charCodeAt(0),0)%fallback.length];
+  const scriptUrl = new URL(document.currentScript.src, location.href);
+  const siteRoot = new URL('../../', scriptUrl);
+  const imageUrl = new URL('assets/img/' + file, siteRoot).href;
+  footer.style.backgroundImage = 'linear-gradient(110deg,rgba(4,16,34,.88),rgba(5,22,43,.78) 52%,rgba(4,16,34,.9)),url("' + imageUrl + '")';
+  footer.style.backgroundPosition = 'center, center 48%';
+  footer.style.backgroundSize = 'cover, cover';
 })();
 
 
