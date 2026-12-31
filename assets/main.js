@@ -23,7 +23,7 @@ const EMAIL = 'kastineaugak@gmail.com';
 const waLink = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
 const burger = document.querySelector('.burger'), nav = document.querySelector('nav');
-burger.addEventListener('click', () => burger.setAttribute('aria-expanded', nav.classList.toggle('on')));
+if (burger && nav) burger.addEventListener('click', () => burger.setAttribute('aria-expanded', nav.classList.toggle('on')));
 document.querySelectorAll('.sub-t').forEach(b => b.addEventListener('click', () =>
   b.setAttribute('aria-expanded', b.parentElement.classList.toggle('open'))));
 addEventListener('keydown', e => {
@@ -83,9 +83,9 @@ document.querySelectorAll('.crs').forEach(c => {
 });
 
 const themeBtn = document.querySelector('.theme'), root = document.documentElement;
-const setPressed = () => themeBtn.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+const setPressed = () => themeBtn?.setAttribute('aria-pressed', root.dataset.theme === 'dark');
 setPressed();
-themeBtn.addEventListener('click', () => {
+themeBtn?.addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   try { localStorage.setItem('theme', root.dataset.theme); } catch {}
   setPressed();
@@ -250,4 +250,48 @@ if (!calmMotion && 'IntersectionObserver' in window) {
   link.textContent = 'Sitemap';
   privacy.insertAdjacentText('afterend', ' · ');
   privacy.insertAdjacentElement('afterend', link);
+})();
+
+
+/* Privacy controls: no optional tracking is loaded by this static site. */
+(() => {
+  const KEY = 'averse-privacy-choice-v1';
+  const readChoice = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; } };
+  const saveChoice = analytics => {
+    try { localStorage.setItem(KEY, JSON.stringify({necessary:true, analytics:!!analytics, updatedAt:new Date().toISOString()})); } catch {}
+    panel.hidden = true;
+    panel.setAttribute('aria-hidden','true');
+    banner.hidden = true;
+  };
+  const banner = document.createElement('section');
+  banner.className = 'privacy-banner';
+  banner.setAttribute('aria-label','Privacy and cookie preferences');
+  banner.setAttribute('aria-live','polite');
+  banner.hidden = true;
+  banner.innerHTML = '<div class="privacy-copy"><strong>Privacy choices</strong><p>This site stores your theme and privacy preference on this device. No advertising or analytics trackers are currently active.</p><a href="privacy.html">Read the Privacy Policy</a></div><div class="privacy-actions"><button type="button" class="privacy-accept">Accept essential</button><button type="button" class="privacy-settings">Settings</button></div>';
+  const panel = document.createElement('div');
+  panel.className = 'privacy-panel';
+  panel.hidden = true;
+  panel.setAttribute('aria-hidden','true');
+  panel.innerHTML = '<div class="privacy-panel-inner" role="dialog" aria-modal="false" aria-labelledby="privacy-panel-title"><h2 id="privacy-panel-title">Privacy settings</h2><p>Essential storage keeps the site working and remembers your choices. Optional analytics are not currently installed and will not run unless you opt in after they are introduced.</p><label class="privacy-choice"><input type="checkbox" checked disabled> Essential storage (always active)</label><label class="privacy-choice"><input type="checkbox" class="privacy-analytics"> Optional analytics (currently inactive)</label><div class="privacy-actions"><button type="button" class="privacy-save">Save choices</button><button type="button" class="privacy-essential">Use essential only</button><button type="button" class="privacy-close">Close</button></div></div>';
+  document.body.append(banner,panel);
+  const openPanel = () => { panel.hidden = false; panel.setAttribute('aria-hidden','false'); panel.querySelector('.privacy-analytics').focus(); };
+  const closePanel = () => { panel.hidden = true; panel.setAttribute('aria-hidden','true'); };
+  banner.querySelector('.privacy-accept').addEventListener('click',()=>saveChoice(false));
+  banner.querySelector('.privacy-settings').addEventListener('click',openPanel);
+  panel.querySelector('.privacy-save').addEventListener('click',()=>saveChoice(panel.querySelector('.privacy-analytics').checked));
+  panel.querySelector('.privacy-essential').addEventListener('click',()=>saveChoice(false));
+  panel.querySelector('.privacy-close').addEventListener('click',closePanel);
+  const stored = readChoice();
+  if (!stored) { banner.hidden = false; }
+  else if (stored.analytics) { panel.querySelector('.privacy-analytics').checked = true; }
+  const footer = document.querySelector('footer .legal');
+  if (footer && !footer.querySelector('[data-privacy-settings]')) {
+    const link = document.createElement('button');
+    link.type = 'button'; link.className = 'privacy-settings-link'; link.dataset.privacySettings = '';
+    link.textContent = 'Cookie settings';
+    link.addEventListener('click',()=>{ banner.hidden=false; openPanel(); });
+    footer.append(' · ',link);
+  }
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)closePanel();});
 })();
