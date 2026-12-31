@@ -369,3 +369,6 @@ input,select,textarea{max-width:100%;font-size:16px}
   outline:3px solid #ffbf8b;
   outline-offset:4px;
 }
+
+/* Keep the page-specific footer photograph visible above the footer base; the legacy generic overlay was covering it. */
+footer.averse-footer::before{display:none!important}
