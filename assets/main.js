@@ -286,7 +286,7 @@ if (!calmMotion && 'IntersectionObserver' in window) {
   };
   const banner = document.createElement('section');
   banner.className = 'privacy-banner';
-  banner.setAttribute('aria-label','Privacy and cookie preferences');
+  banner.setAttribute('aria-label','Privacy and storage preferences');
   banner.setAttribute('aria-live','polite');
   banner.hidden = true;
   banner.innerHTML = '<div class="privacy-copy"><strong>Privacy choices</strong><p>This site stores your theme and privacy preference on this device. No advertising or analytics trackers are currently active.</p><a href="privacy.html">Read the Privacy Policy</a></div><div class="privacy-actions"><button type="button" class="privacy-accept">Accept essential</button><button type="button" class="privacy-settings">Settings</button></div>';
@@ -294,7 +294,7 @@ if (!calmMotion && 'IntersectionObserver' in window) {
   panel.className = 'privacy-panel';
   panel.hidden = true;
   panel.setAttribute('aria-hidden','true');
-  panel.innerHTML = '<div class="privacy-panel-inner" role="dialog" aria-modal="true" aria-labelledby="privacy-panel-title"><h2 id="privacy-panel-title">Privacy settings</h2><p>Essential storage keeps the site working and remembers your choices. Optional analytics are not currently installed and will not run unless you opt in after they are introduced.</p><label class="privacy-choice"><input type="checkbox" checked disabled> Essential storage (always active)</label><label class="privacy-choice"><input type="checkbox" class="privacy-analytics"> Optional analytics (currently inactive)</label><div class="privacy-actions"><button type="button" class="privacy-save">Save choices</button><button type="button" class="privacy-essential">Use essential only</button><button type="button" class="privacy-close">Close</button></div></div>';
+  panel.innerHTML = '<div class="privacy-panel-inner" role="dialog" aria-modal="true" aria-labelledby="privacy-panel-title"><h2 id="privacy-panel-title">Privacy settings</h2><p>Essential storage keeps the site working and remembers your choices. Optional analytics are not currently installed and will not run unless you opt in after they are introduced.</p><label class="privacy-choice"><input type="checkbox" checked disabled> Essential storage (always active)</label><label class="privacy-choice"><input type="checkbox" class="privacy-analytics" disabled> Optional analytics (not installed)</label><div class="privacy-actions"><button type="button" class="privacy-save">Save choices</button><button type="button" class="privacy-essential">Use essential only</button><button type="button" class="privacy-close">Close</button></div></div>';
   document.body.append(banner,panel);
   let privacyOpener = null;
   const openPanel = opener => { privacyOpener = opener || document.activeElement; panel.hidden = false; panel.setAttribute('aria-hidden','false'); panel.querySelector('.privacy-analytics').focus(); };
