@@ -275,3 +275,20 @@ footer.averse-footer>:not(.footer-image):not(.footer-shade){position:relative;z-
 footer.averse-footer .wrap{min-width:0}
 footer.averse-footer a{overflow-wrap:anywhere}
 @media(max-width:700px){footer.averse-footer>.footer-image{opacity:.38}footer.averse-footer .footer-credit{margin-left:0}}
+
+/* Accessible privacy controls */
+.privacy-banner{position:fixed;z-index:120;left:1rem;right:1rem;bottom:1rem;display:flex;align-items:center;justify-content:space-between;gap:1.25rem;max-width:860px;margin-inline:auto;padding:1rem 1.15rem;background:#fff;color:#18243a;border:1px solid #9aa6b8;box-shadow:0 12px 36px rgba(9,24,46,.22)}
+.privacy-banner[hidden],.privacy-panel[hidden]{display:none}
+.privacy-copy{min-width:0}.privacy-copy strong{display:block;color:#0e2240;font-size:1rem}.privacy-copy p{margin:.25rem 0;font-size:.9rem;line-height:1.45}.privacy-copy a{font-weight:700}
+.privacy-actions{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
+.privacy-actions button{min-height:44px;padding:.55rem .85rem;border:1px solid #0e2240;background:#0e2240;color:#fff;font:700 .9rem Roboto,Arial,sans-serif;cursor:pointer}
+.privacy-actions button:hover{background:#8e410d;border-color:#8e410d}
+.privacy-actions .privacy-settings,.privacy-actions .privacy-close{background:#fff;color:#0e2240}
+.privacy-panel{position:fixed;z-index:121;inset:0;display:grid;place-items:center;padding:1rem;background:rgba(9,24,46,.55)}
+.privacy-panel-inner{width:min(100%,540px);padding:1.5rem;background:#fff;color:#18243a;border:1px solid #9aa6b8;box-shadow:0 16px 48px rgba(0,0,0,.25)}
+.privacy-panel-inner h2{font-size:1.55rem}.privacy-panel-inner p{line-height:1.5}
+.privacy-choice{display:flex;align-items:center;gap:.7rem;margin:1rem 0;font-weight:500}.privacy-choice input{width:1.15rem;height:1.15rem;margin:0;accent-color:#0e2240}
+.privacy-settings-link{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.privacy-banner :focus-visible,.privacy-panel :focus-visible{outline:3px solid #b4540f;outline-offset:3px}
+@media(max-width:620px){.privacy-banner{left:.5rem;right:.5rem;bottom:.5rem;display:block;padding:.9rem}.privacy-actions{margin-top:.8rem}.privacy-actions button{flex:1 1 auto}.privacy-panel-inner{max-height:90vh;overflow:auto}}
+@media(prefers-reduced-motion:reduce){.privacy-banner,.privacy-panel{scroll-behavior:auto}}
