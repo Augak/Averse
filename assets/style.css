@@ -438,3 +438,35 @@ footer.averse-footer::before{display:none!important}
   }
   .site-footer .averse-wa-qr-link{width:7rem;padding:.35rem}
 }
+
+
+/* Image-led mobile navigation and footer */
+@media (max-width:1100px){
+  header nav{
+    background-color:#0b203b;
+    background-image:linear-gradient(112deg,rgba(5,19,39,.91),rgba(8,30,55,.84)),url("img/iverifyai.jpg");
+    background-position:center 42%;
+    background-size:cover;
+    background-repeat:no-repeat;
+    border-bottom:1px solid rgba(255,255,255,.18);
+    box-shadow:0 14px 28px rgba(5,16,31,.2);
+  }
+  header nav a{color:#f5f7fb}
+  header nav a[aria-current],header nav a:hover{color:#ffbd8c}
+  header nav .sub-t{color:#fff}
+  header nav .sub{background:rgba(5,20,39,.88);border-left:3px solid var(--peach)}
+  header nav .sub a{color:#f5f7fb}
+  header nav .sub a:hover{color:#ffbd8c}
+}
+footer.averse-footer{
+  background-color:#071a31;
+  background-image:linear-gradient(110deg,rgba(4,16,34,.93),rgba(5,22,43,.86) 52%,rgba(4,16,34,.94)),url("img/image_7d098c07.jpg");
+  background-size:cover;
+  background-position:center 48%;
+}
+footer.averse-footer>.footer-image{background-image:url("img/image_7d098c07.jpg");opacity:.48}
+@media(prefers-reduced-data:reduce){
+  header nav{background-image:linear-gradient(112deg,rgba(5,19,39,.96),rgba(8,30,55,.93))}
+  footer.averse-footer{background-image:linear-gradient(110deg,rgba(4,16,34,.97),rgba(5,22,43,.94))}
+  footer.averse-footer>.footer-image{display:none}
+}
