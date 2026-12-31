@@ -1,18 +1,33 @@
-// Use a still, page-specific footer photograph. No video is loaded or played.
+// Use one lightweight, repository-hosted footer image per page. No remote image service is required.
 (() => {
   const footer = document.querySelector('footer');
-  if (!footer) return;
+  if (!footer || footer.querySelector('.footer-image')) return;
   footer.classList.add('averse-footer');
-  footer.querySelectorAll('video, .footer-video, .footer-shade, .footer-image').forEach(el => el.remove());
-  const pageKey = location.pathname.endsWith('/') ? (location.pathname.slice(0, -1) || '/') : location.pathname;
+  const path = location.pathname.toLowerCase();
+  const imageByPage = [
+    [/moses-kamps/, 'moses-ncc.jpg'],
+    [/kastine-augak/, 'kastine.jpg'],
+    [/paul-byamukama/, 'image_7d098c07.jpg'],
+    [/somagpt/, 'somagpt.jpg'],
+    [/soma-analytics|analytics/, 'soma-analytics-dashboard.svg'],
+    [/jobora/, 'jobora.jpg'],
+    [/iverifyai/, 'iverifyai.jpg'],
+    [/contact|support|join/, 'moses-ncc.jpg'],
+    [/blog|guide|resource/, 'jobora.jpg'],
+    [/service|pricing/, 'soma-analytics-dashboard.svg']
+  ];
+  const match = imageByPage.find(([pattern]) => pattern.test(path));
+  const fallbackImages = ['image_7d098c07.jpg','somagpt.jpg','jobora.jpg','iverifyai.jpg','kastine.jpg'];
+  const file = match ? match[1] : fallbackImages[[...path].reduce((n,c)=>n+c.charCodeAt(0),0)%fallbackImages.length];
+  const script = document.querySelector('script[src*="assets/main.js"],script[src*="assets/js/main.js"]');
+  if (!script) return;
+  const scriptUrl = new URL(script.getAttribute('src'), location.href);
+  const siteRoot = new URL(scriptUrl.pathname.endsWith('/assets/js/main.js') ? '../../' : '../', scriptUrl);
+  const imageUrl = new URL('assets/img/' + file, siteRoot).href;
   const image = document.createElement('div');
   image.className = 'footer-image';
   image.setAttribute('aria-hidden', 'true');
-  image.style.backgroundImage = 'url("https://picsum.photos/seed/averse-' + encodeURIComponent(pageKey) + '/1800/900")';
-  const shade = document.createElement('div');
-  shade.className = 'footer-shade';
-  shade.setAttribute('aria-hidden', 'true');
-  footer.prepend(shade);
+  image.style.backgroundImage = 'url("' + imageUrl + '")';
   footer.prepend(image);
 })();
 
@@ -27,7 +42,7 @@ if (burger && nav) burger.addEventListener('click', () => burger.setAttribute('a
 document.querySelectorAll('.sub-t').forEach(b => b.addEventListener('click', () =>
   b.setAttribute('aria-expanded', b.parentElement.classList.toggle('open'))));
 addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
+  if (e.key !== 'Escape' || !nav) return;
   nav.classList.remove('on'); document.querySelectorAll('li.open').forEach(li => li.classList.remove('open'));
   document.activeElement.blur();
 });
