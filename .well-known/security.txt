@@ -1,4 +1,4 @@
-Contact: mailto:kastineaugak@gmail.com
+Contact: mailto:averselabs@gmail.com
 Preferred-Languages: en
 Canonical: https://augak.github.io/Averse/.well-known/security.txt
 Policy: https://augak.github.io/Averse/contact.html
