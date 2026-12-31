@@ -27,8 +27,14 @@
   const image = document.createElement('div');
   image.className = 'footer-image';
   image.setAttribute('aria-hidden', 'true');
-  image.style.backgroundImage = 'url("' + imageUrl + '")';
   footer.prepend(image);
+  const loadFooterImage = () => { image.style.backgroundImage = 'url("' + imageUrl + '")'; };
+  if ('IntersectionObserver' in window) {
+    const footerObserver = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) { loadFooterImage(); footerObserver.disconnect(); }
+    }, { rootMargin: '240px' });
+    footerObserver.observe(footer);
+  } else loadFooterImage();
 })();
 
 
