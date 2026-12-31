@@ -290,10 +290,19 @@ if (!calmMotion && 'IntersectionObserver' in window) {
   panel.setAttribute('aria-hidden','true');
   panel.innerHTML = '<div class="privacy-panel-inner" role="dialog" aria-modal="true" aria-labelledby="privacy-panel-title"><h2 id="privacy-panel-title">Privacy settings</h2><p>Essential storage keeps the site working and remembers your choices. Optional analytics are not currently installed and will not run unless you opt in after they are introduced.</p><label class="privacy-choice"><input type="checkbox" checked disabled> Essential storage (always active)</label><label class="privacy-choice"><input type="checkbox" class="privacy-analytics"> Optional analytics (currently inactive)</label><div class="privacy-actions"><button type="button" class="privacy-save">Save choices</button><button type="button" class="privacy-essential">Use essential only</button><button type="button" class="privacy-close">Close</button></div></div>';
   document.body.append(banner,panel);
-  const openPanel = () => { panel.hidden = false; panel.setAttribute('aria-hidden','false'); panel.querySelector('.privacy-analytics').focus(); };
-  const closePanel = () => { panel.hidden = true; panel.setAttribute('aria-hidden','true'); };
+  let privacyOpener = null;
+  const openPanel = opener => { privacyOpener = opener || document.activeElement; panel.hidden = false; panel.setAttribute('aria-hidden','false'); panel.querySelector('.privacy-analytics').focus(); };
+  const closePanel = () => { panel.hidden = true; panel.setAttribute('aria-hidden','true'); privacyOpener?.focus(); };
+  panel.addEventListener('keydown',e=>{
+    if(e.key!=='Tab') return;
+    const focusable=[...panel.querySelectorAll('button:not([disabled]),input:not([disabled]),a[href]')];
+    if(!focusable.length) return;
+    const first=focusable[0], last=focusable[focusable.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  });
   banner.querySelector('.privacy-accept').addEventListener('click',()=>saveChoice(false));
-  banner.querySelector('.privacy-settings').addEventListener('click',openPanel);
+  banner.querySelector('.privacy-settings').addEventListener('click',e=>openPanel(e.currentTarget));
   panel.querySelector('.privacy-save').addEventListener('click',()=>saveChoice(panel.querySelector('.privacy-analytics').checked));
   panel.querySelector('.privacy-essential').addEventListener('click',()=>saveChoice(false));
   panel.querySelector('.privacy-close').addEventListener('click',closePanel);
@@ -305,7 +314,7 @@ if (!calmMotion && 'IntersectionObserver' in window) {
     const link = document.createElement('button');
     link.type = 'button'; link.className = 'privacy-settings-link'; link.dataset.privacySettings = '';
     link.textContent = 'Cookie settings';
-    link.addEventListener('click',()=>{ banner.hidden=false; openPanel(); });
+    link.addEventListener('click',()=>{ banner.hidden=false; openPanel(link); });
     footer.append(' · ',link);
   }
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)closePanel();});
@@ -320,6 +329,7 @@ if (!calmMotion && 'IntersectionObserver' in window) {
     {label:'+256 775 991642', value:'+256775991642'}
   ];
   const makeChooser = (mode) => {
+    const opener = document.activeElement;
     document.querySelector('.contact-choice-backdrop')?.remove();
     const backdrop = document.createElement('div');
     backdrop.className = 'contact-choice-backdrop';
@@ -343,11 +353,19 @@ if (!calmMotion && 'IntersectionObserver' in window) {
     });
     const close = document.createElement('button');
     close.type = 'button'; close.className = 'contact-choice-close'; close.textContent = 'Cancel';
-    close.addEventListener('click',() => backdrop.remove());
+    const closeDialog = () => { backdrop.remove(); opener?.focus(); };
+    close.addEventListener('click',closeDialog);
     dialog.append(close); backdrop.append(dialog); document.body.append(backdrop);
-    close.focus();
-    backdrop.addEventListener('click',e => { if (e.target === backdrop) backdrop.remove(); });
-    backdrop.addEventListener('keydown',e => { if (e.key === 'Escape') backdrop.remove(); });
+    dialog.querySelector('.contact-choice-option')?.focus();
+    backdrop.addEventListener('click',e => { if (e.target === backdrop) closeDialog(); });
+    backdrop.addEventListener('keydown',e => {
+      if(e.key==='Escape'){closeDialog();return;}
+      if(e.key!=='Tab') return;
+      const focusable=[...dialog.querySelectorAll('a[href],button:not([disabled])')];
+      const first=focusable[0],last=focusable[focusable.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    });
   };
   document.querySelectorAll('.call-fab').forEach(link => {
     link.href = '#'; link.addEventListener('click',e => { e.preventDefault(); makeChooser('call'); });
