@@ -372,3 +372,17 @@ input,select,textarea{max-width:100%;font-size:16px}
 
 /* Keep the page-specific footer photograph visible above the footer base; the legacy generic overlay was covering it. */
 footer.averse-footer::before{display:none!important}
+
+/* WhatsApp invitation: a dedicated, centered panel at the very bottom of each footer. */
+.averse-wa-qr{position:relative;z-index:1;width:100%;padding:2.75rem 1rem 1.25rem;margin:2.25rem auto 0;text-align:center}
+.averse-wa-qr-card{position:relative;max-width:48rem;margin:0 auto;padding:5.25rem clamp(1rem,4vw,3rem) 2rem;background:rgba(12,16,19,.94);border:1px solid rgba(255,255,255,.07);border-radius:18px;color:#f4f5f6;box-shadow:0 16px 42px rgba(0,0,0,.22)}
+.averse-wa-qr-brand{position:absolute;top:0;left:50%;transform:translate(-50%,-48%);width:7rem;height:7rem;padding:.45rem;border-radius:50%;display:grid;place-items:center;background:#fff;border:4px solid rgba(255,255,255,.9);overflow:hidden}
+.averse-wa-qr-brand img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+.averse-wa-qr h2{margin:0 auto .55rem;max-width:100%;font-size:clamp(1.55rem,4vw,2.65rem);line-height:1.18;color:#f6f7f8;font-weight:700}
+.averse-wa-qr .averse-wa-qr-subtitle{margin:0 0 1.65rem;color:#aeb4ba;font-size:clamp(1rem,2.5vw,1.45rem)}
+.averse-wa-qr-link{display:inline-flex;align-items:center;justify-content:center;width:min(100%,24rem);padding:1rem;background:#fff;border-radius:22px;text-decoration:none}
+.averse-wa-qr-link img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;image-rendering:pixelated}
+.averse-wa-qr-hint{max-width:34rem;margin:1rem auto 0;color:#c4c9ce;font-size:.9rem;line-height:1.5}
+.averse-wa-qr-link:focus-visible{outline:3px solid #25d366;outline-offset:5px}
+@media(max-width:600px){.averse-wa-qr{padding:2.5rem .75rem .75rem;margin-top:1.75rem}.averse-wa-qr-card{padding:4.7rem 1rem 1.5rem;border-radius:14px}.averse-wa-qr-brand{width:6rem;height:6rem}.averse-wa-qr-link{width:min(100%,20rem);padding:.75rem;border-radius:16px}}
+@media(prefers-reduced-motion:reduce){.averse-wa-qr *{scroll-behavior:auto}}
