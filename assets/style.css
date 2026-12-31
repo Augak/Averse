@@ -343,3 +343,6 @@ input,select,textarea{max-width:100%;font-size:16px}
   .quote-btn{padding:.3rem .65rem;font-size:.75rem}
   .call{font-size:.85rem}
 }
+
+/* Team photography: responsive crop, stable dimensions and readable caption. */
+.about-team-photo{margin:0;min-width:0;overflow:hidden;background:#eef2f4;border:1px solid #d8e0e5}.about-team-photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center 28%}.about-team-photo figcaption{padding:.8rem 1rem;color:#465668;font-size:.9rem;line-height:1.5}
