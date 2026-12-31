@@ -62,17 +62,15 @@ if (WHATSAPP_GROUP) document.querySelectorAll('a[data-wa], a.wa').forEach(a => {
   if (label) label.textContent = 'Join Averse WhatsApp group';
 });
 
-// Add a scannable WhatsApp group invitation below the footer social links on every page.
+// Place the WhatsApp group invitation as the final element at the bottom of every footer.
 (() => {
-  const social = document.querySelector('footer .footer-social');
-  if (!social || social.parentElement.querySelector('.averse-wa-qr')) return;
-  const section = document.createElement('div');
+  const footer = document.querySelector('footer.site-footer');
+  if (!footer || footer.querySelector('.averse-wa-qr')) return;
+  const section = document.createElement('section');
   section.className = 'averse-wa-qr';
-  section.innerHTML = '<a href="https://chat.whatsapp.com/DRfy8Es1vZmEEKLu9Mpsku?s=qs&p=a&iam=2" target="_blank" rel="noopener noreferrer" aria-label="Open the Averse WhatsApp help group"><img src="assets/img/averse-whatsapp-group-qr.svg" width="144" height="144" loading="lazy" decoding="async" alt="QR code to join the Averse WhatsApp help group"><span>Scan to join our WhatsApp help group</span></a>';
-  social.insertAdjacentElement('afterend', section);
-  const style = document.createElement('style');
-  style.textContent = '.averse-wa-qr{margin-top:18px;max-width:176px}.averse-wa-qr a{display:inline-flex;flex-direction:column;align-items:flex-start;gap:8px;color:inherit;text-decoration:none}.averse-wa-qr img{display:block;width:144px;height:144px;max-width:100%;padding:6px;background:#fff;border-radius:8px;object-fit:contain}.averse-wa-qr span{font-size:.82rem;line-height:1.45;max-width:170px}.averse-wa-qr a:focus-visible{outline:2px solid currentColor;outline-offset:5px}';
-  document.head.append(style);
+  section.setAttribute('aria-labelledby', 'averse-wa-qr-title');
+  section.innerHTML = '<div class="averse-wa-qr-card"><div class="averse-wa-qr-brand"><img src="assets/img/logo.png" width="104" height="104" loading="lazy" decoding="async" alt="Averse logo"></div><h2 id="averse-wa-qr-title">Averselabs WhatsApp help chat</h2><p class="averse-wa-qr-subtitle">WhatsApp group</p><a class="averse-wa-qr-link" href="https://chat.whatsapp.com/DRfy8Es1vZmEEKLu9Mpsku?s=qs&p=a&iam=2" target="_blank" rel="noopener noreferrer" aria-label="Open the Averse WhatsApp help group"><img src="assets/img/averse-whatsapp-group-qr.svg" width="300" height="300" loading="lazy" decoding="async" alt="Scan this QR code to join the Averse WhatsApp help group"></a><p class="averse-wa-qr-hint">Scan the QR code with your phone camera to join the group, or tap the code to open WhatsApp.</p></div>';
+  footer.append(section);
 })();
 const waNote = document.getElementById('wa-note');
 if (waNote && WHATSAPP) waNote.textContent = 'Opens a chat with the studio.';
