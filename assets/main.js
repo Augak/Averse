@@ -34,7 +34,7 @@
 
 // Put your WhatsApp number here: country code + number, digits only (e.g. 2567XXXXXXXX).
 const WHATSAPP = '256775991642';
-const EMAIL = 'kastineaugak@gmail.com';
+const EMAIL = 'averselabs@gmail.com';
 const waLink = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
 const burger = document.querySelector('.burger'), nav = document.querySelector('nav');
@@ -313,7 +313,7 @@ if (!calmMotion && 'IntersectionObserver' in window) {
   if (footer && !footer.querySelector('[data-privacy-settings]')) {
     const link = document.createElement('button');
     link.type = 'button'; link.className = 'privacy-settings-link'; link.dataset.privacySettings = '';
-    link.textContent = 'Cookie settings';
+    link.textContent = 'Privacy settings';
     link.addEventListener('click',()=>{ banner.hidden=false; openPanel(link); });
     footer.append(' · ',link);
   }
