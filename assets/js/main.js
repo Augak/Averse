@@ -1,7 +1,7 @@
 // Use a lightweight local footer photograph; do not request remote image services.
 (() => {
   const footer = document.querySelector('footer');
-  if (!footer || footer.dataset.averseFooterReady === 'true') return;
+  if (!footer || footer.dataset.averseFooterReady === 'true' || document.querySelector('script[src*="assets/main.js"]')) return;
   footer.dataset.averseFooterReady = 'true';
   const path = location.pathname.toLowerCase();
   const images = [
