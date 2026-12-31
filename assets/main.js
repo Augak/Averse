@@ -18,7 +18,7 @@
 
 
 // Put your WhatsApp number here: country code + number, digits only (e.g. 2567XXXXXXXX).
-const WHATSAPP = '';
+const WHATSAPP = '256775991642';
 const EMAIL = 'kastineaugak@gmail.com';
 const waLink = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
@@ -294,4 +294,50 @@ if (!calmMotion && 'IntersectionObserver' in window) {
     footer.append(' · ',link);
   }
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)closePanel();});
+})();
+
+
+// Contact shortcuts: let visitors choose the number before opening their phone app.
+(() => {
+  const numbers = [
+    {label:'+256 746 648757', value:'+256746648757'},
+    {label:'+256 740 593707', value:'+256740593707'},
+    {label:'+256 775 991642', value:'+256775991642'}
+  ];
+  const makeChooser = (mode) => {
+    document.querySelector('.contact-choice-backdrop')?.remove();
+    const backdrop = document.createElement('div');
+    backdrop.className = 'contact-choice-backdrop';
+    const dialog = document.createElement('section');
+    dialog.className = 'contact-choice-dialog';
+    dialog.setAttribute('role','dialog');
+    dialog.setAttribute('aria-modal','true');
+    dialog.setAttribute('aria-labelledby','contact-choice-title');
+    const title = document.createElement('h2');
+    title.id = 'contact-choice-title';
+    title.textContent = mode === 'call' ? 'Choose a number to call' : 'Choose a number to message';
+    const intro = document.createElement('p');
+    intro.textContent = 'Select an Averse contact number to continue in your phone app.';
+    dialog.append(title,intro);
+    numbers.forEach(item => {
+      const link = document.createElement('a');
+      link.className = 'contact-choice-option';
+      link.href = mode === 'call' ? 'tel:' + item.value : 'sms:' + item.value;
+      link.textContent = item.label;
+      dialog.append(link);
+    });
+    const close = document.createElement('button');
+    close.type = 'button'; close.className = 'contact-choice-close'; close.textContent = 'Cancel';
+    close.addEventListener('click',() => backdrop.remove());
+    dialog.append(close); backdrop.append(dialog); document.body.append(backdrop);
+    close.focus();
+    backdrop.addEventListener('click',e => { if (e.target === backdrop) backdrop.remove(); });
+    backdrop.addEventListener('keydown',e => { if (e.key === 'Escape') backdrop.remove(); });
+  };
+  document.querySelectorAll('.call-fab').forEach(link => {
+    link.href = '#'; link.addEventListener('click',e => { e.preventDefault(); makeChooser('call'); });
+  });
+  document.querySelectorAll('.msg-fab').forEach(link => {
+    link.href = '#'; link.addEventListener('click',e => { e.preventDefault(); makeChooser('message'); });
+  });
 })();
