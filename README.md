@@ -209,6 +209,7 @@ For each substantial update, add a short entry below describing what changed and
 
 - Updated the browser favicon to a higher-contrast navy, gold and teal Averse mark for improved small-tab visibility.
 - Updated Cloudflare Pages `_headers` with explicit HTML revalidation and static-asset cache/Expires directives. Confirm the live headers after deployment; Cloudflare edge caching is configured separately.
+- Fixed the Services page floating call shortcut: it now opens the published primary phone number instead of linking to the contact page with a placeholder label.
 - Updated this README to use the canonical `https://averse.site/` domain and document the current static-site and Cloudflare Pages setup.
 
 ## Collaboration
