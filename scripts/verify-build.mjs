@@ -15,12 +15,8 @@ const redirects = read('_redirects');
 const robots = read('robots.txt');
 const sitemap = read('sitemap.xml');
 const checks = [
+  [!redirects.includes(' 200') && !redirects.includes('/index.html'), 'no conflicting internal rewrites or SPA catch-all'],
   [redirects.includes('https://www.averse.site/* https://averse.site/:splat 301!'), 'HTTPS www-to-apex redirect'],
-  [redirects.includes('/* /index.html 200'), 'SPA fallback redirect'],
-  [redirects.includes('/kastine-augak /kastine-augak.html 200'), 'Kastine clean route'],
-  [redirects.includes('/moses-kamps /moses-kamps.html 200'), 'Moses clean route'],
-  [redirects.includes('/paul-byamukama /paul-byamukama.html 200'), 'Paul clean route'],
-  [redirects.includes('/services /services.html 200'), 'Services clean route'],
   [html.includes('Built in Uganda, aiming to be useful globally'), 'correct homepage mission text'],
   [!html.includes('globallyglob'), 'no homepage mission typo'],
   [html.includes('data-to="4">4</b><span>products built'), 'products-built counter has nonzero initial value'],
@@ -34,6 +30,7 @@ const checks = [
 ];
 
 for (const page of ['kastine-augak.html', 'moses-kamps.html', 'paul-byamukama.html']) {
+  checks.push([existsSync(join(dist, page)), page + ' is present as a static founder page']);
   const pageExists = existsSync(join(dist, page));
   const pageHtml = pageExists ? read(page) : '';
   checks.push([pageExists && pageHtml.includes('class="founder-socials"') && pageHtml.includes('href="https://'), page + ' has real social profile links']);
