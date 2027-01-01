@@ -500,3 +500,24 @@ header :is(.logo,.brand)>*{display:none!important}
 header :is(.logo,.brand)::before{content:"";display:block;width:100%;height:100%;background:url("img/logo.png") center/contain no-repeat}
 [data-theme=dark] header :is(.logo,.brand)::before{background-image:url("img/logo-light.png")}
 @media(max-width:520px){header :is(.logo,.brand){flex-basis:124px;width:124px;height:38px;min-width:124px}}
+
+/* Final responsive layout guardrails: keep content readable and prevent narrow-screen overflow. */
+@media(max-width:900px){
+  .split{grid-template-columns:minmax(0,1fr);gap:2rem}
+  .cols,.grid,.members{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{flex-wrap:wrap;gap:1.5rem}
+  .story li{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem}
+}
+@media(max-width:600px){
+  section{padding:3.25rem 0}
+  .wrap{padding-left:1rem;padding-right:1rem}
+  .split,.cols,.grid,.members,.cols.four{grid-template-columns:minmax(0,1fr)}
+  .story li,.posts a{grid-template-columns:minmax(0,1fr);gap:1rem}
+  .posts .ph{grid-row:auto}
+  .stats{justify-content:flex-start;gap:1.25rem}
+  .btns{gap:.75rem}
+  .btns .btn{flex:1 1 100%;width:100%}
+  .hero{padding:4rem 0}
+  img,video,iframe{max-width:100%}
+}
