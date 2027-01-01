@@ -146,14 +146,38 @@ check("Content-Type: application/ai-catalog+json; charset=utf-8" in headers, "_h
 check("Content-Type: text/markdown; charset=utf-8" in headers, "_headers must set the agent skill content type")
 
 
-# Header brand consistency: all pages use the Services-page logo assets.
-for css_path, light_asset, dark_asset in (
-    ("assets/style.css", 'img/logo.png', 'img/logo-light.png'),
-    ("assets/css/style.css", '../img/logo.png', '../img/logo-light.png'),
-):
-    css_text = (ROOT / css_path).read_text(encoding="utf-8")
-    check(f'background:url("{light_asset}")' in css_text, f"{css_path}: shared light header logo is configured")
-    check(f'background-image:url("{dark_asset}")' in css_text, f"{css_path}: shared dark header logo is configured")
+
+# Footer logo images must be real home links on every HTML page.
+class FooterLogoAudit(HTMLParser):
+    def __init__(self, page: Path) -> None:
+        super().__init__(convert_charrefs=True)
+        self.page = page
+        self.anchor_href: str | None = None
+        self.errors: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs) -> None:
+        a = dict(attrs)
+        if tag == "a":
+            self.anchor_href = a.get("href")
+        elif tag == "img" and "flogo" in a.get("class", "").split():
+            href = self.anchor_href or ""
+            resolved = (self.page.parent / href.split("#", 1)[0].split("?", 1)[0]).resolve()
+            if not href or not resolved.is_file() or resolved.name.lower() != "index.html":
+                self.errors.append(f"{self.page.relative_to(ROOT)}: footer logo is not linked to a valid home index")
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "a":
+            self.anchor_href = None
+
+for html_path in ROOT.rglob("*.html"):
+    if any(part in {".git", "node_modules"} for part in html_path.parts):
+        continue
+    try:
+        audit = FooterLogoAudit(html_path)
+        audit.feed(html_path.read_text(encoding="utf-8"))
+        errors.extend(audit.errors)
+    except Exception as exc:
+        errors.append(f"Could not audit footer logo in {html_path.relative_to(ROOT)}: {exc}")
 
 print(f"Averse quality checks: {checks} assertions; {len(locations) if 'locations' in locals() else 0} sitemap URLs; {len(found_tools)} WebMCP forms found.")
 if errors:
