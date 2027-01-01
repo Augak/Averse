@@ -1,0 +1,7 @@
+https://www.averse.site/* https://averse.site/:splat 301!
+/kastine-augak /kastine-augak.html 200
+/moses-kamps /moses-kamps.html 200
+/paul-byamukama /paul-byamukama.html 200
+/services /services.html 200
+/services/ /services/index.html 200
+/* /index.html 200
