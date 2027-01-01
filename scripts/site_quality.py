@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Dependency-free release checks for Averse's static site and agent discovery."""
+from __future__ import annotations
+
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parents[1]
+errors: list[str] = []
+checks = 0
+
+
+def check(condition: bool, message: str) -> None:
+    global checks
+    checks += 1
+    if not condition:
+        errors.append(message)
+
+
+class FormAudit(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.forms: list[dict] = []
+        self.current: dict | None = None
+        self.jsonld: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs) -> None:
+        a = dict(attrs)
+        if tag == "form":
+            self.current = {"name": a.get("toolname"), "description": a.get("tooldescription"), "fields": []}
+            self.forms.append(self.current)
+        elif self.current is not None and tag in {"input", "select", "textarea"}:
+            if a.get("type", "").lower() not in {"submit", "button", "reset", "image"}:
+                self.current["fields"].append((a.get("name"), a.get("toolparamdescription")))
+        if tag == "script" and a.get("type", "").lower() == "application/ld+json":
+            self._capture_jsonld = True
+            self._jsonld_parts = []
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "form":
+            self.current = None
+        if tag == "script" and getattr(self, "_capture_jsonld", False):
+            self.jsonld.append("".join(self._jsonld_parts))
+            self._capture_jsonld = False
+
+    def handle_data(self, data: str) -> None:
+        if getattr(self, "_capture_jsonld", False):
+            self._jsonld_parts.append(data)
+
+
+def local_file_for_url(url: str) -> Path | None:
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or parsed.netloc != "averse.site":
+        return None
+    path = parsed.path.lstrip("/")
+    candidate = ROOT / (path or "index.html")
+    if candidate.is_file():
+        return candidate
+    index = candidate / "index.html"
+    if index.is_file():
+        return index
+    return None
+
+
+# Discovery resources.
+try:
+    ard = json.loads((ROOT / ".well-known/ard.json").read_text(encoding="utf-8"))
+    check(ard.get("specVersion") == "1.0", "ARD: specVersion must be 1.0")
+    check(isinstance(ard.get("entries"), list) and bool(ard["entries"]), "ARD: entries must be a non-empty array")
+    for i, entry in enumerate(ard.get("entries", [])):
+        for key in ("identifier", "displayName", "type", "url", "description", "version", "representativeQueries", "capabilities"):
+            check(key in entry, f"ARD entry {i}: missing {key}")
+        check(bool(entry.get("representativeQueries")), f"ARD entry {i}: representativeQueries is empty")
+        check(bool(entry.get("capabilities")), f"ARD entry {i}: capabilities is empty")
+        if entry.get("url"):
+            check(local_file_for_url(entry["url"]) is not None, f"ARD entry {i}: target does not map to a repository file")
+except Exception as exc:
+    errors.append(f"ARD JSON could not be parsed: {exc}")
+
+llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+check(bool(re.search(r"^#\s+\S", llms, re.M)), "llms.txt must start with an H1 heading")
+check("https://averse.site/" in llms, "llms.txt must identify the canonical website")
+
+robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+check("Sitemap: https://averse.site/sitemap.xml" in robots, "robots.txt must advertise the XML sitemap")
+check("Agentmap: https://averse.site/.well-known/ard.json" in robots, "robots.txt must advertise the ARD manifest")
+
+# Sitemap structure, uniqueness and local target coverage.
+try:
+    root = ET.parse(ROOT / "sitemap.xml").getroot()
+    ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    locations = [node.text or "" for node in root.findall(".//sm:loc", ns)]
+    check(len(locations) > 0, "sitemap.xml contains no URL locations")
+    check(len(locations) == len(set(locations)), "sitemap.xml contains duplicate URLs")
+    for loc in locations:
+        check(local_file_for_url(loc) is not None, f"Sitemap URL has no matching file: {loc}")
+except Exception as exc:
+    errors.append(f"sitemap.xml could not be parsed: {exc}")
+
+# Check every sitemap HTML page's JSON-LD and the four declared browser tools.
+expected_tools = {
+    "choose_project_service",
+    "prepare_project_enquiry",
+    "prepare_team_application",
+    "search_averse_help",
+}
+found_tools: set[str] = set()
+for loc in locations if "locations" in locals() else []:
+    page = local_file_for_url(loc)
+    if not page or page.suffix.lower() != ".html":
+        continue
+    parser = FormAudit()
+    try:
+        parser.feed(page.read_text(encoding="utf-8"))
+    except Exception as exc:
+        errors.append(f"Could not parse {page.relative_to(ROOT)}: {exc}")
+        continue
+    for raw in parser.jsonld:
+        try:
+            json.loads(raw)
+            check(True, "")
+        except Exception as exc:
+            errors.append(f"Invalid JSON-LD in {page.relative_to(ROOT)}: {exc}")
+    for form in parser.forms:
+        if not form["name"]:
+            continue
+        found_tools.add(form["name"])
+        check(bool(form["description"]), f"{page.relative_to(ROOT)}: WebMCP form {form['name']} has no tooldescription")
+        check(bool(form["fields"]), f"{page.relative_to(ROOT)}: WebMCP form {form['name']} has no named fields")
+        for name, description in form["fields"]:
+            check(bool(name), f"{page.relative_to(ROOT)}: WebMCP form {form['name']} has an unnamed field")
+            check(bool(description), f"{page.relative_to(ROOT)}: WebMCP field {name or '(unnamed)'} has no toolparamdescription")
+
+for name in sorted(expected_tools - found_tools):
+    errors.append(f"Missing expected WebMCP tool form: {name}")
+for name in sorted(found_tools - expected_tools):
+    errors.append(f"Unexpected WebMCP tool form (review allow-list): {name}")
+
+headers = (ROOT / "_headers").read_text(encoding="utf-8")
+check("Content-Type: application/ai-catalog+json; charset=utf-8" in headers, "_headers must set the ARD manifest content type")
+check("Content-Type: text/markdown; charset=utf-8" in headers, "_headers must set the agent skill content type")
+
+print(f"Averse quality checks: {checks} assertions; {len(locations) if 'locations' in locals() else 0} sitemap URLs; {len(found_tools)} WebMCP forms found.")
+if errors:
+    print(f"FAIL: {len(errors)} issue(s)")
+    for error in errors:
+        print(f" - {error}")
+    sys.exit(1)
+print("PASS: discovery files, sitemap targets, JSON-LD, WebMCP form annotations and Cloudflare content types are valid.")
