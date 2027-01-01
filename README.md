@@ -335,3 +335,7 @@ The GitHub Actions static-quality workflow and the two hosting deployments must 
 - Replaced the obsolete legacy-page messaging with a complete Products overview for SomaGPT, Soma Analytics, Jobora and iVerifyAI, including accurate status descriptions, product screenshots, links and FAQs.
 - Updated the page canonical URL, Open Graph URL and page/structured-data references to `https://averse.site/products.html`. Product detail pages remain under `/products/`.
 - The Products page remains a static HTML page and is included in the existing sitemap; verify its live deployment and mobile rendering after Cloudflare Pages publishes the commit.
+
+
+- Added a repository-wide internal reference audit for HTML links, fragment targets, scripts, styles, image sources, media sources and CSS `url()` assets. The check runs in GitHub Actions and reports missing local targets with the source page and reference.
+- Made the page-specific footer image an accessible, keyboard-focusable link back to the Averse homepage. The image remains decorative background media while the enclosing anchor provides the home navigation action.
