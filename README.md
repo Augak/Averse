@@ -87,10 +87,10 @@ The site does not require a JavaScript framework or package-manager installation
 
 ## Hosting and deployment
 
-- **Canonical public website:** https://averse.site/
+- **Production:** https://averse.site/ — Cloudflare Pages, automatically deployed from the GitHub production branch.
+- **Staging/preview:** https://augak.github.io/Averse/ — GitHub Pages project site, served from the repository without claiming the production domain.
 - **Source repository:** https://github.com/Augak/Averse
-- **Hosting/CDN:** Cloudflare Pages, with the custom domain connected through Cloudflare.
-- **Deployment source:** the repository's configured production branch (normally `main`).
+- **Assets:** the site is plain static HTML, CSS and JavaScript; root-relative build output is not required and there is no Vite/Astro bundler.
 
 A successful Git commit does not by itself prove that production has deployed. Confirm the Cloudflare Pages deployment status and test the live domain after publishing.
 
@@ -99,7 +99,8 @@ A successful Git commit does not by itself prove that production has deployed. C
 The repository includes:
 
 - `_headers` — response header and cache policy for Cloudflare Pages.
-- `_redirects` — reserved for path-level Pages redirects. Cloudflare's zone-level Single Redirects rule sends `www.averse.site` and the default `averse-bzn.pages.dev` hostname to `https://averse.site`, preserving paths and query strings with a permanent 301; the zone's **Always Use HTTPS** setting is enabled for HTTP requests.
+- `_redirects` — contains one Cloudflare Pages rule redirecting `https://www.averse.site/*` to `https://averse.site/:splat` with a permanent 301. HTTP-to-HTTPS is handled by the Cloudflare zone's **Always Use HTTPS** setting; do not add HTTP redirect rules here.
+- No `CNAME` file is present in the repository. Cloudflare Pages custom-domain routing is configured in Cloudflare; GitHub Pages continues to use the `augak.github.io/Averse/` project URL.
 - No repository `CNAME` file is required for this Cloudflare Pages setup: `averse.site` and `www.averse.site` are active custom domains on the Pages project, and their proxied DNS CNAME records point to the project's `averse-bzn.pages.dev` target.
 - `robots.txt` — crawler access guidance and XML sitemap location.
 - `sitemap.xml` — machine-readable URL discovery.
