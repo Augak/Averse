@@ -196,7 +196,7 @@ Before publishing significant changes, review:
 
 Do not report a score as achieved unless it has been measured on the deployed site. Avoid adding heavy scripts, duplicate schema or unverified claims merely to influence automated audits.
 
-## Change management
+## Automated quality checks\n\nThe repository includes `scripts/site_quality.py`, a dependency-free Python release check, and `.github/workflows/site-quality.yml`, which runs it on pushes to `main`, pull requests and manual dispatch. The check validates the ARD JSON structure and local skill target, the `llms.txt` heading, `robots.txt` sitemap/Agentmap declarations, sitemap XML uniqueness and local file coverage, JSON-LD syntax on sitemap pages, all four expected WebMCP forms and their parameter descriptions, and the Cloudflare content types for agent resources. A passing workflow is a repository-level static check; it does not replace browser-based interaction testing, a live HTTP header audit, Lighthouse/PageSpeed Insights or ARD's official conformance suite.\n\n## Change management
 
 **Every website change should be documented in this README in the same change set.** Update the relevant sections whenever a change affects:
 
@@ -218,10 +218,10 @@ For each substantial update, add a short entry below describing what changed and
 - Updated Cloudflare Pages `_headers` with explicit content types and revalidation policies for the ARD manifest and agent skill Markdown resource.
 
 - Updated the browser favicon to a higher-contrast navy, gold and teal Averse mark for improved small-tab visibility.
-- Updated Cloudflare Pages `_headers` with explicit HTML revalidation and static-asset cache/Expires directives. Confirm the live headers after deployment; Cloudflare edge caching is configured separately.
+- Added automated release checks for sitemap targets, JSON-LD syntax, ARD/llms.txt/robots discovery, WebMCP form annotations and Cloudflare agent-resource content types. The check runs through GitHub Actions on pushes and pull requests.
 - Fixed the Services page floating call shortcut: it now opens the accessible contact-number chooser, which offers the published Averse phone numbers for calling; the message shortcut offers SMS choices.
-- Updated this README to use the canonical `https://averse.site/` domain and document the current static-site and Cloudflare Pages setup.
-- Reworked `_headers`: removed fixed calendar-date `Expires` values, applied explicit revalidation to the homepage and crawler discovery files, set one-day browser and seven-day Cloudflare edge caching for static assets, and added HSTS plus a cross-domain policy header. The Cloudflare Pages deployment succeeded; confirm actual response headers from a live request when performing production QA.
+- Updated this README to use the canonical `https://averse.site/` domain and document the current static-site and Cloudflare Pages setup.\n- A live fetch audit confirmed that the homepage, `llms.txt`, ARD manifest, agent skill, `robots.txt` and the 69-URL XML sitemap are publicly reachable. It also identified a canonical-versus-final-URL mismatch on clean URLs such as `/contact` and `/join`; this requires a separate canonical URL alignment pass.
+- Reworked `_headers`: removed fixed calendar-date `Expires` values, applied explicit revalidation to the homepage and crawler discovery files, set one-day browser and seven-day Cloudflare edge caching for static assets, and added HSTS plus a cross-domain policy header. Confirm actual response headers separately from repository configuration.
 
 ## Collaboration
 
