@@ -272,3 +272,10 @@ The GitHub Actions static-quality workflow and the two hosting deployments must 
 - The full Averse logo used in the site content is retained; the browser-tab icon uses the brand's hexagon-and-three-node mark so it remains recognisable at small sizes.
 - `assets/favicon.svg` is the primary scalable favicon. It uses a high-contrast light mark on a deep navy field and is linked by the homepage and the static-page generator.
 - The favicon is a compact mark-only treatment; it does not replace or recolour the full wordmark used in the website.
+
+
+### Multicolour Averse wordmark and slogan
+
+- Updated the website wordmark to use the six reference colours: green, blue, yellow, red, cyan and magenta.
+- Added the tagline **We Build For Solutions** directly beneath the wordmark in the site header and generated page header/footer branding.
+- Kept the favicon as the compact high-contrast brand symbol for browser tabs.
