@@ -304,3 +304,10 @@ The GitHub Actions static-quality workflow and the two hosting deployments must 
 - Updated the shared Averse logo asset to display the exact slogan **We Build For Solutions** directly beneath the multicolour wordmark, matching the supplied header reference. The same asset is used by the site header and generated-page footer/header branding.
 
 - Removed the solid black background from `assets/averse-logo.svg`; the logo now has a transparent background for use on the site's dark header and other surfaces.
+
+
+### Founder-page routing on Cloudflare Pages
+
+- The site is a multi-page static HTML website, not an SPA. Do not use a `/* /index.html 200` catch-all: it masks real pages and can conflict with Cloudflare Pages' native clean-URL handling for `.html` files.
+- Founder pages (`kastine-augak.html`, `moses-kamps.html`, `paul-byamukama.html`) are served as static HTML. Cloudflare Pages handles their clean extensionless URLs automatically; no manual 200 rewrites are required.
+- `_redirects` and `public/_redirects` retain only the HTTPS `www` to apex canonical-host redirect. HTTP-to-HTTPS remains controlled by Cloudflare's Always Use HTTPS setting.
