@@ -121,8 +121,8 @@ footer.averse-footer>:not(.footer-image){position:relative;z-index:1}
 @media(max-width:520px){.brand-word{font-size:26px}.brand-tagline{font-size:7px}}
 
 /* Site-wide canonical header logo: match the Services page artwork on every route. */
-header .logo{display:block;flex:0 0 137px;width:137px;height:42px;min-width:137px;overflow:hidden;position:relative}
-header .logo>*{display:none!important}
-header .logo::before{content:"";display:block;width:100%;height:100%;background:url("../img/logo.png") center/contain no-repeat}
-[data-theme=dark] header .logo::before{background-image:url("../img/logo-light.png")}
-@media(max-width:520px){header .logo{flex-basis:124px;width:124px;height:38px;min-width:124px}}
+header :is(.logo,.brand){display:block;flex:0 0 137px;width:137px;height:42px;min-width:137px;overflow:hidden;position:relative}
+header :is(.logo,.brand)>*{display:none!important}
+header :is(.logo,.brand)::before{content:"";display:block;width:100%;height:100%;background:url("../img/logo.png") center/contain no-repeat}
+[data-theme=dark] header :is(.logo,.brand)::before{background-image:url("../img/logo-light.png")}
+@media(max-width:520px){header :is(.logo,.brand){flex-basis:124px;width:124px;height:38px;min-width:124px}}
