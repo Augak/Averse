@@ -8,21 +8,40 @@ if (missing.length) {
   console.error('Build verification failed; missing: ' + missing.join(', '));
   process.exit(1);
 }
-const html = readFileSync(join(dist, 'index.html'), 'utf8');
-const redirects = readFileSync(join(dist, '_redirects'), 'utf8');
-const robots = readFileSync(join(dist, 'robots.txt'), 'utf8');
-const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
+
+const read = file => readFileSync(join(dist, file), 'utf8');
+const html = read('index.html');
+const redirects = read('_redirects');
+const robots = read('robots.txt');
+const sitemap = read('sitemap.xml');
 const checks = [
-  [html.includes('Built in Uganda, aiming to be useful globally'), 'homepage mission text'],
-  [html.includes('data-to="4">4</b><span>products built'), '4 products built initial value'],
-  [html.includes('data-to="2">2</b><span>products launched'), '2 products launched initial value'],
-  [html.includes('data-to="3">3</b><span>founders'), '3 founders initial value'],
+  [redirects.includes('https://www.averse.site/* https://averse.site/:splat 301!'), 'HTTPS www-to-apex redirect'],
   [redirects.includes('/* /index.html 200'), 'SPA fallback redirect'],
-  [redirects.includes('https://www.averse.site/* https://averse.site/:splat 301!'), 'www-to-apex HTTPS redirect'],
+  ['/kastine-augak /kastine-augak.html 200', 'Kastine clean route'],
+  ['/moses-kamps /moses-kamps.html 200', 'Moses clean route'],
+  ['/paul-byamukama /paul-byamukama.html 200', 'Paul clean route'],
+  ['/services /services.html 200', 'Services clean route']
+].map(([expected, label]) => [redirects.includes(expected), label]);
+
+checks.push(
+  [html.includes('Built in Uganda, aiming to be useful globally'), 'correct homepage mission text'],
+  [!html.includes('globallyglob'), 'no homepage mission typo'],
+  [html.includes('data-to="4">4</b><span>products built'), 'products-built counter has nonzero initial value'],
+  [html.includes('data-to="2">2</b><span>products launched'), 'products-launched counter has nonzero initial value'],
+  [html.includes('data-to="3">3</b><span>founders'), 'founder counter has nonzero initial value'],
+  [html.includes('© 2027 Averse'), '2027 copyright'],
+  [html.includes('hello@averse.site'), 'primary studio email is present'],
   [robots.includes('Sitemap: https://averse.site/sitemap.xml'), 'robots sitemap declaration'],
   [sitemap.includes('<urlset'), 'XML sitemap content'],
-  [!existsSync(join(dist, 'CNAME')), 'no CNAME file in dist']
-];
+  [!existsSync(join(dist, 'CNAME')), 'no CNAME in deployment output']
+);
+
+for (const page of ['kastine-augak.html', 'moses-kamps.html', 'paul-byamukama.html']) {
+  const pageExists = existsSync(join(dist, page));
+  const pageHtml = pageExists ? read(page) : '';
+  checks.push([pageExists && pageHtml.includes('class="founder-socials"') && /<a\\s+href="https?:\\/\\//.test(pageHtml), page + ' has real social profile links']);
+}
+
 for (const [ok, label] of checks) console.log((ok ? 'PASS ' : 'FAIL ') + label);
 if (checks.some(([ok]) => !ok)) process.exit(1);
-console.log('Build verification passed: required dist files are present.');
+console.log('Build verification passed: required static files, routes, homepage values and founder links are present.');
