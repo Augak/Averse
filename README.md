@@ -311,3 +311,11 @@ The GitHub Actions static-quality workflow and the two hosting deployments must 
 - The site is a multi-page static HTML website, not an SPA. Do not use a `/* /index.html 200` catch-all: it masks real pages and can conflict with Cloudflare Pages' native clean-URL handling for `.html` files.
 - Founder pages (`kastine-augak.html`, `moses-kamps.html`, `paul-byamukama.html`) are served as static HTML. Cloudflare Pages handles their clean extensionless URLs automatically; no manual 200 rewrites are required.
 - `_redirects` and `public/_redirects` retain only the HTTPS `www` to apex canonical-host redirect. HTTP-to-HTTPS remains controlled by Cloudflare's Always Use HTTPS setting.
+
+
+### Site-wide header branding and quality review
+
+- Standardized the header logo across both site design systems to use the exact paired light/dark logo artwork already used by the Services page.
+- The shared header treatment overrides page-specific logo markup, so the homepage, founder pages, standard content pages and newer product pages display one consistent logo without changing their navigation or page content.
+- Light headers use `assets/img/logo.png`; dark-theme headers use `assets/img/logo-light.png`. The compact mobile size is retained on narrow screens.
+- Added static quality checks to prevent either shared stylesheet from losing the canonical logo assets.
