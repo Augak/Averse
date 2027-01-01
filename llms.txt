@@ -8,7 +8,7 @@
 - Canonical host: https://averse.site/
 - Source repository: https://github.com/Augak/Averse
 - Hosting: Cloudflare Pages.
-- General contact: averselabs@gmail.com
+- General contact: hello@averse.site
 - WhatsApp Business group: https://chat.whatsapp.com/DRfy8Es1vZmEEKLu9Mpsku?s=cl&p=a&iam=2
 - Location: Fort Portal City, Western Region, Uganda. This is a city-level location, not a street address.
 - The three co-founders are Moses Kamps, Paul Byamukama and Kastine Augak.
