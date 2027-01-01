@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" role="img" aria-labelledby="title desc">
-<title id="title">Averse</title><desc id="desc">A white hexagonal network symbol beside the multicolour Averse wordmark.</desc>
+<title id="title">Averse</title><desc id="desc">A white hexagonal network symbol beside the multicolour Averse wordmark, with the slogan We Build For Solutions beneath it.</desc>
 <rect width="900" height="280" fill="#050505"/>
 <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
 <path d="M128 12 252 82v116l-124 70L4 198V82Z" stroke-width="13"/>
@@ -8,4 +8,6 @@
 </g>
 <g font-family="Arial,Helvetica,sans-serif" font-size="154" font-weight="500" letter-spacing="-8">
 <text x="305" y="205" fill="#48a64a">A</text><text x="410" y="205" fill="#1685bd">v</text><text x="500" y="205" fill="#f2b51c">e</text><text x="595" y="205" fill="#e43d35">r</text><text x="665" y="205" fill="#11a8c5">s</text><text x="755" y="205" fill="#d41470">e</text>
-</g></svg>
+</g>
+<text x="307" y="258" fill="#b9b9ca" font-family="Arial,Helvetica,sans-serif" font-size="39" font-style="italic" font-weight="700" letter-spacing="-0.5">We Build For Solutions</text>
+</svg>
