@@ -1,7 +1,7 @@
 from pathlib import Path
 from html import escape
 import re
-R=Path(__file__).parent; BASE='https://augak.github.io/Averse/'
+R=Path(__file__).parent; BASE='https://averse.site/'
 # Keep discovery conservative: these routes existed in the repository's original
 # sitemap and describe the company or its products rather than placeholders.
 INDEXABLE_PATHS=frozenset({
@@ -31,13 +31,13 @@ def page(title,desc,path,body,active=''):
  canonical,robots=seo(path)
  return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="{escape(desc,quote=True)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Averse"><meta property="og:locale" content="en_UG"><meta property="og:title" content="{escape(title)} | Averse"><meta property="og:description" content="{escape(desc,quote=True)}"><meta property="og:url" content="{escape(canonical,quote=True)}"><meta property="og:image" content="https://averse.site/assets/img/image_7d098c07.jpg"><meta property="og:image:alt" content="Averse — technology and digital products in Uganda"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Averse"><meta name="twitter:title" content="{escape(title)} | Averse"><meta name="twitter:description" content="{escape(desc,quote=True)}"><meta name="twitter:image" content="https://averse.site/assets/img/image_7d098c07.jpg">{robots}<link rel="canonical" href="{escape(canonical,quote=True)}"><link rel="icon" type="image/svg+xml" href="{pre}assets/favicon.svg?v=20270101" sizes="any"><link rel="stylesheet" href="{pre}assets/css/style.css"><title>{escape(title)} | Averse</title></head><body><a class="skip" href="#main">Skip to content</a><header><nav class="nav wrap" aria-label="Main navigation"><a class="brand" href="{pre}index.html" aria-label="Averse home"><img class="averse-brand-image" src="{pre}assets/averse-logo.svg" alt="Averse — We Build For Solutions" width="260" height="81" decoding="async"></a><button class="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button><div class="links" id="navlinks">{links}<a class="nav-cta" href="{pre}contact.html">Let's talk</a></div></nav></header><main id="main">{body}</main><footer><div class="wrap footer-top"><div><a class="footer-brand" href="{pre}index.html"><img class="averse-brand-image footer-averse-brand-image" src="{pre}assets/averse-logo.svg" alt="Averse — We Build For Solutions" width="220" height="69" loading="lazy"></a><p>Independent technology venture<br>Founded in Uganda</p></div><nav class="footer-links" aria-label="Footer navigation">{foot}</nav><div class="footer-bottom"><span>© <span data-year>2026</span> Averse</span><a href="https://github.com/Augak/Averse" target="_blank" rel="noopener noreferrer">GitHub repository</a><span>Information on this site is being reviewed.</span></div></div></footer><script src="{pre}assets/js/main.js" defer></script></body></html>'''
 def hero(label,title,copy,crumb='Home'):
- return f'<section class="page-hero"><div class="wrap"><p class="crumb"><a href="/Averse/">{crumb}</a> <span aria-hidden="true">/</span> {label}</p><p class="eyebrow">{label}</p><h1>{title}</h1><p class="lead">{copy}</p></div></section>'
+ return f'<section class="page-hero"><div class="wrap"><p class="crumb"><a href="/">{crumb}</a> <span aria-hidden="true">/</span> {label}</p><p class="eyebrow">{label}</p><h1>{title}</h1><p class="lead">{copy}</p></div></section>'
 def sec(k,title,copy='',body=''):
  return f'<section class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">{k}</p><h2>{title}</h2></div>{f"<p>{copy}</p>" if copy else ''}</div>{body}</div></section>'
 def card(title,copy,href=None,label='Explore'):
  return '<article class="card"><h3>'+title+'</h3><p>'+copy+'</p>'+(f'<a class="arrow-link" href="{href}">{label} <span aria-hidden="true">↗</span></a>' if href else '')+'</article>'
 def cta(title,copy):
- return f'<section class="contact-band"><div class="wrap contact-inner"><div><p class="eyebrow">A conversation</p><h2>{title}</h2><p>{copy}</p></div><a class="button button-orange" href="/Averse/contact.html">Contact Averse</a></div></section>'
+ return f'<section class="contact-band"><div class="wrap contact-inner"><div><p class="eyebrow">A conversation</p><h2>{title}</h2><p>{copy}</p></div><a class="button button-orange" href="/contact.html">Contact Averse</a></div></section>'
 def write(path,html):
  f=R/path; f.parent.mkdir(parents=True,exist_ok=True); f.write_text(html,encoding='utf-8')
 prod_cards=''.join(card(f'<span class="card-index">0{i+1}</span>{n}',f'<span class="small-label">{cat} · {st}</span>{d}',u,'Product overview') for i,(n,u,cat,st,d,e,no) in enumerate(P))
