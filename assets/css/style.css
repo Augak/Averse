@@ -126,3 +126,21 @@ header :is(.logo,.brand)>*{display:none!important}
 header :is(.logo,.brand)::before{content:"";display:block;width:100%;height:100%;background:url("../img/logo.png") center/contain no-repeat}
 [data-theme=dark] header :is(.logo,.brand)::before{background-image:url("../img/logo-light.png")}
 @media(max-width:520px){header :is(.logo,.brand){flex-basis:124px;width:124px;height:38px;min-width:124px}}
+
+/* Final responsive guardrails for nested product, service and editorial routes. */
+@media(max-width:760px){
+  .home-grid,.split,.footer-top{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  .cards,.card-grid,.product-grid,.service-grid,.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wrap{width:min(100% - 2rem, var(--content-width, 72rem))}
+  .page-hero{padding-block:3.5rem}
+  .section{padding-block:3rem}
+}
+@media(max-width:520px){
+  .cards,.card-grid,.product-grid,.service-grid,.team-grid{grid-template-columns:minmax(0,1fr)}
+  .nav.wrap{gap:.75rem}
+  .links{max-width:100%;overflow-x:hidden}
+  .footer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem 1rem}
+  .footer-bottom{display:flex;flex-wrap:wrap;gap:.65rem 1rem}
+  .lead{font-size:1.05rem}
+  img,video,iframe{max-width:100%}
+}
