@@ -99,7 +99,8 @@ A successful Git commit does not by itself prove that production has deployed. C
 The repository includes:
 
 - `_headers` — response header and cache policy for Cloudflare Pages.
-- `_redirects` — reserved for Pages redirects; canonical-host redirects are managed in Cloudflare configuration.
+- `_redirects` — reserved for path-level Pages redirects. Cloudflare's zone-level Single Redirects rule sends `www.averse.site` and the default `averse-bzn.pages.dev` hostname to `https://averse.site`, preserving paths and query strings with a permanent 301; the zone's **Always Use HTTPS** setting is enabled for HTTP requests.
+- No repository `CNAME` file is required for this Cloudflare Pages setup: `averse.site` and `www.averse.site` are active custom domains on the Pages project, and their proxied DNS CNAME records point to the project's `averse-bzn.pages.dev` target.
 - `robots.txt` — crawler access guidance and XML sitemap location.
 - `sitemap.xml` — machine-readable URL discovery.
 - `llms.txt` — concise company, product and page context for AI-assisted discovery.
