@@ -397,3 +397,23 @@ if (!calmMotion && 'IntersectionObserver' in window) {
     link.href = '#'; link.addEventListener('click',e => { e.preventDefault(); makeChooser('message'); });
   });
 })();
+
+
+// Ensure every footer wordmark is a real home link, including legacy pages that
+// originally rendered the image without an anchor.
+(() => {
+  const script = document.querySelector('script[src*="assets/main.js"],script[src*="assets/js/main.js"]');
+  if (!script) return;
+  const scriptUrl = new URL(script.getAttribute('src'), location.href);
+  const siteRoot = new URL(scriptUrl.pathname.includes('/assets/js/') ? '../../' : '../', scriptUrl);
+  document.querySelectorAll('footer img.flogo').forEach(img => {
+    if (img.closest('a')) return;
+    const link = document.createElement('a');
+    link.className = 'footer-home-link';
+    link.href = siteRoot.href;
+    link.setAttribute('aria-label', 'Averse home');
+    link.setAttribute('title', 'Return to Averse home');
+    img.parentNode.insertBefore(link, img);
+    link.appendChild(img);
+  });
+})();
