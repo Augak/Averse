@@ -319,3 +319,11 @@ The GitHub Actions static-quality workflow and the two hosting deployments must 
 - The shared header treatment overrides page-specific logo markup, so the homepage, founder pages, standard content pages and newer product pages display one consistent logo without changing their navigation or page content.
 - Light headers use `assets/img/logo.png`; dark-theme headers use `assets/img/logo-light.png`. The compact mobile size is retained on narrow screens.
 - Added static quality checks to prevent either shared stylesheet from losing the canonical logo assets.
+
+
+## Social sharing and footer navigation
+
+- The footer Averse logo links to the homepage using a page-relative `index.html` destination, so it works on both the production domain and the GitHub Pages project preview.
+- Indexable pages should publish a canonical URL, page-specific title and description, Open Graph title/description/URL/image, and Twitter large-image card metadata.
+- Shared social preview imagery is served from `https://averse.site/assets/img/image_7d098c07.jpg`; keep this image publicly reachable over HTTPS and update metadata when the asset changes.
+- The static-page generator in `build_site.py` emits Open Graph and Twitter card metadata for generated pages. Validate real previews with platform debuggers after deployment; HTML tags alone cannot guarantee how each platform caches or renders a preview.
