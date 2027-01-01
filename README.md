@@ -241,3 +241,8 @@ Keep contributions practical, accessible, mobile-friendly, maintainable and hone
 <sub>© Averse. Built with purpose.</sub>
 
 </div>
+
+
+## Accessibility and descriptive link text
+
+Homepage service links and service-page detail links use visible, service-specific anchor text rather than repeated generic labels. This helps visitors and assistive technology understand each link's destination and improves link-purpose clarity for automated audits. The homepage links target the matching sections in `services.html`; the service-page links target the corresponding sections in `service-details.html`.
