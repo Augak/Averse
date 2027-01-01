@@ -33,6 +33,10 @@ def resolve_local(raw: str, source: Path) -> tuple[Path | None, str]:
     if parsed.scheme.lower() in SKIP_SCHEMES or raw.startswith("//"): return None, ""
     if parsed.scheme and parsed.netloc and parsed.netloc.lower() not in {"averse.site", "www.averse.site"}: return None, ""
     path = unquote(parsed.path)
+    # /Averse is the GitHub Pages project prefix; map it to the repository root
+    # for static checks while Cloudflare redirects it on the production domain.
+    if path == "/Averse": path = "/"
+    elif path.startswith("/Averse/"): path = path[len("/Averse"):]
     if parsed.netloc: path = "/" + path.lstrip("/")
     if not path: target = source
     elif path.startswith("/"): target = ROOT / path.lstrip("/")
@@ -48,7 +52,7 @@ def resolve_local(raw: str, source: Path) -> tuple[Path | None, str]:
 
 def main():
     global CHECKS
-    pages = sorted(ROOT.rglob("*.html"))
+    pages = sorted(p for p in ROOT.rglob("*.html") if not any(part in {".git", "node_modules", "dist"} for part in p.parts))
     parsed_pages: dict[Path, PageParser] = {}
     for page in pages:
         parser = PageParser()
