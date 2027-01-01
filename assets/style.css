@@ -494,7 +494,7 @@ footer.averse-footer>.footer-image{background-image:url("img/image_7d098c07.jpg"
 @media(max-width:520px){.averse-brand-image{width:clamp(165px,48vw,205px)}}
 
 /* Site-wide canonical header logo: match the Services page artwork on every route. */
-header :is(.logo,.brand){display:block;flex:0 0 137px;width:137px;height:42px;min-width:137px;overflow:hidden;position:relative}
+header :is(.logo,.brand){display:block;flex:0 0 137px;width:137px;height:42px;min-width:137px;overflow:hidden;position:relative;font-size:0!important;line-height:0!important;color:transparent!important;text-indent:-9999px}
 header :is(.logo,.brand)>*{display:none!important}
 header :is(.logo,.brand)::before{content:"";display:block;width:100%;height:100%;background:url("img/logo.png") center/contain no-repeat}
 [data-theme=dark] header :is(.logo,.brand)::before{background-image:url("img/logo-light.png")}
