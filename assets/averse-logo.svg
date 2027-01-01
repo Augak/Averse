@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" role="img" aria-labelledby="title desc">
 <title id="title">Averse</title><desc id="desc">A white hexagonal network symbol beside the multicolour Averse wordmark, with the slogan We Build For Solutions beneath it.</desc>
-<rect width="900" height="280" fill="#050505"/>
+
 <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
 <path d="M128 12 252 82v116l-124 70L4 198V82Z" stroke-width="13"/>
 <path d="m128 78-67 112h134Z" stroke-width="10"/>
