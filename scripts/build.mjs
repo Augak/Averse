@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 const root = process.cwd();
 const output = join(root, 'dist');
-const excluded = new Set(['.git', '.github', 'node_modules', 'dist', 'public']);
+const excluded = new Set(['.git', '.github', 'node_modules', 'dist', 'public', 'scripts']);
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
 
