@@ -152,3 +152,12 @@ if errors:
         print(f" - {error}")
     sys.exit(1)
 print("PASS: discovery files, sitemap targets, JSON-LD, WebMCP form annotations and Cloudflare content types are valid.")
+
+# Header brand consistency: all pages use the Services-page logo assets.
+for css_path, light_asset, dark_asset in (
+    ("assets/style.css", 'img/logo.png', 'img/logo-light.png'),
+    ("assets/css/style.css", '../img/logo.png', '../img/logo-light.png'),
+):
+    css_text = (ROOT / css_path).read_text(encoding="utf-8")
+    check(f'background:url("{light_asset}")' in css_text, f"{css_path}: shared light header logo is configured")
+    check(f'background-image:url("{dark_asset}")' in css_text, f"{css_path}: shared dark header logo is configured")
