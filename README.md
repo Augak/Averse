@@ -339,3 +339,6 @@ The GitHub Actions static-quality workflow and the two hosting deployments must 
 
 - Added a repository-wide internal reference audit for HTML links, fragment targets, scripts, styles, image sources, media sources and CSS `url()` assets. The check runs in GitHub Actions and reports missing local targets with the source page and reference.
 - Made the page-specific footer image an accessible, keyboard-focusable link back to the Averse homepage. The image remains decorative background media while the enclosing anchor provides the home navigation action.
+
+- The production build now uses Sharp to re-encode JPEG and PNG assets in `dist/` at deployment time, preserving dimensions, filenames and PNG transparency; original source images remain untouched. Assets are replaced only when the encoded output is smaller. GitHub Actions installs the build dependency before running the build.
+- Added final responsive guardrails to both active stylesheets for tablet and small-screen grid collapse, consistent section spacing, safe media sizing and footer wrapping.
