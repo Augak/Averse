@@ -246,3 +246,8 @@ Keep contributions practical, accessible, mobile-friendly, maintainable and hone
 ## Accessibility and descriptive link text
 
 Homepage service links and service-page detail links use visible, service-specific anchor text rather than repeated generic labels. This helps visitors and assistive technology understand each link's destination and improves link-purpose clarity for automated audits. The homepage links target the matching sections in `services.html`; the service-page links target the corresponding sections in `service-details.html`.
+
+
+### Canonical URL and homepage metadata maintenance
+
+The homepage WebSite structured data includes a concise, source-grounded description and English language declaration. The dual-theme logo link has one explicit accessible name, while its decorative image variants are hidden from assistive technology. Directory index pages retain their intended canonical destinations on `https://averse.site/` rather than the legacy GitHub Pages hostname; the guides index is canonical to its own directory URL. The production host redirects remain managed in Cloudflare, and the existing crawler policy and 69-entry XML sitemap are retained because they already advertise the canonical domain and real repository pages.
