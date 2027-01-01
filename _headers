@@ -23,3 +23,4 @@
 
 /assets/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=86400
+  Cloudflare-CDN-Cache-Control: max-age=604800
