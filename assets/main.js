@@ -71,7 +71,12 @@ if (WHATSAPP_BUSINESS_GROUP_URL) document.querySelectorAll('a[data-wa], a.wa').f
   const section = document.createElement('section');
   section.className = 'averse-wa-qr';
   section.setAttribute('aria-labelledby', 'averse-wa-qr-title');
-  section.innerHTML = '<div class="averse-wa-qr-card"><div class="averse-wa-qr-brand"><img src="assets/img/logo.png" width="104" height="104" loading="lazy" decoding="async" alt="Averse logo"></div><h2 id="averse-wa-qr-title">Averse WhatsApp Business</h2><p class="averse-wa-qr-subtitle">WhatsApp Business</p><a class="averse-wa-qr-link" href="https://chat.whatsapp.com/DRfy8Es1vZmEEKLu9Mpsku?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer" aria-label="Join the Averse WhatsApp Business group"><img src="https://api.qrserver.com/v1/create-qr-code/?size=512x512&amp;format=svg&amp;data=https%3A%2F%2Fchat.whatsapp.com%2FDRfy8Es1vZmEEKLu9Mpsku%3Fs%3Dcl%26p%3Da%26iam%3D2" width="300" height="300" loading="lazy" decoding="async" alt="Scan this QR code to join the Averse WhatsApp Business group"></a><p class="averse-wa-qr-hint">Scan the QR code to join the Averse WhatsApp Business group, or tap the code to open the invitation.</p></div>';
+  const script = document.querySelector('script[src*="assets/main.js"]');
+  const scriptUrl = script ? new URL(script.getAttribute('src'), location.href) : new URL('/assets/main.js', location.href);
+  const siteRoot = new URL('../', scriptUrl);
+  const logoUrl = new URL('assets/img/logo.png', siteRoot).href;
+  const qrUrl = new URL('assets/img/averse-whatsapp-group-qr.svg', siteRoot).href;
+  section.innerHTML = `<div class="averse-wa-qr-card"><div class="averse-wa-qr-brand"><img src="${logoUrl}" width="104" height="104" loading="lazy" decoding="async" alt="Averse logo"></div><h2 id="averse-wa-qr-title">Averse WhatsApp Business</h2><p class="averse-wa-qr-subtitle">WhatsApp Business</p><a class="averse-wa-qr-link" href="https://chat.whatsapp.com/DRfy8Es1vZmEEKLu9Mpsku?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer" aria-label="Join the Averse WhatsApp Business group"><img src="${qrUrl}" width="300" height="300" loading="lazy" decoding="async" alt="Scan this QR code to join the Averse WhatsApp Business group"></a><p class="averse-wa-qr-hint">Scan the QR code to join the Averse WhatsApp Business group, or tap the code to open the invitation.</p></div>`;
   footer.append(section);
 })();
 const waNote = document.getElementById('wa-note');
