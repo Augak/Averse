@@ -302,3 +302,5 @@ The GitHub Actions static-quality workflow and the two hosting deployments must 
 
 
 - Updated the shared Averse logo asset to display the exact slogan **We Build For Solutions** directly beneath the multicolour wordmark, matching the supplied header reference. The same asset is used by the site header and generated-page footer/header branding.
+
+- Removed the solid black background from `assets/averse-logo.svg`; the logo now has a transparent background for use on the site's dark header and other surfaces.
