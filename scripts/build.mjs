@@ -1,5 +1,6 @@
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
-import { join } from 'node:path';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, readFileSync, writeFileSync, statSync } from 'node:fs';
+import { join, extname } from 'node:path';
+import sharp from 'sharp';
 
 const root = process.cwd();
 const output = join(root, 'dist');
@@ -14,4 +15,39 @@ for (const entry of readdirSync(root, { withFileTypes: true })) {
 
 const publicDir = join(root, 'public');
 if (existsSync(publicDir)) cpSync(publicDir, output, { recursive: true, force: true });
+
+// Re-encode deployed JPEG and PNG assets without changing dimensions, filenames,
+// transparency or source files. Only replace an asset when the result is smaller.
+async function optimizeImages(directory) {
+  let count = 0;
+  let saved = 0;
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const file = join(directory, entry.name);
+    if (entry.isDirectory()) {
+      const nested = await optimizeImages(file);
+      count += nested.count;
+      saved += nested.saved;
+      continue;
+    }
+    const ext = extname(entry.name).toLowerCase();
+    if (!['.jpg', '.jpeg', '.png'].includes(ext)) continue;
+    try {
+      const original = readFileSync(file);
+      const optimized = ext === '.png'
+        ? await sharp(original, { failOn: 'none' }).png({ compressionLevel: 9, adaptiveFiltering: true, palette: false }).toBuffer()
+        : await sharp(original, { failOn: 'none' }).jpeg({ quality: 82, mozjpeg: true, progressive: true, chromaSubsampling: '4:2:0' }).toBuffer();
+      if (optimized.length < original.length) {
+        writeFileSync(file, optimized);
+        count += 1;
+        saved += original.length - optimized.length;
+      }
+    } catch (error) {
+      console.warn('Image optimization skipped:', file.replace(output + '/', ''), error.message);
+    }
+  }
+  return { count, saved };
+}
+
+const optimized = await optimizeImages(join(output, 'assets'));
 console.log('Averse static site built into dist/.');
+console.log(`Optimized ${optimized.count} raster images; saved ${(optimized.saved / 1024).toFixed(1)} KiB.`);
