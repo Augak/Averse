@@ -326,7 +326,7 @@ The GitHub Actions static-quality workflow and the two hosting deployments must 
 - The footer Averse logo links to the homepage using a page-relative `index.html` destination, so it works on both the production domain and the GitHub Pages project preview.
 - Indexable pages should publish a canonical URL, page-specific title and description, Open Graph title/description/URL/image, and Twitter large-image card metadata.
 - Shared social preview imagery is served from `https://averse.site/assets/img/image_7d098c07.jpg`; keep this image publicly reachable over HTTPS and update metadata when the asset changes.
-- The static-page generator in `build_site.py` emits Open Graph and Twitter card metadata for generated pages. Validate real previews with platform debuggers after deployment; HTML tags alone cannot guarantee how each platform caches or renders a preview.
+- Current indexable HTML pages carry page-specific canonical, Open Graph and Twitter card metadata. `scripts/site_quality.py` checks these tags on sitemap pages and verifies footer logo home links across HTML pages. Validate real previews with platform debuggers after deployment; HTML tags alone cannot guarantee how each platform caches or renders a preview.
 
 
 ## January 2027 products page correction
