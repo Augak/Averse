@@ -24,9 +24,11 @@
   const scriptUrl = new URL(script.getAttribute('src'), location.href);
   const siteRoot = new URL(scriptUrl.pathname.endsWith('/assets/js/main.js') ? '../../' : '../', scriptUrl);
   const imageUrl = new URL('assets/img/' + file, siteRoot).href;
-  const image = document.createElement('div');
+  const image = document.createElement('a');
   image.className = 'footer-image';
-  image.setAttribute('aria-hidden', 'true');
+  image.href = siteRoot.href;
+  image.setAttribute('aria-label', 'Averse home');
+  image.setAttribute('title', 'Return to Averse home');
   footer.prepend(image);
   const loadFooterImage = () => { image.style.backgroundImage = 'url("' + imageUrl + '")'; };
   if ('IntersectionObserver' in window) {
