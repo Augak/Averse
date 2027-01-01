@@ -345,3 +345,5 @@ The GitHub Actions static-quality workflow and the two hosting deployments must 
 
 - Added Cloudflare Pages redirects for legacy GitHub Pages `/Averse/`-prefixed paths, so links authored for the staging project path resolve to canonical production paths. The internal-link audit now understands this staging prefix and excludes the generated `dist/` duplicate tree.
 - Repaired missing `#whatsapp` navigation by adding a matching destination on the contact page, and replaced six malformed numeric tutorial URLs with descriptive YouTube search destinations.
+
+- Replaced the third-party QR-code image request with the repository-hosted WhatsApp group QR SVG. Footer QR and logo images now resolve from the shared script's detected site root, including nested pages.
