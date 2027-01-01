@@ -17,13 +17,10 @@ const sitemap = read('sitemap.xml');
 const checks = [
   [redirects.includes('https://www.averse.site/* https://averse.site/:splat 301!'), 'HTTPS www-to-apex redirect'],
   [redirects.includes('/* /index.html 200'), 'SPA fallback redirect'],
-  ['/kastine-augak /kastine-augak.html 200', 'Kastine clean route'],
-  ['/moses-kamps /moses-kamps.html 200', 'Moses clean route'],
-  ['/paul-byamukama /paul-byamukama.html 200', 'Paul clean route'],
-  ['/services /services.html 200', 'Services clean route']
-].map(([expected, label]) => [redirects.includes(expected), label]);
-
-checks.push(
+  [redirects.includes('/kastine-augak /kastine-augak.html 200'), 'Kastine clean route'],
+  [redirects.includes('/moses-kamps /moses-kamps.html 200'), 'Moses clean route'],
+  [redirects.includes('/paul-byamukama /paul-byamukama.html 200'), 'Paul clean route'],
+  [redirects.includes('/services /services.html 200'), 'Services clean route'],
   [html.includes('Built in Uganda, aiming to be useful globally'), 'correct homepage mission text'],
   [!html.includes('globallyglob'), 'no homepage mission typo'],
   [html.includes('data-to="4">4</b><span>products built'), 'products-built counter has nonzero initial value'],
@@ -34,12 +31,12 @@ checks.push(
   [robots.includes('Sitemap: https://averse.site/sitemap.xml'), 'robots sitemap declaration'],
   [sitemap.includes('<urlset'), 'XML sitemap content'],
   [!existsSync(join(dist, 'CNAME')), 'no CNAME in deployment output']
-);
+];
 
 for (const page of ['kastine-augak.html', 'moses-kamps.html', 'paul-byamukama.html']) {
   const pageExists = existsSync(join(dist, page));
   const pageHtml = pageExists ? read(page) : '';
-  checks.push([pageExists && pageHtml.includes('class="founder-socials"') && /<a\\s+href="https?:\\/\\//.test(pageHtml), page + ' has real social profile links']);
+  checks.push([pageExists && pageHtml.includes('class="founder-socials"') && pageHtml.includes('href="https://'), page + ' has real social profile links']);
 }
 
 for (const [ok, label] of checks) console.log((ok ? 'PASS ' : 'FAIL ') + label);
