@@ -299,3 +299,6 @@ The GitHub Actions static-quality workflow and the two hosting deployments must 
 - Added `assets/averse-logo.svg`, based on the supplied Averse logo reference: white hexagonal network symbol on black, followed by the green, blue, yellow, red, cyan and magenta Averse wordmark.
 - Replaced the homepage header wordmark and generated-page header/footer wordmarks with this single logo asset. Its accessible alternative text includes the company name and slogan, **We Build For Solutions**.
 - Kept the compact high-contrast favicon separate for browser tabs.
+
+
+- Updated the shared Averse logo asset to display the exact slogan **We Build For Solutions** directly beneath the multicolour wordmark, matching the supplied header reference. The same asset is used by the site header and generated-page footer/header branding.
