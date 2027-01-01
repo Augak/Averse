@@ -4,7 +4,7 @@ import sharp from 'sharp';
 
 const root = process.cwd();
 const output = join(root, 'dist');
-const excluded = new Set(['.git', '.github', 'node_modules', 'dist', 'public', 'scripts']);
+const excluded = new Set(['.git', '.github', 'node_modules', 'dist', 'public', 'scripts', 'README.md', 'DESIGN.md', 'build_site.py', 'package.json', 'package-lock.json', '.gitignore']);
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
 
