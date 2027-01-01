@@ -212,6 +212,7 @@ For each substantial update, add a short entry below describing what changed and
 
 ### Recent maintenance
 
+- Added descriptive, screen-reader-hidden anchor text to the four icon-only floating links on `services.html` (call, WhatsApp, message and back-to-top). This preserves the existing visual design while giving link audits and assistive technology meaningful link names.
 - Corrected the custom 404 page's recovery links to use the custom-domain root (`/`) and root-relative destinations; removed the unnecessary relative JavaScript include that could itself fail on nested 404 paths. Added Cloudflare Pages redirects for legacy `/Averse` and `/Averse/*` paths so old project-prefixed URLs resolve to the corresponding canonical site paths. Validate redirects after deployment.
 
 - Expanded the root `llms.txt` with canonical company facts, founder roles, product status, services, resources, policies and explicit AI-agent citation/accuracy guidance.
