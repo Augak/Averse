@@ -1,0 +1,31 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Averse",
+    "identifier": "averse.site"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:averse.site:skill/averse-site-guide",
+      "displayName": "Averse website guide",
+      "type": "application/agent-skills+md",
+      "url": "https://averse.site/agent-skills/averse-site/SKILL.md",
+      "description": "A concise navigation and factual-grounding skill for AI assistants and browser agents using Averse's public website.",
+      "version": "1.0.0",
+      "representativeQueries": [
+        "Find Averse's founders and their roles",
+        "What products has Averse built and what is their current status?",
+        "How can I request a project quote from Averse?",
+        "Find Averse's web development and AI services",
+        "Where can I find Averse's help centre and policies?"
+      ],
+      "capabilities": [
+        "website-navigation",
+        "company-information",
+        "product-discovery",
+        "service-discovery",
+        "contact-guidance"
+      ]
+    }
+  ]
+}
