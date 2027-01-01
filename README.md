@@ -279,3 +279,16 @@ The GitHub Actions static-quality workflow and the two hosting deployments must 
 - Updated the website wordmark to use the six reference colours: green, blue, yellow, red, cyan and magenta.
 - Added the tagline **We Build For Solutions** directly beneath the wordmark in the site header and generated page header/footer branding.
 - Kept the favicon as the compact high-contrast brand symbol for browser tabs.
+
+
+## January 2027 routing, static build and accessibility maintenance
+
+- Added a dependency-free Node build command (npm run build) that copies the existing static multi-page website into dist/ and overlays the public/ deployment files. The project remains plain HTML, CSS and JavaScript; Vite is not introduced.
+- Added public/_redirects, public/robots.txt and public/sitemap.xml. The build copies them directly to the root of dist/; the existing root robots.txt and sitemap.xml remain available for root-directory static hosting and GitHub Pages.
+- Added Cloudflare clean-path rewrites for the three founder profiles and Services before the catch-all fallback. The www-to-apex rule remains HTTPS-only; no HTTP redirect rules or CNAME file are added.
+- Set homepage impact counters' initial values to their final values (4 products built, 2 products launched and 3 founders) so a zero-value animation fallback is never shown. The separate reach metric is labelled as a target, not an achieved result.
+- Simplified homepage and founder-page header branding to one decorative logo image and one accessible Averse name. The multicolour wordmark and We Build For Solutions tagline remain visible.
+- Added a Sitemap link and retained the single primary studio email and phone in the homepage footer. Copyright is explicitly © 2027 Averse.
+- Founder profile social sections already contain real profile links; no placeholder social URLs were added.
+- Added a build verification script and wired it into GitHub Actions. The workflow checks the required dist/ files and confirms no CNAME file is present in the output.
+- Cloudflare Pages should use build command npm run build and output directory dist if the project is configured for build-based deployment. GitHub Pages can continue serving the repository root; its host does not interpret Cloudflare _redirects rules.
