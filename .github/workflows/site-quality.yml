@@ -34,3 +34,5 @@ jobs:
           python-version: "3.12"
       - name: Validate site and agent discovery
         run: python scripts/site_quality.py
+      - name: Audit every internal link and local asset
+        run: python scripts/link_audit.py
