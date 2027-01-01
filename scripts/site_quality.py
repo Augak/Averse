@@ -116,7 +116,20 @@ for loc in locations if "locations" in locals() else []:
         continue
     parser = FormAudit()
     try:
-        parser.feed(page.read_text(encoding="utf-8"))
+        html_text = page.read_text(encoding="utf-8")
+        parser.feed(html_text)
+        head = html_text.split("</head>", 1)[0].lower()
+        if 'name="robots" content="noindex' not in head:
+            for label, pattern in (
+                ("canonical URL", r'<link\b[^>]*rel=["\']canonical["\'][^>]*href=["\']https://averse\.site/[^"\']*["\']'),
+                ("Open Graph title", r'<meta\b[^>]*property=["\']og:title["\'][^>]*content=["\'][^"\']+["\']'),
+                ("Open Graph description", r'<meta\b[^>]*property=["\']og:description["\'][^>]*content=["\'][^"\']+["\']'),
+                ("Open Graph URL", r'<meta\b[^>]*property=["\']og:url["\'][^>]*content=["\']https://averse\.site/[^"\']*["\']'),
+                ("Open Graph image", r'<meta\b[^>]*property=["\']og:image["\'][^>]*content=["\']https://[^"\']+["\']'),
+                ("Twitter card", r'<meta\b[^>]*name=["\']twitter:card["\'][^>]*content=["\']summary_large_image["\']'),
+                ("Twitter image", r'<meta\b[^>]*name=["\']twitter:image["\'][^>]*content=["\']https://[^"\']+["\']'),
+            ):
+                check(bool(re.search(pattern, head)), f"{page.relative_to(ROOT)}: missing or invalid {label}")
     except Exception as exc:
         errors.append(f"Could not parse {page.relative_to(ROOT)}: {exc}")
         continue
