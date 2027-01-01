@@ -327,3 +327,11 @@ The GitHub Actions static-quality workflow and the two hosting deployments must 
 - Indexable pages should publish a canonical URL, page-specific title and description, Open Graph title/description/URL/image, and Twitter large-image card metadata.
 - Shared social preview imagery is served from `https://averse.site/assets/img/image_7d098c07.jpg`; keep this image publicly reachable over HTTPS and update metadata when the asset changes.
 - The static-page generator in `build_site.py` emits Open Graph and Twitter card metadata for generated pages. Validate real previews with platform debuggers after deployment; HTML tags alone cannot guarantee how each platform caches or renders a preview.
+
+
+## January 2027 products page correction
+
+- Rebuilt `products.html` to use the current Averse portfolio design system and the same detailed, source-grounded product presentation as the main work page.
+- Replaced the obsolete legacy-page messaging with a complete Products overview for SomaGPT, Soma Analytics, Jobora and iVerifyAI, including accurate status descriptions, product screenshots, links and FAQs.
+- Updated the page canonical URL, Open Graph URL and page/structured-data references to `https://averse.site/products.html`. Product detail pages remain under `/products/`.
+- The Products page remains a static HTML page and is included in the existing sitemap; verify its live deployment and mobile rendering after Cloudflare Pages publishes the commit.
