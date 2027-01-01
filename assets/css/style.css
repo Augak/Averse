@@ -108,3 +108,14 @@ footer.averse-footer>:not(.footer-image){position:relative;z-index:1}
 .contact-choice-close{min-height:44px;margin-top:.55rem;padding:.55rem 1rem;border:1px solid #14233b;background:#14233b;color:#fff;font:inherit;cursor:pointer}
 .contact-choice-dialog :focus-visible{outline:3px solid #8e410d;outline-offset:3px}
 .privacy-settings-link{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* Multicolour Averse wordmark, matching the supplied brand reference. */
+.logo-lockup{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1}
+.brand-word{display:inline-flex;align-items:baseline;font-family:Arial,Roboto,sans-serif;font-size:clamp(25px,3vw,31px);font-weight:500;letter-spacing:-1.7px;line-height:.95}
+.brand-word .brand-a{color:#48a64a}.brand-word .brand-v{color:#1685bd}.brand-word .brand-e{color:#f2b51c}.brand-word .brand-r{color:#e43d35}.brand-word .brand-s{color:#11a8c5}.brand-word .brand-e2{color:#d41470}
+.brand-tagline{display:block;color:var(--navy);font-size:9px;font-weight:700;letter-spacing:.055em;line-height:1.2;text-transform:uppercase}
+.logo{gap:.55rem}.logo-lockup{gap:3px}
+.brand,.footer-brand{display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px}
+.brand-word{font-size:29px}.brand-tagline{font-size:8px;letter-spacing:.045em}
+.brand-word span{color:inherit}
+@media(max-width:520px){.brand-word{font-size:26px}.brand-tagline{font-size:7px}}
