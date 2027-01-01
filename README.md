@@ -292,3 +292,10 @@ The GitHub Actions static-quality workflow and the two hosting deployments must 
 - Founder profile social sections already contain real profile links; no placeholder social URLs were added.
 - Added a build verification script and wired it into GitHub Actions. The workflow checks the required dist/ files and confirms no CNAME file is present in the output.
 - Cloudflare Pages should use build command npm run build and output directory dist if the project is configured for build-based deployment. GitHub Pages can continue serving the repository root; its host does not interpret Cloudflare _redirects rules.
+
+
+### Official Averse logo lockup
+
+- Added `assets/averse-logo.svg`, based on the supplied Averse logo reference: white hexagonal network symbol on black, followed by the green, blue, yellow, red, cyan and magenta Averse wordmark.
+- Replaced the homepage header wordmark and generated-page header/footer wordmarks with this single logo asset. Its accessible alternative text includes the company name and slogan, **We Build For Solutions**.
+- Kept the compact high-contrast favicon separate for browser tabs.

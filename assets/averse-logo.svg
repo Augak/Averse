@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" role="img" aria-labelledby="title desc">
+<title id="title">Averse</title><desc id="desc">A white hexagonal network symbol beside the multicolour Averse wordmark.</desc>
+<rect width="900" height="280" fill="#050505"/>
+<g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+<path d="M128 12 252 82v116l-124 70L4 198V82Z" stroke-width="13"/>
+<path d="m128 78-67 112h134Z" stroke-width="10"/>
+<circle cx="128" cy="78" r="17" stroke-width="9"/><circle cx="61" cy="190" r="17" stroke-width="9"/><circle cx="195" cy="190" r="17" stroke-width="9"/>
+</g>
+<g font-family="Arial,Helvetica,sans-serif" font-size="154" font-weight="500" letter-spacing="-8">
+<text x="305" y="205" fill="#48a64a">A</text><text x="410" y="205" fill="#1685bd">v</text><text x="500" y="205" fill="#f2b51c">e</text><text x="595" y="205" fill="#e43d35">r</text><text x="665" y="205" fill="#11a8c5">s</text><text x="755" y="205" fill="#d41470">e</text>
+</g></svg>
