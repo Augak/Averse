@@ -1,3 +1,4 @@
+# Primary website: https://averse.site/
 # Public Averse pages are crawlable by default.
 User-agent: *
 Allow: /
