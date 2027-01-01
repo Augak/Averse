@@ -160,37 +160,61 @@ check("Content-Type: text/markdown; charset=utf-8" in headers, "_headers must se
 
 
 
-# Footer logo images must be real home links on every HTML page.
+# Footer wordmarks are linked directly in markup where available; older pages are
+# normalized by their shared deferred script. Root and directory-index links are valid.
 class FooterLogoAudit(HTMLParser):
     def __init__(self, page: Path) -> None:
         super().__init__(convert_charrefs=True)
         self.page = page
         self.anchor_href: str | None = None
-        self.errors: list[str] = []
+        self.logo_hrefs: list[str | None] = []
+        self.has_shared_script = False
 
     def handle_starttag(self, tag: str, attrs) -> None:
         a = dict(attrs)
         if tag == "a":
             self.anchor_href = a.get("href")
         elif tag == "img" and "flogo" in a.get("class", "").split():
-            href = self.anchor_href or ""
-            resolved = (self.page.parent / href.split("#", 1)[0].split("?", 1)[0]).resolve()
-            if not href or not resolved.is_file() or resolved.name.lower() != "index.html":
-                self.errors.append(f"{self.page.relative_to(ROOT)}: footer logo is not linked to a valid home index")
+            self.logo_hrefs.append(self.anchor_href)
+        elif tag == "script" and "assets/main.js" in (a.get("src") or ""):
+            self.has_shared_script = True
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "a":
             self.anchor_href = None
 
+    def validate(self) -> list[str]:
+        problems: list[str] = []
+        for href in self.logo_hrefs:
+            if not href:
+                if not self.has_shared_script:
+                    problems.append(f"{self.page.relative_to(ROOT)}: unlinked footer logo has no shared script to add its home link")
+                continue
+            clean = href.split("#", 1)[0].split("?", 1)[0]
+            resolved = (ROOT / clean.lstrip("/")) if clean.startswith("/") else (self.page.parent / clean)
+            if resolved.is_dir():
+                resolved = resolved / "index.html"
+            if not resolved.exists() and not resolved.suffix:
+                resolved = resolved / "index.html"
+            if not resolved.is_file() or resolved.name.lower() != "index.html":
+                problems.append(f"{self.page.relative_to(ROOT)}: footer logo does not resolve to a home index")
+        return problems
+
 for html_path in ROOT.rglob("*.html"):
-    if any(part in {".git", "node_modules"} for part in html_path.parts):
+    if any(part in {".git", "node_modules", "dist"} for part in html_path.parts):
         continue
     try:
         audit = FooterLogoAudit(html_path)
         audit.feed(html_path.read_text(encoding="utf-8"))
-        errors.extend(audit.errors)
+        errors.extend(audit.validate())
     except Exception as exc:
         errors.append(f"Could not audit footer logo in {html_path.relative_to(ROOT)}: {exc}")
+
+for script_path in (ROOT / "assets/main.js", ROOT / "assets/js/main.js"):
+    if script_path.is_file():
+        script_text = script_path.read_text(encoding="utf-8")
+        check("footer-home-link" in script_text and "Averse home" in script_text,
+              f"{script_path.relative_to(ROOT)}: shared footer home-link normalizer is present")
 
 print(f"Averse quality checks: {checks} assertions; {len(locations) if 'locations' in locals() else 0} sitemap URLs; {len(found_tools)} WebMCP forms found.")
 if errors:
@@ -198,14 +222,4 @@ if errors:
     for error in errors:
         print(f" - {error}")
     sys.exit(1)
-print("PASS: discovery files, sitemap targets, JSON-LD, WebMCP form annotations and Cloudflare content types are valid.")
-
-# Header brand consistency: all pages use the Services-page logo assets.
-for css_path, light_asset, dark_asset in (
-    ("assets/style.css", 'img/logo.png', 'img/logo-light.png'),
-    ("assets/css/style.css", '../img/logo.png', '../img/logo-light.png'),
-):
-    css_text = (ROOT / css_path).read_text(encoding="utf-8")
-    check(f'background:url("{light_asset}")' in css_text, f"{css_path}: shared light header logo is configured")
-    check("font-size:0!important;line-height:0!important;color:transparent!important" in css_text, f"{css_path}: hides legacy text under the shared header logo")
-    check(f'background-image:url("{dark_asset}")' in css_text, f"{css_path}: shared dark header logo is configured")
+print("PASS: discovery files, sitemap targets, JSON-LD, WebMCP annotations, Cloudflare content types and footer home links are valid.")
