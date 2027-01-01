@@ -6,6 +6,8 @@
 
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
+  Expires: Thu, 01 Jan 1970 00:00:00 GMT
 
 /assets/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=86400
+  Expires: Sat, 02 Jan 2027 00:00:00 GMT
