@@ -265,3 +265,10 @@ The homepage WebSite structured data includes a concise, source-grounded descrip
 - Verified the repository tree contains no `CNAME` file and that the sitemap URLs map to tracked HTML files or directory index pages.
 
 The GitHub Actions static-quality workflow and the two hosting deployments must still finish before this change set can be called fully deployed. The static tree checks above do not substitute for browser interaction or live HTTP-header testing.
+
+
+## Averse brand mark and browser favicon
+
+- The full Averse logo used in the site content is retained; the browser-tab icon uses the brand's hexagon-and-three-node mark so it remains recognisable at small sizes.
+- `assets/favicon.svg` is the primary scalable favicon. It uses a high-contrast light mark on a deep navy field and is linked by the homepage and the static-page generator.
+- The favicon is a compact mark-only treatment; it does not replace or recolour the full wordmark used in the website.
