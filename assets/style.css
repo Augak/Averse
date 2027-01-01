@@ -99,7 +99,7 @@ footer .cols.four{grid-template-columns:repeat(5,1fr)}footer .legal a{display:in
 .call-fab,.wa,.msg-fab{left:.6rem;right:auto}.call-fab{bottom:7.6rem}.wa{bottom:4.3rem}.msg-fab{bottom:1rem;background:var(--orange)}
 .top-fab{right:.6rem;bottom:1rem;background:var(--navy);border:1px solid #fff}.msg-fab svg,.top-fab svg{width:24px;height:24px;fill:#fff}
 footer{padding-bottom:5rem}
-.header-gap{display:none}header .wrap{gap:.75rem}header .logo{margin-right:auto}
+.header-gap{display:none}header .wrap{gap:.75rem}header :is(.logo,.brand){margin-right:auto}
 .theme{order:2;width:44px;height:44px;display:grid;place-items:center;background:none;border:1px solid var(--line);border-radius:4px;color:var(--navy);cursor:pointer}.theme svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}.theme .sun{display:none}.burger{order:3}
 .logo .on-dark{display:none}
 .hero{overflow:hidden;min-height:34rem;display:flex;align-items:center}.hero>.wrap{position:relative;z-index:1;width:100%}
@@ -494,8 +494,8 @@ footer.averse-footer>.footer-image{background-image:url("img/image_7d098c07.jpg"
 @media(max-width:520px){.averse-brand-image{width:clamp(165px,48vw,205px)}}
 
 /* Site-wide canonical header logo: match the Services page artwork on every route. */
-header .logo{display:block;flex:0 0 137px;width:137px;height:42px;min-width:137px;overflow:hidden;position:relative}
-header .logo>*{display:none!important}
-header .logo::before{content:"";display:block;width:100%;height:100%;background:url("img/logo.png") center/contain no-repeat}
-[data-theme=dark] header .logo::before{background-image:url("img/logo-light.png")}
-@media(max-width:520px){header .logo{flex-basis:124px;width:124px;height:38px;min-width:124px}}
+header :is(.logo,.brand){display:block;flex:0 0 137px;width:137px;height:42px;min-width:137px;overflow:hidden;position:relative}
+header :is(.logo,.brand)>*{display:none!important}
+header :is(.logo,.brand)::before{content:"";display:block;width:100%;height:100%;background:url("img/logo.png") center/contain no-repeat}
+[data-theme=dark] header :is(.logo,.brand)::before{background-image:url("img/logo-light.png")}
+@media(max-width:520px){header :is(.logo,.brand){flex-basis:124px;width:124px;height:38px;min-width:124px}}
