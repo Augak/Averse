@@ -4,6 +4,12 @@ import { join } from 'node:path';
 const dist = join(process.cwd(), 'dist');
 const required = ['_redirects', 'robots.txt', 'sitemap.xml', 'index.html'];
 const missing = required.filter(file => !existsSync(join(dist, file)));
+const privateBuildFiles = ['README.md', 'DESIGN.md', 'build_site.py', 'package.json', 'package-lock.json', '.gitignore'];
+const leakedBuildFiles = privateBuildFiles.filter(file => existsSync(join(dist, file)));
+if (leakedBuildFiles.length) {
+  console.error('Build verification failed; developer-only files copied to public output: ' + leakedBuildFiles.join(', '));
+  process.exit(1);
+}
 if (missing.length) {
   console.error('Build verification failed; missing: ' + missing.join(', '));
   process.exit(1);
