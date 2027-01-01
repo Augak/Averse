@@ -347,3 +347,5 @@ The GitHub Actions static-quality workflow and the two hosting deployments must 
 - Repaired missing `#whatsapp` navigation by adding a matching destination on the contact page, and replaced six malformed numeric tutorial URLs with descriptive YouTube search destinations.
 
 - Replaced the third-party QR-code image request with the repository-hosted WhatsApp group QR SVG. Footer QR and logo images now resolve from the shared script's detected site root, including nested pages.
+
+- The production copy step now excludes repository-only documentation, package manifests, the unused legacy site generator and Git metadata from `dist/`. Build verification fails if these developer-only files are accidentally published.
