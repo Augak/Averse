@@ -207,4 +207,5 @@ for css_path, light_asset, dark_asset in (
 ):
     css_text = (ROOT / css_path).read_text(encoding="utf-8")
     check(f'background:url("{light_asset}")' in css_text, f"{css_path}: shared light header logo is configured")
+    check("font-size:0!important;line-height:0!important;color:transparent!important" in css_text, f"{css_path}: hides legacy text under the shared header logo")
     check(f'background-image:url("{dark_asset}")' in css_text, f"{css_path}: shared dark header logo is configured")
