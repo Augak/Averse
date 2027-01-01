@@ -6,5 +6,8 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "verify:build": "node scripts/verify-build.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.34.3"
   }
 }
