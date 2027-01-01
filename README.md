@@ -212,6 +212,8 @@ For each substantial update, add a short entry below describing what changed and
 
 ### Recent maintenance
 
+- Corrected the custom 404 page's recovery links to use the custom-domain root (`/`) and root-relative destinations; removed the unnecessary relative JavaScript include that could itself fail on nested 404 paths. Added Cloudflare Pages redirects for legacy `/Averse` and `/Averse/*` paths so old project-prefixed URLs resolve to the corresponding canonical site paths. Validate redirects after deployment.
+
 - Expanded the root `llms.txt` with canonical company facts, founder roles, product status, services, resources, policies and explicit AI-agent citation/accuracy guidance.
 - Published an ARD v1.0 manifest at `/.well-known/ard.json` and a linked Averse website guide skill at `/agent-skills/averse-site/SKILL.md`; advertised the manifest using `Agentmap` in `robots.txt` and `rel="ard"` in page metadata.
 - Added declarative WebMCP annotations and parameter descriptions to all four currently identified forms: homepage service selection, contact enquiry, team application and help-centre search. The descriptions accurately state that enquiry/application messages are prepared for the visitor to send and are not submitted to a server.
