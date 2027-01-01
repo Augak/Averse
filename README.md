@@ -103,6 +103,9 @@ The repository includes:
 - `robots.txt` — crawler access guidance and XML sitemap location.
 - `sitemap.xml` — machine-readable URL discovery.
 - `llms.txt` — concise company, product and page context for AI-assisted discovery.
+- `.well-known/ard.json` — Agentic Resource Discovery manifest advertising the published Averse website guide skill.
+- `agent-skills/averse-site/SKILL.md` — agent-facing navigation and factual-grounding instructions.
+- Declarative WebMCP annotations on the homepage service selector, project enquiry, team application and help search forms; these describe the existing user-controlled workflows without inventing backend submission.
 - `.well-known/security.txt` — security contact/disclosure information.
 
 The current `_headers` policy asks browsers to revalidate HTML, the root document and discovery files (`sitemap.xml`, `robots.txt`, `llms.txt`), while files under `/assets/` use a one-day browser cache with stale-while-revalidate and a separate seven-day Cloudflare edge TTL through `Cloudflare-CDN-Cache-Control`. It also sets HSTS for the apex host and baseline security headers. No fixed `Expires` dates are used: a static date becomes stale and can contradict the rolling `Cache-Control` policy. Cloudflare Cache Rules can independently control edge caching; edge TTL and browser TTL are separate settings. Review live response headers after changing Cloudflare rules.
@@ -172,6 +175,8 @@ The repository provides several discovery foundations:
 3. JSON-LD structured data where appropriate.
 4. `robots.txt` and `sitemap.xml` for crawler discovery.
 5. `llms.txt` as a concise, human-readable guide to Averse and its public pages.
+6. `/.well-known/ard.json` as the ARD v1.0 discovery manifest for the published website guide skill.
+7. Averse's annotated WebMCP forms, which expose the homepage service chooser, project enquiry preparation, team application preparation and help search as declarative browser tools where the browser supports WebMCP.
 6. Internal links between company, founder, service, product, resource and policy pages.
 
 These files support discovery but do not guarantee rankings, rich results, AI citations or a particular PageSpeed score. Search visibility depends on crawlability, content quality, external references, indexing and ongoing maintenance. Validate structured data and sitemap URLs after material site changes.
@@ -206,6 +211,11 @@ Do not report a score as achieved unless it has been measured on the deployed si
 For each substantial update, add a short entry below describing what changed and any required deployment or validation action. Keep documentation factual; distinguish implemented changes from planned work.
 
 ### Recent maintenance
+
+- Expanded the root `llms.txt` with canonical company facts, founder roles, product status, services, resources, policies and explicit AI-agent citation/accuracy guidance.
+- Published an ARD v1.0 manifest at `/.well-known/ard.json` and a linked Averse website guide skill at `/agent-skills/averse-site/SKILL.md`; advertised the manifest using `Agentmap` in `robots.txt` and `rel="ard"` in page metadata.
+- Added declarative WebMCP annotations and parameter descriptions to all four currently identified forms: homepage service selection, contact enquiry, team application and help-centre search. The descriptions accurately state that enquiry/application messages are prepared for the visitor to send and are not submitted to a server.
+- Updated Cloudflare Pages `_headers` with explicit content types and revalidation policies for the ARD manifest and agent skill Markdown resource.
 
 - Updated the browser favicon to a higher-contrast navy, gold and teal Averse mark for improved small-tab visibility.
 - Updated Cloudflare Pages `_headers` with explicit HTML revalidation and static-asset cache/Expires directives. Confirm the live headers after deployment; Cloudflare edge caching is configured separately.
