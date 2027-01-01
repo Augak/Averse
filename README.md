@@ -253,3 +253,15 @@ Homepage service links and service-page detail links use visible, service-specif
 ### Canonical URL and homepage metadata maintenance
 
 The homepage WebSite structured data includes a concise, source-grounded description and English language declaration. The dual-theme logo link has one explicit accessible name, while its decorative image variants are hidden from assistive technology. Directory index pages retain their intended canonical destinations on `https://averse.site/` rather than the legacy GitHub Pages hostname; the guides index is canonical to its own directory URL. The production host redirects remain managed in Cloudflare, and the existing crawler policy and 69-entry XML sitemap are retained because they already advertise the canonical domain and real repository pages.
+
+## January 2027 contact and founder-page corrections
+
+- Standardised the public studio email to `hello@averse.site` in the homepage and all three founder profiles, including their Organization structured data.
+- Aligned the homepage contact panel and company address schema with the published Fort Portal City, Uganda location and retained the existing published studio telephone number.
+- Confirmed each founder profile has a distinct biography and real profile links; external profile links include `rel="me noopener noreferrer"`.
+- Corrected the Kastine profile so Apex Web Services is described as an early-stage concept, not an operating company.
+- Kept the decorative header logo images hidden from assistive technology and the visible Averse wordmark as the single link label.
+- Kept the Cloudflare-only WWW-to-apex redirect, the canonical sitemap (69 real repository pages, each with a 2027-01-01 last-modified date), and the existing ARD declaration in `robots.txt`.
+- Verified the repository tree contains no `CNAME` file and that the sitemap URLs map to tracked HTML files or directory index pages.
+
+The GitHub Actions static-quality workflow and the two hosting deployments must still finish before this change set can be called fully deployed. The static tree checks above do not substitute for browser interaction or live HTTP-header testing.
