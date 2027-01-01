@@ -105,7 +105,7 @@ The repository includes:
 - `llms.txt` — concise company, product and page context for AI-assisted discovery.
 - `.well-known/security.txt` — security contact/disclosure information.
 
-The current `_headers` policy asks browsers to revalidate HTML, the root document and discovery files (`sitemap.xml`, `robots.txt`, `llms.txt`), while files under `/assets/` use a one-day browser cache with stale-while-revalidate. It also sets HSTS for the apex host and baseline security headers. No fixed `Expires` dates are used: a static date becomes stale and can contradict the rolling `Cache-Control` policy. Cloudflare Cache Rules can independently control edge caching; edge TTL and browser TTL are separate settings. Review live response headers after changing Cloudflare rules.
+The current `_headers` policy asks browsers to revalidate HTML, the root document and discovery files (`sitemap.xml`, `robots.txt`, `llms.txt`), while files under `/assets/` use a one-day browser cache with stale-while-revalidate and a separate seven-day Cloudflare edge TTL through `Cloudflare-CDN-Cache-Control`. It also sets HSTS for the apex host and baseline security headers. No fixed `Expires` dates are used: a static date becomes stale and can contradict the rolling `Cache-Control` policy. Cloudflare Cache Rules can independently control edge caching; edge TTL and browser TTL are separate settings. Review live response headers after changing Cloudflare rules.
 
 ## Repository structure
 
@@ -211,7 +211,7 @@ For each substantial update, add a short entry below describing what changed and
 - Updated Cloudflare Pages `_headers` with explicit HTML revalidation and static-asset cache/Expires directives. Confirm the live headers after deployment; Cloudflare edge caching is configured separately.
 - Fixed the Services page floating call shortcut: it now opens the accessible contact-number chooser, which offers the published Averse phone numbers for calling; the message shortcut offers SMS choices.
 - Updated this README to use the canonical `https://averse.site/` domain and document the current static-site and Cloudflare Pages setup.
-- Reworked `_headers`: removed fixed calendar-date `Expires` values, applied explicit revalidation to the homepage and crawler discovery files, retained one-day asset caching, and added HSTS plus a cross-domain policy header. Live response headers still need confirmation after the Cloudflare Pages deployment.
+- Reworked `_headers`: removed fixed calendar-date `Expires` values, applied explicit revalidation to the homepage and crawler discovery files, set one-day browser and seven-day Cloudflare edge caching for static assets, and added HSTS plus a cross-domain policy header. The Cloudflare Pages deployment succeeded; confirm actual response headers from a live request when performing production QA.
 
 ## Collaboration
 
