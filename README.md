@@ -342,3 +342,6 @@ The GitHub Actions static-quality workflow and the two hosting deployments must 
 
 - The production build now uses Sharp to re-encode JPEG and PNG assets in `dist/` at deployment time, preserving dimensions, filenames and PNG transparency; original source images remain untouched. Assets are replaced only when the encoded output is smaller. GitHub Actions installs the build dependency before running the build.
 - Added final responsive guardrails to both active stylesheets for tablet and small-screen grid collapse, consistent section spacing, safe media sizing and footer wrapping.
+
+- Added Cloudflare Pages redirects for legacy GitHub Pages `/Averse/`-prefixed paths, so links authored for the staging project path resolve to canonical production paths. The internal-link audit now understands this staging prefix and excludes the generated `dist/` duplicate tree.
+- Repaired missing `#whatsapp` navigation by adding a matching destination on the contact page, and replaced six malformed numeric tutorial URLs with descriptive YouTube search destinations.
