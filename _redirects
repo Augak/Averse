@@ -1,1 +1,6 @@
 # Canonical hostname redirects are managed by Cloudflare Bulk Redirects.
+
+# Recover legacy GitHub Pages project-prefix URLs on the custom domain.
+/Averse/ / 301
+/Averse / 301
+/Averse/* /:splat 301
