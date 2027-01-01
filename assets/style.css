@@ -481,3 +481,8 @@ footer.averse-footer>.footer-image{background-image:url("img/image_7d098c07.jpg"
 .brand-word{font-size:29px}.brand-tagline{font-size:8px;letter-spacing:.045em}
 .brand-word span{color:inherit}
 @media(max-width:520px){.brand-word{font-size:26px}.brand-tagline{font-size:7px}}
+
+/* Accessible, single-name multicolour Averse header wordmark. */
+.logo{display:inline-flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.logo .brand-name{display:inline-block;font-weight:700;letter-spacing:-.045em;background:linear-gradient(90deg,#48a64a 0%,#1685bd 18%,#f2b51c 37%,#e43d35 55%,#11a8c5 75%,#d41470 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo .brand-tagline{flex-basis:100%;margin-left:40px;margin-top:-.45rem;font-size:.55rem;line-height:1.1;letter-spacing:.055em;font-weight:700;color:var(--navy);text-transform:uppercase}
