@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>We cannot find that page | Averse</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:1.5rem;background:#0e2240;color:#d5deee;font:400 1rem/1.7 Roboto,system-ui,sans-serif;text-align:center}
-main{max-width:34rem}img{display:block;margin:0 auto 2rem;width:160px;height:auto}.code{font-size:clamp(4rem,22vw,8rem);font-weight:700;line-height:1;color:#ffb37a;margin:0}
-h1{color:#fff;font-size:1.8rem;margin:1rem 0 .5rem}.row{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin:2rem 0}
-.row a,.row button{font:700 1rem Roboto,system-ui,sans-serif;border:2px solid #fff;border-radius:4px;background:none;color:#fff;padding:.75rem 1.4rem;cursor:pointer;text-decoration:none}
-.row .main{background:#ffb37a;border-color:#ffb37a;color:#0e2240}a{color:#fff}:focus-visible{outline:3px solid #ffb37a;outline-offset:3px}</style><script>
+<html lang="en"><head><script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>We cannot find that page | Averse</title><style>*{box-sizing:border-box}:root{--page-bg:#f4f6f8;--page-text:#17212f;--heading:#0d1626;--accent:#a14e10;--accent-fg:#fff;--border:#233;--button-fg:#17212f;--link:#143c73}:root[data-theme=dark]{--page-bg:#0e2240;--page-text:#d5deee;--heading:#fff;--accent:#ffb37a;--accent-fg:#0e2240;--border:#fff;--button-fg:#fff;--link:#fff}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:1.5rem;background:var(--page-bg);color:var(--page-text);font:400 1rem/1.7 Roboto,system-ui,sans-serif;text-align:center}
+main{max-width:34rem}img{display:block;margin:0 auto 2rem;width:160px;height:auto}.code{font-size:clamp(4rem,22vw,8rem);font-weight:700;line-height:1;color:var(--accent);margin:0}
+h1{color:var(--heading);font-size:1.8rem;margin:1rem 0 .5rem}.row{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin:2rem 0}
+.row a,.row button{font:700 1rem Roboto,system-ui,sans-serif;border:2px solid var(--border);border-radius:4px;background:none;color:var(--button-fg);padding:.75rem 1.4rem;cursor:pointer;text-decoration:none}
+.row .main{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}a{color:var(--link)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.theme{position:fixed;top:1rem;right:1rem;z-index:10;width:44px;height:44px;display:grid;place-items:center;background:transparent;border:1px solid var(--border);border-radius:4px;color:var(--button-fg);cursor:pointer}.theme svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}.theme .sun{display:none}[data-theme=dark] .theme .moon{display:none}[data-theme=dark] .theme .sun{display:block}</style><script>
 (() => {
   const path = location.pathname.replace(/\/+$/, '');
   const aliases = {
@@ -22,4 +22,4 @@ h1{color:#fff;font-size:1.8rem;margin:1rem 0 .5rem}.row{display:flex;flex-wrap:w
 <div class="row"><a class="main" data-to="" href="/">Go to home page</a><button type="button" onclick="location.reload()">Refresh</button><button type="button" onclick="history.length>1?history.back():location.assign(document.querySelector('[data-to]').href)">Go back</button></div>
 <p><a data-to="services.html" href="/services.html">Services</a> · <a data-to="projects.html" href="/projects.html">Our work</a> · <a data-to="contact.html" href="/contact.html">Contact us</a></p></main>
 <script>// Opened as a local file there is no site root, so use relative links.
-if(location.protocol==='file:')document.querySelectorAll('[data-to]').forEach(a=>a.href=a.dataset.to||'index.html')</script></body></html>
+if(location.protocol==='file:')document.querySelectorAll('[data-to]').forEach(a=>a.href=a.dataset.to||'index.html')</script><script defer src="assets/main.js"></script></body></html>
