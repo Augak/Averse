@@ -34,9 +34,10 @@
 (() => {
   const menu = document.querySelector('.menu');
   const links = document.querySelector('.links');
+  const nav = menu?.closest('nav');
 
-  if (menu && links) {
-    const setMenu = (open) => {
+  if (menu && links && nav) {
+    const setMenu = open => {
       links.classList.toggle('open', open);
       menu.setAttribute('aria-expanded', String(open));
       menu.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
@@ -46,26 +47,50 @@
     menu.addEventListener('click', () => {
       setMenu(menu.getAttribute('aria-expanded') !== 'true');
     });
-    links.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setMenu(false));
-    });
-    document.addEventListener('keydown', (event) => {
+    links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
         setMenu(false);
         menu.focus();
+        event.preventDefault();
       }
     });
-    document.addEventListener('click', (event) => {
-      if (menu.getAttribute('aria-expanded') === 'true' && !links.contains(event.target) && !menu.contains(event.target)) {
-        setMenu(false);
-      }
+    document.addEventListener('click', event => {
+      if (menu.getAttribute('aria-expanded') === 'true' &&
+          !nav.contains(event.target)) setMenu(false);
     });
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 900 && menu.getAttribute('aria-expanded') === 'true') setMenu(false);
+      if (window.innerWidth > 900 && menu.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        if (document.activeElement === menu) links.querySelector('a')?.focus();
+      }
+    });
+
+    const themeToggle = document.createElement('button');
+    themeToggle.type = 'button';
+    themeToggle.className = 'theme-toggle';
+    themeToggle.setAttribute('aria-label', 'Dark theme');
+    themeToggle.innerHTML = '<svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></svg>';
+    nav.append(themeToggle);
+    const root = document.documentElement;
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    const updateTheme = theme => {
+      root.dataset.theme = theme;
+      themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
+      const label = theme === 'dark' ? 'Use light theme' : 'Use dark theme';
+      themeToggle.setAttribute('aria-label', label);
+      themeToggle.title = label;
+      if (themeColor) themeColor.content = theme === 'dark' ? '#0b1322' : '#ffffff';
+    };
+    updateTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+    themeToggle.addEventListener('click', () => {
+      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      updateTheme(theme);
+      try { localStorage.setItem('theme', theme); } catch {}
     });
   }
 
-  document.querySelectorAll('[data-year]').forEach((element) => {
+  document.querySelectorAll('[data-year]').forEach(element => {
     element.textContent = new Date().getFullYear();
   });
 })();
