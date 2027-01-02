@@ -1,4 +1,4 @@
-Contact: mailto:averselabs@gmail.com
+Contact: mailto:hello@averse.site
 Preferred-Languages: en
 Canonical: https://averse.site/.well-known/security.txt
 Policy: https://averse.site/contact.html
