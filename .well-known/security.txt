@@ -1,5 +1,5 @@
-Contact: mailto:averselabs@gmail.com
+Contact: mailto:hello@averse.site
 Preferred-Languages: en
 Canonical: https://averse.site/.well-known/security.txt
-Policy: https://averse.site/contact.html
+Policy: https://averse.site/contact
 Expires: 2027-12-31T23:59:59.000Z
