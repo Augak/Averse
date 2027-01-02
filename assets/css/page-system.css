@@ -1,0 +1,51 @@
+@import url("../style.css");
+
+/* Shared editorial page system layered on Averse's site-wide design tokens. */
+.page-hero{padding:4.5rem 0 3.75rem;background:var(--navy,#0e2240);color:#e8edf5}
+.page-hero h1{max-width:18ch;color:#fff;margin:.35rem 0 1rem}
+.page-hero .lead{max-width:48rem;color:#d9e2ef}
+.page-hero .eyebrow{color:#ffb37a}
+.crumb{margin:0 0 1.5rem;font-size:.875rem;color:#d9e2ef}
+.crumb a{color:#fff;text-underline-offset:.2em}
+.crumb span{padding:0 .45rem;color:#ffb37a}
+.section{padding:4rem 0}
+.section:nth-of-type(even){background:var(--cream,#f6f5f0)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin-bottom:2rem}
+.section-head>div{min-width:0}
+.section-head h2{margin-bottom:0;max-width:24ch}
+.section-head>p{max-width:34rem;margin:0}
+.section .eyebrow,.contact-band .eyebrow{margin:0 0 .55rem;color:var(--orange,#a8500f);font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{min-width:0;padding:1.5rem;background:#fff;border:1px solid var(--line,#e1dfd7);border-radius:4px}
+.card h3{display:flex;align-items:center;gap:.75rem;margin:0 0 .75rem}
+.card p{margin:.65rem 0 1rem}
+.card-index{display:inline-grid;place-items:center;flex:none;width:2rem;height:2rem;background:#f6f5f0;color:#a8500f;font-size:.78rem;font-weight:700}
+.small-label{display:block;margin:0 0 .55rem;color:#69758a;font-size:.78rem;font-weight:700;letter-spacing:.035em;text-transform:uppercase}
+.arrow-link{display:inline-flex;align-items:center;gap:.5rem;margin-top:.5rem;font-weight:700;text-decoration:none}
+.arrow-link:hover{text-decoration:underline;text-underline-offset:.2em}
+.process-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.process-grid article{min-width:0;padding:1.25rem;border-top:3px solid var(--orange,#a8500f);background:#fff}
+.process-grid article>span{display:block;margin-bottom:1rem;color:var(--orange,#a8500f);font-size:1.5rem;font-weight:700}
+.process-grid h3{margin:0 0 .5rem}
+.process-grid p{margin:0}
+.steps{list-style:none;counter-reset:step;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.steps li{counter-increment:step;position:relative;min-width:0;padding:1.25rem 1.25rem 1.25rem 4rem;background:#fff;border:1px solid var(--line,#e1dfd7)}
+.steps li:before{content:"0" counter(step);position:absolute;left:1.25rem;top:1.15rem;color:var(--orange,#a8500f);font-size:1.25rem;font-weight:700}
+.steps h3{margin:0 0 .45rem}
+.steps p{margin:0}
+.contact-band{padding:3.5rem 0;background:var(--navy,#0e2240);color:#d9e2ef}
+.contact-inner{display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.contact-band h2{max-width:26ch;margin:0 0 .6rem;color:#fff}
+.contact-band p{margin:.35rem 0 0}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.7rem 1.2rem;border:1px solid transparent;border-radius:3px;font:700 1rem/1.2 Roboto,Arial,sans-serif;text-decoration:none;text-align:center}
+.button-orange{background:#ffb37a;color:#0e2240;border-color:#ffb37a}
+.button-orange:hover{background:#ffc397;border-color:#ffc397}
+.dark-card{padding:1.5rem;background:#0e2240;color:#d9e2ef;border:1px solid #33486b}
+.dark-card h2,.dark-card h3{color:#fff}
+.detail-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.detail{padding:1.25rem;border:1px solid var(--line,#e1dfd7);background:#fff}
+.detail h3{margin:0 0 .5rem}
+@media(max-width:900px){.process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{display:block}.section-head>p{margin-top:1rem}}
+@media(max-width:600px){.page-hero{padding:3.25rem 0 2.75rem}.section{padding:3rem 0}.grid,.product-grid,.process-grid,.steps,.detail-list{grid-template-columns:minmax(0,1fr)}.contact-inner{display:block}.contact-inner>.button{margin-top:1.25rem}.card{padding:1.2rem}}
+@media(prefers-reduced-motion:reduce){.arrow-link{transition:none}}
