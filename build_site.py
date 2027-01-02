@@ -6,6 +6,7 @@ R=Path(__file__).parent; BASE='https://averse.site/'
 # sitemap and describe the company or its products rather than placeholders.
 INDEXABLE_PATHS=frozenset({
  'index.html','about.html','products.html','founders.html','contact.html',
+ 'portfolio.html','web-design.html',
  'products/somagpt.html','products/soma-analytics.html',
  'products/jobora.html','products/iverifyai.html',
 })
@@ -14,7 +15,7 @@ CANONICAL_ALIASES={
  'about/index.html':'about.html', 'blog/index.html':'blog.html',
  'contact/index.html':'contact.html', 'founders/index.html':'founders.html',
  'portfolio/index.html':'portfolio.html', 'pricing/index.html':'pricing.html',
- 'services/index.html':'services.html',
+ 'services/index.html':'services.html', 'web-design/index.html':'web-design.html',
 }
 def seo(path):
  path=path or 'index.html'
@@ -66,6 +67,12 @@ for t in specialties:
  write(p,page(t,'Placeholder page for Averse specialty information.',p,body,'services'))
 # portfolio and product detail pages retain original legacy paths
 write('portfolio.html',page('Portfolio','Averse product overviews across education, employment and information integrity.','portfolio.html',hero('Portfolio','Products and experiments, in their real stage.','A small collection spanning education, employment and information integrity. Status reflects information supplied by the founders.')+sec('Averse products','Different problems. One shared team.','Where information is not confirmed, the page says so.',f'<div class="grid product-grid">{prod_cards}</div>')+cta('Explore a product conversation.','Contact information is limited to confirmed public channels.')))
+web_body=hero('Web design','Websites made for the people who use them.','Averse plans and builds responsive websites for businesses, schools and organisations, with clear content, accessible interactions and practical performance.')
+web_body+=sec('What we build','A useful website starts with a clear purpose.','The right structure depends on your audience, content and the actions visitors need to take.','<div class="grid product-grid">'+card('Business websites','Professional company websites that explain your work, build trust and make it easy for customers to contact you.','contact.html?service=Business%20website','Discuss a website')+card('Professional and portfolio sites','Personal and team profiles that present experience, projects and work clearly across phones and larger screens.','contact.html?service=Portfolio%20website','Discuss a portfolio')+card('School and organisation sites','Structured information, announcements and contact routes for schools, community groups and organisations.','contact.html?service=School%20website','Discuss an organisation site')+card('Landing pages and online shops','Focused campaign pages and product catalogues with clear calls to action and straightforward navigation.','contact.html?service=Landing%20page','Discuss a project')+'</div>')
+web_body+=sec('What each project considers','Design and engineering, together.','','<div class="process-grid"><article><span>01</span><h3>Structure</h3><p>Page planning, content hierarchy and navigation based on what visitors need.</p></article><article><span>02</span><h3>Responsive design</h3><p>Layouts and controls designed to work on affordable phones, tablets and desktop screens.</p></article><article><span>03</span><h3>Accessibility</h3><p>Readable typography, keyboard access, clear focus states, labels and useful contrast.</p></article><article><span>04</span><h3>Performance</h3><p>Lean assets, sensible loading behaviour and checks across common browsers and screen sizes.</p></article></div>')
+web_body+=sec('How we work','A transparent path from brief to launch.','','<ol class="steps"><li><h3>Understand the project</h3><p>We discuss your audience, goals, content, timeline and technical constraints.</p></li><li><h3>Agree on scope</h3><p>Pages, features, ownership, costs and delivery expectations are documented before work begins.</p></li><li><h3>Design and build</h3><p>We shape the layout, implement the site and share progress for review.</p></li><li><h3>Test and launch</h3><p>We check links, forms, responsive layouts, accessibility basics and performance before launch.</p></li></ol>')
+web_body+=cta('Have a website project in mind?','Tell us what you need and who the website is for. We will discuss a practical scope before making commitments.')
+write('web-design.html',page('Web Design','Responsive website design and development by Averse in Uganda.','web-design.html',web_body,'services'))
 for n,u,cat,st,d,ext,note in P:
  body=hero('Product',n+'.',d,'Products')+f'<section class="section"><div class="wrap split"><div><p class="eyebrow">{cat}</p><h2>Product overview</h2><p>{d}</p><p>{note}</p><p><strong>Reported status:</strong> {st}. This reflects founder-supplied information, not an independent audit.</p></div><aside class="dark-card"><p class="eyebrow">Averse portfolio</p><h2>{st}</h2><p>Details and availability may change. Use the product website for current information.</p>{f"<a class=\"button button-orange\" href=\"{ext}\" target=\"_blank\" rel=\"noopener noreferrer\">Visit product ↗</a>" if ext else ''}</aside></div></section>'+sec('More from Averse','Explore the portfolio.','','<a class="arrow-link" href="../portfolio.html">All Averse products <span aria-hidden="true">↗</span></a>')
  caps={
@@ -122,7 +129,7 @@ for slug,title in [('privacy','Privacy notice'),('terms','Terms of use'),('refun
  p=slug+'.html'; body=hero(title,'Policy information is pending review.','This page is a structural placeholder, not an approved policy.')+sec('Review required','Do not rely on this as a policy.','The applicable terms, responsible entity and legal review need to be confirmed.','<div class="notice"><strong>Draft placeholder:</strong> publish only after appropriate review and approval.</div>')
  write(p,page(title,f'{title} placeholder for Averse. Review before publishing.',p,body))
 # Friendly directory routes mirror the .html pages for static-hosting compatibility.
-for route,title,source,active in [('services','Services','services.html','services'),('portfolio','Portfolio','portfolio.html','portfolio'),('pricing','Pricing','pricing.html','pricing'),('about','About','about.html','about'),('blog','Journal','blog.html','blog'),('contact','Contact','contact.html','contact'),('founders','Founders','founders.html','about')]:
+for route,title,source,active in [('services','Services','services.html','services'),('web-design','Web Design','web-design.html','services'),('portfolio','Portfolio','portfolio.html','portfolio'),('pricing','Pricing','pricing.html','pricing'),('about','About','about.html','about'),('blog','Journal','blog.html','blog'),('contact','Contact','contact.html','contact'),('founders','Founders','founders.html','about')]:
  src=R/source
  body=src.read_text(encoding='utf-8')
  # Body links were written for the root-level .html route; shift them one level.
