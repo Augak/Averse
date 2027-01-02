@@ -25,7 +25,7 @@ const checks = [
   [['Services','Web Design','Portfolio','Pricing','About','Contact'].every(label => header.includes('>'+label+'</a>')), 'six concise primary navigation links'],
   [footer.includes('© 2027 Averse') && footer.includes('hello@averse.site') && footer.includes('+256 775 991642') && !footer.includes('Sitemap · ·'), 'unified current footer'],
   [coreRoutes.every(rule => redirects.includes(rule)), 'core clean routes rewrite to their static HTML pages'],
-  [redirects.includes('https://www.averse.site/* https://averse.site/:splat 301!'), 'www-to-apex redirect'],
+  [!redirects.includes('301!') && !redirects.includes('https://'), 'Cloudflare-compatible relative redirect syntax'],
   [robots.includes('Sitemap: https://averse.site/sitemap.xml'), 'robots.txt advertises sitemap'],
   [sitemap.includes('<urlset') && sitemap.includes('<loc>https://averse.site/services</loc>') && sitemap.includes('<loc>https://averse.site/portfolio</loc>'), 'XML sitemap includes core routes'],
   [read('_headers').includes('Content-Type: text/plain') && read('_headers').includes('Content-Type: application/xml'), 'crawler resources have explicit MIME types'],
