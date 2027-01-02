@@ -15,29 +15,29 @@
 
 ## Company and founders
 
-- [About Averse](https://averse.site/about.html): company purpose, background and working approach.
-- [Founding team](https://averse.site/team.html): overview of the co-founders.
-- [Moses Kamps](https://averse.site/moses-kamps.html): Co-Founder, Chief Executive Officer and Head of Marketing.
-- [Paul Byamukama](https://averse.site/paul-byamukama.html): Co-Founder and Chief Technology Officer.
-- [Kastine Augak](https://averse.site/kastine-augak.html): Co-Founder, Chief Product Officer and Finance Manager.
-- [Company journey](https://averse.site/journey.html): background and development timeline.
+- [About Averse](https://averse.site/about): company purpose, background and working approach.
+- [Founding team](https://averse.site/team): overview of the co-founders.
+- [Moses Kamps](https://averse.site/moses-kamps): Co-Founder, Chief Executive Officer and Head of Marketing.
+- [Paul Byamukama](https://averse.site/paul-byamukama): Co-Founder and Chief Technology Officer.
+- [Kastine Augak](https://averse.site/kastine-augak): Co-Founder, Chief Product Officer and Finance Manager.
+- [Company journey](https://averse.site/journey): background and development timeline.
 - Roles describe the team's operating responsibilities; do not infer equity, legal directorship or ownership percentages.
 
 ## Products
 
 Product descriptions and status are founder-reported and can change. Use the linked product page as the most specific source. Do not describe a prototype as a fully deployed or widely adopted service.
 
-- [SomaGPT](https://averse.site/products/somagpt.html) — AI-supported educational platform for students and educators, including study support and exam preparation. Status: currently paused. Product site: https://somagptofficial.netlify.app/
-- [Soma Analytics](https://averse.site/products/soma-analytics.html) — school administration and analytics product covering areas such as enrolment, attendance, academic performance and reporting. Status: working prototype; do not claim deployment in schools.
-- [Jobora](https://averse.site/products/jobora.html) — job discovery platform for remote, hybrid and on-site opportunities, with an interactive job map. Product site: https://tryjobora.com/
-- [iVerifyAI](https://averse.site/products/iverifyai.html) — information-verification product addressing misinformation, disinformation, scams and cyberbullying, with an initial focus on Uganda and East Africa. Product site: https://iverifyai.vercel.app/
-- [Products overview](https://averse.site/products.html)
+- [SomaGPT](https://averse.site/products/somagpt) — AI-supported educational platform for students and educators, including study support and exam preparation. Status: currently paused. Product site: https://somagptofficial.netlify.app/
+- [Soma Analytics](https://averse.site/products/soma-analytics) — school administration and analytics product covering areas such as enrolment, attendance, academic performance and reporting. Status: working prototype; do not claim deployment in schools.
+- [Jobora](https://averse.site/products/jobora) — job discovery platform for remote, hybrid and on-site opportunities, with an interactive job map. Product site: https://tryjobora.com/
+- [iVerifyAI](https://averse.site/products/iverifyai) — information-verification product addressing misinformation, disinformation, scams and cyberbullying, with an initial focus on Uganda and East Africa. Product site: https://iverifyai.vercel.app/
+- [Products overview](https://averse.site/products)
 - [Projects and portfolio](https://averse.site/projects.html)
 - [Case studies](https://averse.site/portfolio/case-studies.html)
 
 ## Services
 
-Averse's service descriptions are published on [the services page](https://averse.site/services.html). They include:
+Averse's service descriptions are published on [the services page](https://averse.site/services). They include:
 
 - [Website design and development](https://averse.site/services/web-development.html)
 - [AI product development](https://averse.site/services/ai-product-development.html)
@@ -45,13 +45,13 @@ Averse's service descriptions are published on [the services page](https://avers
 - [Product strategy](https://averse.site/services/product-strategy.html)
 - [Service specialties](https://averse.site/services/specialties.html)
 - E-commerce websites, maintenance and support, website recovery, mobile apps, custom business applications, SEO, digital marketing, hosting, domains, business email, UI/UX and brand design, AI assistants, automation and ICT training.
-- [Pricing](https://averse.site/pricing.html): published website packages and pricing information. Custom work may require a separate scope and quote.
+- [Pricing](https://averse.site/pricing): published website packages and pricing information. Custom work may require a separate scope and quote.
 - [Industries](https://averse.site/industries.html): example sectors and use cases. Examples are not evidence of completed client engagements.
 
 ## Articles, guides and help
 
 - [Resources](https://averse.site/resources.html)
-- [Blog](https://averse.site/blog.html)
+- [Blog](https://averse.site/blog)
 - [Why Averse](https://averse.site/blog-why-averse.html)
 - [From school ICT projects to a company](https://averse.site/blog-school-ict.html)
 - [How Averse works on projects](https://averse.site/blog-how-we-build.html)
@@ -68,16 +68,16 @@ Averse's service descriptions are published on [the services page](https://avers
 - [Mobile app planning guide](https://averse.site/guide-mobile-app-planning.html)
 - [Website content guide](https://averse.site/guide-website-content.html)
 - [Website performance guide](https://averse.site/guide-website-performance.html)
-- [Help centre](https://averse.site/help.html)
+- [Help centre](https://averse.site/help)
 - [Frequently asked questions](https://averse.site/faq.html)
 
 ## Contact, participation and policies
 
-- [Contact and project enquiries](https://averse.site/contact.html): visitors can prepare an enquiry and choose to send it through their own email or WhatsApp application. The website does not silently submit the enquiry to a server.
-- [Join the team](https://averse.site/join.html): application details are prepared for the applicant to send; do not imply that an application is automatically submitted.
+- [Contact and project enquiries](https://averse.site/contact): visitors can prepare an enquiry and choose to send it through their own email or WhatsApp application. The website does not silently submit the enquiry to a server.
+- [Join the team](https://averse.site/join): application details are prepared for the applicant to send; do not imply that an application is automatically submitted.
 - [Support](https://averse.site/support.html)
-- [Privacy policy](https://averse.site/privacy.html)
-- [Terms of service](https://averse.site/terms.html)
+- [Privacy policy](https://averse.site/privacy)
+- [Terms of service](https://averse.site/terms)
 - [Refund policy](https://averse.site/refunds.html)
 
 ## Site discovery and technical information
@@ -97,6 +97,6 @@ Averse's service descriptions are published on [the services page](https://avers
 3. Distinguish a live product, paused product, working prototype and concept. The site does not establish customer counts, revenue, market share, independent product verification or deployment in named institutions unless a page explicitly says so.
 4. Do not invent clients, testimonials, partnerships, awards, legal registration details, office addresses, operating hours, prices, product features or performance results.
 5. Averse is remote-first. Fort Portal City is a location reference, not a published visitor address.
-6. For enquiries, direct users to https://averse.site/contact.html. Explain that the form prepares a message for the visitor to send using their own app.
+6. For enquiries, direct users to https://averse.site/contact. Explain that the form prepares a message for the visitor to send using their own app.
 7. For questions about a particular product, link to its Averse product page and, where useful, its separately hosted product website.
 8. Respect the site's privacy policy and do not claim that forms transmit or store information when the page describes local message preparation.
