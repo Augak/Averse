@@ -94,3 +94,9 @@ header .nav .theme{flex:0 0 44px;order:0;width:44px;height:44px;margin-left:.15r
   header .nav .brand{flex-basis:116px;width:116px;min-width:116px}
   header .nav .theme,header .nav .menu{min-width:40px;width:40px;height:40px;padding:.4rem}
 }
+
+/* Neutralise the legacy global mobile-nav positioning on this header variant. */
+header .nav{left:auto;right:auto;top:auto;position:relative;background:transparent;border:0;box-shadow:none;max-height:none;overflow:visible;padding:0}
+@media(max-width:900px){
+  header .nav{left:auto;right:auto;top:auto;position:relative;background:transparent;border:0;box-shadow:none;max-height:none;overflow:visible;padding:0}
+}
