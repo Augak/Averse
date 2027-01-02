@@ -27,7 +27,7 @@
 
 Product descriptions and status are founder-reported and can change. Use the linked product page as the most specific source. Do not describe a prototype as a fully deployed or widely adopted service.
 
-- [SomaGPT](https://averse.site/products/somagpt) — AI-supported educational platform for students and educators, including study support and exam preparation. Status: currently paused. Product site: https://somagptofficial.netlify.app/
+- [SomaGPT](https://averse.site/products/somagpt) — AI-supported educational platform for students and educators, including study support and exam preparation. Status: currently paused. Product site: https://soma-gpt.netlify.app
 - [Soma Analytics](https://averse.site/products/soma-analytics) — school administration and analytics product covering areas such as enrolment, attendance, academic performance and reporting. Status: working prototype; do not claim deployment in schools.
 - [Jobora](https://averse.site/products/jobora) — job discovery platform for remote, hybrid and on-site opportunities, with an interactive job map. Product site: https://tryjobora.com/
 - [iVerifyAI](https://averse.site/products/iverifyai) — information-verification product addressing misinformation, disinformation, scams and cyberbullying, with an initial focus on Uganda and East Africa. Product site: https://iverifyai.vercel.app/
