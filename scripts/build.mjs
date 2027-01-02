@@ -56,9 +56,9 @@ function normalizeBrandLinks(directory) {
       }
     );
     const cleaned = normalized
-      .replace(/©\\s*2026\\s+Averse/g, '© 2027 Averse')
-      .replace(/averselabs@gmail\\.com/gi, 'hello@averse.site')
-      .replace(/Sitemap\\s*·\\s*·/g, 'Sitemap ·');
+      .replace(/©\s*2026\s+Averse/g, '© 2027 Averse')
+      .replace(/averselabs@gmail\.com/gi, 'hello@averse.site')
+      .replace(/Sitemap\s*·\s*·/g, 'Sitemap ·');
     if (cleaned !== html) {
       writeFileSync(file, cleaned);
       updated += 1;
