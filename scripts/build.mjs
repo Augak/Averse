@@ -72,14 +72,14 @@ console.log(`Normalized accessible brand links on ${normalizedBrandPages} HTML p
 
 function normalizeGlobalChrome(directory) {
   const homepage = readFileSync(join(output, 'index.html'), 'utf8');
-  const header = homepage.match(/<header\\b[\\s\\S]*?<\\/header>/i)?.[0];
-  const footer = homepage.match(/<footer\\b[\\s\\S]*?<\\/footer>/i)?.[0];
+  const header = homepage.match(/<header\b[\s\S]*?<\/header>/i)?.[0];
+  const footer = homepage.match(/<footer\b[\s\S]*?<\/footer>/i)?.[0];
   if (!header || !footer) throw new Error('Homepage global header/footer templates are missing.');
   const rootify = markup => markup
-    .replace(/\\b(src|href)=(["'])assets\\//gi, '$1=$2/assets/')
-    .replace(/url\\((["']?)assets\\//gi, 'url($1/assets/')
-    .replace(/href=(["'])index\\.html\\1/gi, 'href=$1/$1')
-    .replace(/href=(["'])([A-Za-z0-9_./-]+\\.html)(#[^"']*)?\\1/gi, (all, quote, path, hash = '') => 'href=' + quote + '/' + path + hash + quote);
+    .replace(/\b(src|href)=(["'])assets\//gi, '$1=$2/assets/')
+    .replace(/url\((["']?)assets\//gi, 'url($1/assets/')
+    .replace(/href=(["'])index\.html\1/gi, 'href=$1/$1')
+    .replace(/href=(["'])([A-Za-z0-9_./-]+\.html)(#[^"']*)?\1/gi, (all, quote, path, hash = '') => 'href=' + quote + '/' + path + hash + quote);
   const sharedHeader = rootify(header);
   const sharedFooter = rootify(footer);
   let updated = 0;
@@ -89,8 +89,8 @@ function normalizeGlobalChrome(directory) {
     if (!entry.isFile() || extname(entry.name).toLowerCase() !== '.html') continue;
     const original = readFileSync(file, 'utf8');
     const normalized = original
-      .replace(/<header\\b[\\s\\S]*?<\\/header>/i, sharedHeader)
-      .replace(/<footer\\b[\\s\\S]*?<\\/footer>/i, sharedFooter);
+      .replace(/<header\b[\s\S]*?<\/header>/i, sharedHeader)
+      .replace(/<footer\b[\s\S]*?<\/footer>/i, sharedFooter);
     if (normalized !== original) { writeFileSync(file, normalized); updated += 1; }
   }
   return updated;
