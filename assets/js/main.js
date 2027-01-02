@@ -71,6 +71,30 @@
 })();
 
 
+// Shared theme control for the portfolio and web-design page system.
+(() => {
+  const root = document.documentElement;
+  const button = document.querySelector('button.theme');
+  if (!button) return;
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch {}
+  const valid = saved === 'dark' || saved === 'light';
+  const preferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  root.dataset.theme = valid ? saved : preferred;
+  const sync = () => {
+    const dark = root.dataset.theme === 'dark';
+    button.setAttribute('aria-pressed', String(dark));
+    button.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    button.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
+  };
+  sync();
+  button.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+    sync();
+  });
+})();
+
 // Add the sitemap beside the privacy link in product-page footers.
 (() => {
   const footerLinks = document.querySelector('footer .footer-links');
