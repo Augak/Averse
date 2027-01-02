@@ -49,3 +49,18 @@
 @media(max-width:900px){.process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{display:block}.section-head>p{margin-top:1rem}}
 @media(max-width:600px){.page-hero{padding:3.25rem 0 2.75rem}.section{padding:3rem 0}.grid,.product-grid,.process-grid,.steps,.detail-list{grid-template-columns:minmax(0,1fr)}.contact-inner{display:block}.contact-inner>.button{margin-top:1.25rem}.card{padding:1.2rem}}
 @media(prefers-reduced-motion:reduce){.arrow-link{transition:none}}
+
+/* Keep page-specific surfaces in step with the site's saved dark theme. */
+[data-theme=dark] .page-hero{background:#101d35}
+[data-theme=dark] .section:nth-of-type(even){background:#121e36}
+[data-theme=dark] .card,
+[data-theme=dark] .process-grid article,
+[data-theme=dark] .steps li,
+[data-theme=dark] .detail{background:#182643;color:#d3dbea;border-color:#34486e}
+[data-theme=dark] .card h3,
+[data-theme=dark] .process-grid h3,
+[data-theme=dark] .steps h3,
+[data-theme=dark] .detail h3{color:#f4f6fb}
+[data-theme=dark] .card-index{background:#243653;color:#ffb37a}
+[data-theme=dark] .small-label{color:#b8c4d8}
+[data-theme=dark] .contact-band{background:#101d35}
