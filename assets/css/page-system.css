@@ -64,3 +64,10 @@
 [data-theme=dark] .card-index{background:#243653;color:#ffb37a}
 [data-theme=dark] .small-label{color:#b8c4d8}
 [data-theme=dark] .contact-band{background:#101d35}
+
+/* Real product interface captures in the portfolio. */
+.product-card{overflow:hidden}
+.product-screen-link{display:block;margin:-1.5rem -1.5rem 1.25rem;overflow:hidden;background:#edf0f4}
+.product-screen{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top center;border-bottom:1px solid var(--line,#e1dfd7)}
+.product-screen-link:focus-visible{outline:3px solid var(--orange,#a8500f);outline-offset:-3px}
+@media(max-width:600px){.product-screen-link{margin:-1.2rem -1.2rem 1.1rem}.product-screen{aspect-ratio:16/10}}
