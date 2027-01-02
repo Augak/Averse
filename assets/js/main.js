@@ -73,6 +73,37 @@
     themeToggle.innerHTML = '<svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></svg>';
     nav.append(themeToggle);
     const root = document.documentElement;
+    let savedTheme;
+    try { savedTheme = localStorage.getItem('theme'); } catch {}
+    const initialTheme = savedTheme === 'dark' || savedTheme === 'light'
+      ? savedTheme
+      : (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    root.dataset.theme = initialTheme;
+
+    const themeStyles = document.createElement('style');
+    themeStyles.textContent = `
+      .theme-toggle{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);background:var(--paper);color:var(--navy);cursor:pointer}
+      .theme-toggle svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+      .theme-toggle .theme-sun{display:none}
+      .theme-toggle:hover{background:var(--navy);color:#fff}
+      [data-theme=dark]{color-scheme:dark;--cream:#0b1322;--paper:#17233b;--ink:#eef2fa;--text:#c4cee0;--muted:#b8c4d8;--quiet:#aebbd0;--line:#34486e;--orange:#ffb37a}
+      [data-theme=dark] body{background:var(--cream);color:var(--ink)}
+      [data-theme=dark] header{border-color:var(--line)}
+      [data-theme=dark] :is(h1,h2,h3,a,summary,.small-label){color:#eef2fa}
+      [data-theme=dark] :is(.links a,.menu,.theme-toggle){color:#eef2fa}
+      [data-theme=dark] :is(.menu,.theme-toggle){background:var(--paper);border-color:#637593}
+      [data-theme=dark] :is(.menu,.theme-toggle):hover{background:#243653}
+      [data-theme=dark] .theme-toggle .theme-moon{display:none}
+      [data-theme=dark] .theme-toggle .theme-sun{display:block}
+      [data-theme=dark] :is(.card,.process-grid article,.steps li,.detail,.privacy-banner,.privacy-panel-inner,.contact-choice-dialog){background:var(--paper);color:var(--ink);border-color:var(--line)}
+      [data-theme=dark] :is(.privacy-copy strong,.contact-choice-dialog h2,.contact-choice-option){color:#eef2fa}
+      [data-theme=dark] .contact-choice-option{border-color:#637593}
+      [data-theme=dark] :is(input,select,textarea){background:#0f1a2e;color:#eef2fa;border-color:#4a5c80}
+      [data-theme=dark] :focus-visible{outline-color:#ffb37a}
+      @media(max-width:900px){.links{max-width:100%;overflow-x:visible}}
+    `;
+    document.head.append(themeStyles);
+
     const themeColor = document.querySelector('meta[name="theme-color"]');
     const updateTheme = theme => {
       root.dataset.theme = theme;
