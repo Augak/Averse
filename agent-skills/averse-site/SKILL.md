@@ -24,9 +24,9 @@ The three co-founders and their operating roles are:
 - Kastine Augak — Co-Founder, Chief Product Officer and Finance Manager.
 
 Read the founder pages for biographies and role details:
-- https://averse.site/moses-kamps.html
-- https://averse.site/paul-byamukama.html
-- https://averse.site/kastine-augak.html
+- https://averse.site/moses-kamps
+- https://averse.site/paul-byamukama
+- https://averse.site/kastine-augak
 
 ## Product status
 
@@ -36,31 +36,31 @@ Read the founder pages for biographies and role details:
 - iVerifyAI: information-verification product focused initially on misinformation, scams and cyberbullying in Uganda and East Africa.
 
 Product pages:
-- https://averse.site/products/somagpt.html
-- https://averse.site/products/soma-analytics.html
-- https://averse.site/products/jobora.html
-- https://averse.site/products/iverifyai.html
+- https://averse.site/products/somagpt
+- https://averse.site/products/soma-analytics
+- https://averse.site/products/jobora
+- https://averse.site/products/iverifyai
 
 Do not turn founder-reported descriptions into independently verified claims. Do not invent users, customers, institutional deployments, revenue, awards or results.
 
 ## Services
 
-Use https://averse.site/services.html as the service index. Detailed pages include:
+Use https://averse.site/services as the service index. Detailed pages include:
 - https://averse.site/services/web-development.html
 - https://averse.site/services/ai-product-development.html
 - https://averse.site/services/software-engineering.html
 - https://averse.site/services/product-strategy.html
 - https://averse.site/services/specialties.html
 
-For pricing, use https://averse.site/pricing.html and do not make up a quote.
+For pricing, use https://averse.site/pricing and do not make up a quote.
 
 ## Visitor tasks
 
-- To discuss a project or partnership, direct the visitor to https://averse.site/contact.html.
+- To discuss a project or partnership, direct the visitor to https://averse.site/contact.
 - The contact form prepares a message that the visitor sends from their own email or WhatsApp app. Do not tell visitors that submitting it automatically sends or stores an enquiry.
-- To apply to join the team, use https://averse.site/join.html. The form prepares an application message for the applicant to send; do not claim an application has been submitted.
-- For self-service answers, use https://averse.site/help.html and https://averse.site/faq.html.
-- For legal questions, link to the relevant policy: https://averse.site/privacy.html, https://averse.site/terms.html or https://averse.site/refunds.html.
+- To apply to join the team, use https://averse.site/join. The form prepares an application message for the applicant to send; do not claim an application has been submitted.
+- For self-service answers, use https://averse.site/help and https://averse.site/faq.html.
+- For legal questions, link to the relevant policy: https://averse.site/privacy, https://averse.site/terms or https://averse.site/refunds.html.
 
 ## Agent conduct
 
