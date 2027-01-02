@@ -1,0 +1,34 @@
+/* Shared Averse navigation and footer. Loaded after page-specific styles. */
+:root{--averse-ink:#14202c;--averse-muted:#526071;--averse-line:#d7dee7;--averse-paper:#fff;--averse-navy:#0c1c2f;--averse-footer-text:#f3f6fa;--averse-accent:#1c5b9e}
+.site-header{position:sticky;top:0;z-index:1000;width:100%;margin:0;border-bottom:1px solid var(--averse-line);background:var(--averse-paper);color:var(--averse-ink)}
+.site-header__inner{box-sizing:border-box;display:flex;align-items:center;gap:1rem;width:min(100% - 2rem,1240px);min-height:72px;margin:0 auto}
+.site-brand,.site-footer__brand{display:inline-flex;align-items:center;gap:.65rem;color:var(--averse-ink);font-size:1.2rem;font-weight:650;letter-spacing:-.035em;text-decoration:none;white-space:nowrap}
+.site-brand img{display:block;width:36px;height:36px;object-fit:contain}
+.site-nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(.8rem,1.6vw,1.45rem);margin-left:auto}
+.site-nav a{padding:.55rem 0;border-bottom:2px solid transparent;color:var(--averse-ink);font-size:.94rem;font-weight:600;text-decoration:none;white-space:nowrap}
+.site-nav a:hover,.site-nav a:focus-visible{border-bottom-color:var(--averse-accent)}
+.site-nav a[aria-current=page]{border-bottom-color:var(--averse-ink)}
+.site-header__actions{display:flex;align-items:center}
+.site-menu-toggle,.site-theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:42px;padding:.45rem .65rem;border:1px solid var(--averse-line);border-radius:3px;background:transparent;color:var(--averse-ink);font:600 .9rem/1 system-ui,sans-serif;cursor:pointer}
+.site-menu-toggle{display:none}
+.site-menu-toggle svg,.site-theme-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.site-icon-sun{display:none}
+.site-skip{position:absolute;top:.5rem;left:-9999px;z-index:1100;padding:.75rem 1rem;background:#fff;color:#111;border:2px solid #111}
+.site-skip:focus{left:1rem}
+.site-header a:focus-visible,.site-footer a:focus-visible,.site-header button:focus-visible{outline:3px solid #c45b12;outline-offset:3px}
+.site-footer{margin-top:4rem;padding:3.25rem max(1rem,calc((100% - 1240px)/2)) 1rem;background:var(--averse-navy);color:var(--averse-footer-text)}
+.site-footer__inner{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:2.25rem;padding-bottom:2rem}
+.site-footer__brand{color:#fff}.site-footer__brand img{width:34px;height:34px;object-fit:contain}
+.site-footer p{max-width:34ch;color:#d7e0e9;font-size:.92rem;line-height:1.65}
+.site-footer h2{margin:0 0 .85rem;color:#fff;font-size:1rem;letter-spacing:0}
+.site-footer a{color:#f3f6fa;text-decoration:underline;text-decoration-color:#8394a6;text-underline-offset:3px}
+.site-footer a:hover{text-decoration-color:#fff}
+.site-footer__links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem 1rem}
+.site-footer__bottom{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:1rem;border-top:1px solid #506075;color:#d7e0e9;font-size:.9rem}
+.site-footer__legal{display:flex;flex-wrap:wrap;gap:1rem}
+html[data-theme=dark] .site-header{--averse-paper:#111d2b;--averse-ink:#f3f6fa;--averse-line:#3b4b5e}
+html[data-theme=dark] .site-icon-moon{display:none}html[data-theme=dark] .site-icon-sun{display:block}
+html[data-theme=dark] .site-footer{background:#071321}
+@media(max-width:900px){.site-header__inner{min-height:66px;flex-wrap:wrap;gap:.5rem}.site-menu-toggle{display:inline-flex;order:2}.site-header__actions{order:3;margin-left:auto}.site-nav{display:none;order:4;flex:1 0 100%;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:.35rem 0 .7rem;border-top:1px solid var(--averse-line)}.site-nav.is-open{display:flex}.site-nav a{padding:.8rem .15rem;border-bottom:1px solid var(--averse-line)}.site-nav a[aria-current=page]{border-bottom-color:var(--averse-ink)}.site-footer__inner{grid-template-columns:1fr 1fr}.site-footer__identity{grid-column:1/-1}}
+@media(max-width:560px){.site-footer__inner{grid-template-columns:1fr;gap:1.5rem}.site-footer__identity{grid-column:auto}.site-footer__bottom{align-items:flex-start;flex-direction:column}.site-footer__links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.site-header *,.site-footer *{scroll-behavior:auto!important;transition:none!important}}
