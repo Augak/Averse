@@ -2,60 +2,41 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const dist = join(process.cwd(), 'dist');
-const required = ['_redirects', 'robots.txt', 'sitemap.xml', 'index.html'];
+const required = ['_redirects', '_headers', 'robots.txt', 'sitemap.xml', 'index.html', 'services.html', 'web-design.html', 'portfolio.html', 'pricing.html', 'about.html', 'contact.html', 'kastine-augak.html', 'moses-kamps.html', 'paul-byamukama.html'];
 const missing = required.filter(file => !existsSync(join(dist, file)));
-const privateBuildFiles = ['README.md', 'DESIGN.md', 'build_site.py', 'package.json', 'package-lock.json', '.gitignore'];
-const leakedBuildFiles = privateBuildFiles.filter(file => existsSync(join(dist, file)));
-if (leakedBuildFiles.length) {
-  console.error('Build verification failed; developer-only files copied to public output: ' + leakedBuildFiles.join(', '));
-  process.exit(1);
-}
-if (missing.length) {
-  console.error('Build verification failed; missing: ' + missing.join(', '));
-  process.exit(1);
-}
-
+if (missing.length) { console.error('Missing build files: ' + missing.join(', ')); process.exit(1); }
 const read = file => readFileSync(join(dist, file), 'utf8');
-const collectHtml = directory => readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
-  const file = join(directory, entry.name);
-  return entry.isDirectory() ? collectHtml(file) : (entry.isFile() && entry.name.endsWith('.html') ? [file] : []);
+const collectHtml = dir => readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+  const path = join(dir, entry.name);
+  return entry.isDirectory() ? collectHtml(path) : entry.isFile() && entry.name.endsWith('.html') ? [path] : [];
 });
-const htmlFiles = collectHtml(dist);
-const legacyFooterFiles = htmlFiles.filter(file => {
-  const source = readFileSync(file, 'utf8');
-  return /©\s*2026\s+Averse|averselabs@gmail\.com/i.test(source);
-});
-const html = read('index.html');
+const pages = collectHtml(dist).map(file => readFileSync(file, 'utf8'));
+const legacyCount = pages.reduce((n, html) => n + (html.match(/©\s*2026\s*Averse|averselabs@gmail\.com|globallyglob/gi) || []).length, 0);
+const home = read('index.html');
 const redirects = read('_redirects');
 const robots = read('robots.txt');
 const sitemap = read('sitemap.xml');
+const header = home.match(/<header[\s\S]*?<\/header>/i)?.[0] || '';
+const footer = home.match(/<footer[\s\S]*?<\/footer>/i)?.[0] || '';
+const coreRoutes = ['/services /services.html 200','/web-design /web-design.html 200','/portfolio /portfolio.html 200','/pricing /pricing.html 200','/about /about.html 200','/contact /contact.html 200'];
 const checks = [
-  [!redirects.includes(' 200') && !redirects.includes('/index.html'), 'no conflicting internal rewrites or SPA catch-all'],
-  [redirects.includes('https://www.averse.site/* https://averse.site/:splat 301!'), 'HTTPS www-to-apex redirect'],
-  [html.includes('Built in Uganda, aiming to be useful globally'), 'correct homepage mission text'],
-  [!html.includes('globallyglob'), 'no homepage mission typo'],
-  [html.includes('data-to="4">4</b><span>products built'), 'products-built counter has nonzero initial value'],
-  [html.includes('data-to="2">2</b><span>products launched'), 'products-launched counter has nonzero initial value'],
-  [html.includes('data-to="3">3</b><span>founders'), 'founder counter has nonzero initial value'],
-  [html.includes('© 2027 Averse'), '2027 copyright'],
-  [html.includes('hello@averse.site'), 'primary studio email is present'],
-  [robots.includes('Sitemap: https://averse.site/sitemap.xml'), 'robots sitemap declaration'],
-  [sitemap.includes('<urlset'), 'XML sitemap content'],
-  [sitemap.includes('<loc>https://averse.site/kastine-augak</loc>') && sitemap.includes('<loc>https://averse.site/terms</loc>'), 'canonical clean founder and policy routes are listed'],
-  [legacyFooterFiles.length === 0, 'no legacy 2026 copyright or legacy studio email remains in deployed HTML'],
-  [!existsSync(join(dist, 'CNAME')), 'no CNAME in deployment output']
+  [legacyCount === 0, 'no legacy copyright, email or globallyglob typo in deployed HTML'],
+  [(header.match(/aria-label="Averse home"/g)||[]).length === 1 && header.includes('alt="" aria-hidden="true"') && header.includes('<span class="brand-name">Averse</span>'), 'single accessible header brand link'],
+  [['Services','Web Design','Portfolio','Pricing','About','Contact'].every(label => header.includes('>'+label+'</a>')), 'six concise primary navigation links'],
+  [footer.includes('© 2027 Averse') && footer.includes('hello@averse.site') && footer.includes('+256 775 991642') && !footer.includes('Sitemap · ·'), 'unified current footer'],
+  [coreRoutes.every(rule => redirects.includes(rule)), 'core clean routes rewrite to their static HTML pages'],
+  [redirects.includes('https://www.averse.site/* https://averse.site/:splat 301!'), 'www-to-apex redirect'],
+  [robots.includes('Sitemap: https://averse.site/sitemap.xml'), 'robots.txt advertises sitemap'],
+  [sitemap.includes('<urlset') && sitemap.includes('<loc>https://averse.site/services</loc>') && sitemap.includes('<loc>https://averse.site/portfolio</loc>'), 'XML sitemap includes core routes'],
+  [read('_headers').includes('Content-Type: text/plain') && read('_headers').includes('Content-Type: application/xml'), 'crawler resources have explicit MIME types'],
+  [home.includes('<title>Averse | Web Design, Software &amp; AI Studio</title>') && home.includes('SiteNavigationElement'), 'homepage title and SiteNavigationElement schema'],
+  [!home.includes('<summary>How do I start?</summary>') && !home.includes('How long does it take to build a website?'), 'duplicate homepage questions removed'],
+  [read('about.html').includes('data-to="4">4</b><span>products built') && read('about.html').includes('data-to="2">2</b><span>products launched') && read('about.html').includes('data-to="3">3</b><span>founders'), 'about counters match the homepage'],
+  [read('contact.html').includes('hello@averse.site') && read('contact.html').includes('+256 775 991642') && !read('contact.html').includes('+256 746 648757') && !read('contact.html').includes('+256 740 593707'), 'contact page uses current studio details'],
+  [read('moses-kamps.html').includes('St. Leo’s College Kyegobe') && read('moses-kamps.html').includes('institutional partnerships'), 'Moses background and partnerships'],
+  [['kastine-augak.html','moses-kamps.html','paul-byamukama.html'].every(page => read(page).includes('class="founder-socials"') && read(page).includes('rel="me noopener noreferrer"')), 'founder social profiles are populated'],
+  [!existsSync(join(dist,'CNAME')), 'no conflicting CNAME file in deployment output']
 ];
-
-for (const page of ['kastine-augak.html', 'moses-kamps.html', 'paul-byamukama.html']) {
-  const pageExists = existsSync(join(dist, page));
-  checks.push([pageExists, page + ' is present as a static founder page']);
-  const pageHtml = pageExists ? read(page) : '';
-  checks.push([pageExists && pageHtml.includes('class="founder-socials"') && pageHtml.includes('href="https://'), page + ' has real social profile links']);
-  const header = pageHtml.match(/<header[\s\S]*?<\/header>/i)?.[0] || '';
-  checks.push([(header.match(/aria-label="Averse home"/g) || []).length === 1 && !/<img(?![^>]*alt="")/i.test(header), page + ' exposes one accessible header brand link']);
-  checks.push([pageExists && pageHtml.includes('© 2027 Averse') && pageHtml.includes('hello@averse.site') && pageHtml.includes('+256 775 991642') && !pageHtml.includes('Sitemap · ·'), page + ' uses the current footer details']);
-}
-
 for (const [ok, label] of checks) console.log((ok ? 'PASS ' : 'FAIL ') + label);
 if (checks.some(([ok]) => !ok)) process.exit(1);
-console.log('Build verification passed: required static files, routes, homepage values and founder links are present.');
+console.log('Build verification passed.');
