@@ -16,6 +16,45 @@ for (const entry of readdirSync(root, { withFileTypes: true })) {
 const publicDir = join(root, 'public');
 if (existsSync(publicDir)) cpSync(publicDir, output, { recursive: true, force: true });
 
+// Normalize the brand link on every generated HTML page so theme-specific logo
+// images remain decorative and the link exposes exactly one accessible name.
+function normalizeBrandLinks(directory) {
+  let updated = 0;
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const file = join(directory, entry.name);
+    if (entry.isDirectory()) {
+      updated += normalizeBrandLinks(file);
+      continue;
+    }
+    if (!entry.isFile() || extname(entry.name).toLowerCase() !== '.html') continue;
+    const html = readFileSync(file, 'utf8');
+    const normalized = html.replace(
+      /(<a\\b(?=[^>]*\\bclass=["'][^"']*\\blogo\\b[^"']*["'])[^>]*>)([\\s\\S]*?)(<\\/a>)/gi,
+      (whole, opening, contents, closing) => {
+        const link = /\\baria-label=["']Averse home["']/i.test(opening)
+          ? opening
+          : opening.replace(/>$/, ' aria-label="Averse home">');
+        const images = contents.replace(
+          /<img\\b([^>]*?)\\balt=(["'])[^"']*\\2([^>]*)>/gi,
+          (tag, before, quote, after) => {
+            const attrs = (before + ' ' + after).replace(/\\saria-hidden=(["'])[^"']*\\1/gi, '');
+            return '<img' + attrs + ' alt="" aria-hidden="true">';
+          }
+        );
+        return link + images + closing;
+      }
+    );
+    if (normalized !== html) {
+      writeFileSync(file, normalized);
+      updated += 1;
+    }
+  }
+  return updated;
+}
+
+const normalizedBrandPages = normalizeBrandLinks(output);
+console.log(`Normalized accessible brand links on ${normalizedBrandPages} HTML pages.`);
+
 // Re-encode deployed JPEG and PNG assets without changing dimensions, filenames,
 // transparency or source files. Only replace an asset when the result is smaller.
 async function optimizeImages(directory) {
