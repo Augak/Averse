@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const dist = join(process.cwd(), 'dist');
-const required = ['_redirects', '_headers', 'robots.txt', 'sitemap.xml', 'index.html', 'services.html', 'web-design.html', 'portfolio.html', 'pricing.html', 'about.html', 'contact.html', 'kastine-augak.html', 'moses-kamps.html', 'paul-byamukama.html'];
+const required = ['_redirects', '_headers', 'robots.txt', 'sitemap.xml', 'index.html', 'services.html', 'web-design.html', 'portfolio.html', 'products.html', 'pricing.html', 'about.html', 'contact.html', 'kastine-augak.html', 'moses-kamps.html', 'paul-byamukama.html'];
 const missing = required.filter(file => !existsSync(join(dist, file)));
 if (missing.length) { console.error('Missing build files: ' + missing.join(', ')); process.exit(1); }
 const read = file => readFileSync(join(dist, file), 'utf8');
@@ -18,7 +18,7 @@ const robots = read('robots.txt');
 const sitemap = read('sitemap.xml');
 const header = home.match(/<header[\s\S]*?<\/header>/i)?.[0] || '';
 const footer = home.match(/<footer[\s\S]*?<\/footer>/i)?.[0] || '';
-const coreRouteIndexes = ['services/index.html','web-design/index.html','portfolio/index.html','pricing/index.html','about/index.html','contact/index.html','kastine-augak/index.html','moses-kamps/index.html','paul-byamukama/index.html'];
+const coreRouteIndexes = ['services/index.html','web-design/index.html','portfolio/index.html','products/index.html','pricing/index.html','about/index.html','contact/index.html','kastine-augak/index.html','moses-kamps/index.html','paul-byamukama/index.html'];
 const checks = [
   [legacyCount === 0, 'no legacy copyright, email or globallyglob typo in deployed HTML'],
   [(header.match(/aria-label="Averse home"/g)||[]).length === 1 && header.includes('alt="" aria-hidden="true"') && !header.includes('brand-name') && !header.includes('>Averse</a>'), 'single accessible image-based header brand link without duplicate Averse text link'],
@@ -27,6 +27,8 @@ const checks = [
   [coreRouteIndexes.every(file => existsSync(join(dist, file))), 'core clean routes have pre-rendered directory index pages'],
   [!redirects.includes('301!') && !redirects.includes('https://'), 'Cloudflare-compatible redirect syntax'],
   [!redirects.includes('301!') && !redirects.includes('https://'), 'Cloudflare-compatible relative redirect syntax'],
+  [['/products.html /products 301','/products/somagpt.html /products/somagpt 301','/products/soma-analytics.html /products/soma-analytics 301','/products/jobora.html /products/jobora 301','/products/iverifyai.html /products/iverifyai 301'].every(rule => redirects.includes(rule)), 'legacy product URLs redirect directly to clean routes'],
+  [read('products.html').includes('href="https://averse.site/products"') && ['somagpt','soma-analytics','jobora','iverifyai'].every(slug => read('products/'+slug+'.html').includes('href="https://averse.site/products/'+slug+'"')), 'product canonical URLs use clean routes'],
   [robots.includes('Sitemap: https://averse.site/sitemap.xml'), 'robots.txt advertises sitemap'],
   [sitemap.includes('<urlset') && sitemap.includes('<loc>https://averse.site/services</loc>') && sitemap.includes('<loc>https://averse.site/portfolio</loc>'), 'XML sitemap includes core routes'],
   [read('_headers').includes('Content-Type: text/plain') && read('_headers').includes('Content-Type: application/xml'), 'crawler resources have explicit MIME types'],
