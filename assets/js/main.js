@@ -35,7 +35,8 @@
   const menu = document.querySelector('.menu');
   const links = document.querySelector('.links');
 
-  if (menu && links) {
+  if (menu && links && menu.dataset.averseMenuReady !== 'true') {
+    menu.dataset.averseMenuReady = 'true';
     const setMenu = (open) => {
       links.classList.toggle('open', open);
       menu.setAttribute('aria-expanded', String(open));

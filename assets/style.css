@@ -495,11 +495,11 @@ footer.averse-footer>.footer-image{background-image:url("img/image_7d098c07.jpg"
 @media(max-width:520px){.averse-brand-image{width:clamp(165px,48vw,205px)}}
 
 /* Site-wide canonical header logo: match the Services page artwork on every route. */
-header :is(.logo,.brand){display:block;flex:0 0 137px;width:137px;height:42px;min-width:137px;overflow:hidden;position:relative;font-size:0!important;line-height:0!important;color:transparent!important;text-indent:-9999px}
-header :is(.logo,.brand)>*{display:none!important}
-header :is(.logo,.brand)::before{content:"";display:block;width:100%;height:100%;background:url("img/logo.png") center/contain no-repeat}
-[data-theme=dark] header :is(.logo,.brand)::before{background-image:url("img/logo-light.png")}
-@media(max-width:520px){header :is(.logo,.brand){flex-basis:124px;width:124px;height:38px;min-width:124px}}
+header .logo{display:block;flex:0 0 137px;width:137px;height:42px;min-width:137px;overflow:hidden;position:relative;font-size:0!important;line-height:0!important;color:transparent!important;text-indent:-9999px}
+header .logo>*{display:none!important}
+header .logo::before{content:"";display:block;width:100%;height:100%;background:url("img/logo.png") center/contain no-repeat}
+[data-theme=dark] header .logo::before{background-image:url("img/logo-light.png")}
+@media(max-width:520px){header .logo{flex-basis:124px;width:124px;height:38px;min-width:124px}}
 
 /* Final responsive layout guardrails: keep content readable and prevent narrow-screen overflow. */
 @media(max-width:900px){
@@ -521,3 +521,21 @@ header :is(.logo,.brand)::before{content:"";display:block;width:100%;height:100%
   .hero{padding:4rem 0}
   img,video,iframe{max-width:100%}
 }
+
+
+/* Shared Services-page header for pages using the legacy stylesheet. */
+body{padding-top:74px}
+header{position:fixed;inset:0 0 auto;height:74px;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+header .nav.wrap{width:min(1200px,calc(100% - 56px));max-width:1200px;height:100%;margin:0 auto;padding:0;display:flex;align-items:center;justify-content:space-between;gap:28px}
+header .brand{display:inline-flex;flex:0 0 auto;flex-direction:row;align-items:baseline;gap:0;color:var(--navy);font-family:var(--head-font,Geist,Roboto,Arial,sans-serif);font-size:29px;line-height:1;font-weight:600;letter-spacing:-1.5px;text-decoration:none}
+header .brand span{color:var(--orange)}
+header .links{display:flex;align-items:center;gap:clamp(15px,2vw,28px)}
+header .links a{position:relative;color:var(--navy);font-size:14px;font-weight:700;letter-spacing:.015em;text-decoration:none;white-space:nowrap}
+header .links a:not(.nav-cta)::after{position:absolute;right:0;bottom:-7px;left:0;height:2px;background:var(--orange);content:"";transform:scaleX(0);transform-origin:left;transition:transform .18s ease}
+header .links a:hover::after,header .links a[aria-current=page]::after{transform:scaleX(1)}
+header .links .nav-cta{display:inline-flex;min-height:44px;align-items:center;padding:0 17px;border:1px solid var(--navy);background:var(--navy);color:#fff}
+header .links .nav-cta:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+header .menu{display:none;min-height:44px;padding:7px 14px;border:1px solid var(--navy);border-radius:0;background:#fff;color:var(--navy);font-size:14px;font-weight:700;cursor:pointer}
+header .menu:hover{background:var(--navy);color:#fff}
+@media(max-width:900px){body{padding-top:70px}header{height:70px}header .nav.wrap{width:calc(100% - 44px)}header .menu{display:inline-flex;align-items:center;justify-content:center}header .links{position:absolute;top:70px;left:0;right:0;display:none;align-items:stretch;gap:0;padding:10px 22px 19px;border-bottom:1px solid var(--line);background:#fff}header .links.open{display:flex;flex-direction:column}header .links a{width:max-content;max-width:100%;padding:12px 0}header .links a:not(.nav-cta)::after{bottom:5px}header .links .nav-cta{width:auto;align-self:flex-start;margin-top:8px;padding:0 16px}}
+@media(max-width:640px){header .nav.wrap{width:calc(100% - 36px)}}

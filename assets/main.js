@@ -48,6 +48,21 @@ const waLink = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text
 
 const burger = document.querySelector('.burger'), nav = document.querySelector('nav');
 if (burger && nav) burger.addEventListener('click', () => burger.setAttribute('aria-expanded', nav.classList.toggle('on')));
+const sharedMenu = document.querySelector('header .menu'), sharedLinks = document.querySelector('header .links');
+if (sharedMenu && sharedLinks && sharedMenu.dataset.averseMenuReady !== 'true') {
+  sharedMenu.dataset.averseMenuReady = 'true';
+  const closeSharedMenu = () => { sharedLinks.classList.remove('open'); sharedMenu.setAttribute('aria-expanded', 'false'); };
+  sharedMenu.addEventListener('click', () => {
+    const open = sharedMenu.getAttribute('aria-expanded') !== 'true';
+    sharedLinks.classList.toggle('open', open);
+    sharedMenu.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSharedMenu(); });
+  document.addEventListener('click', event => {
+    if (sharedMenu.getAttribute('aria-expanded') === 'true' && !sharedMenu.contains(event.target) && !sharedLinks.contains(event.target)) closeSharedMenu();
+  });
+  window.addEventListener('resize', () => { if (window.innerWidth > 900) closeSharedMenu(); });
+}
 document.querySelectorAll('.sub-t').forEach(b => b.addEventListener('click', () =>
   b.setAttribute('aria-expanded', b.parentElement.classList.toggle('open'))));
 addEventListener('keydown', e => {
