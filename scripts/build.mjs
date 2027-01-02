@@ -127,6 +127,26 @@ const unifiedChromePages = normalizeGlobalChrome(output);
 normalizeBrandLinks(output);
 console.log(`Unified homepage header and footer across ${unifiedChromePages} HTML pages.`);
 
+function normalizeRootReferences(directory) {
+  let updated = 0;
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const file = join(directory, entry.name);
+    if (entry.isDirectory()) { updated += normalizeRootReferences(file); continue; }
+    if (!entry.isFile() || extname(entry.name).toLowerCase() !== '.html') continue;
+    const original = readFileSync(file, 'utf8');
+    const normalized = original
+      .replace(/\b(src|href|poster)=(["'])assets\//gi, '$1=$2/assets/')
+      .replace(/url\((["']?)assets\//gi, 'url($1/assets/')
+      .replace(/href=(["'])index\.html\1/gi, 'href=$1/$1')
+      .replace(/href=(["'])([A-Za-z0-9_.-]+\.html)(#[^"']*)?\1/gi, (all, quote, path, hash = '') => 'href=' + quote + '/' + path + hash + quote);
+    if (normalized !== original) { writeFileSync(file, normalized); updated += 1; }
+  }
+  return updated;
+}
+const normalizedRootReferences = normalizeRootReferences(output);
+console.log('Normalized root asset and page references on ' + normalizedRootReferences + ' HTML pages.');
+
+
 
 // Re-encode deployed JPEG and PNG assets without changing dimensions, filenames,
 // transparency or source files. Only replace an asset when the result is smaller.
