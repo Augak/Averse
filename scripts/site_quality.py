@@ -135,8 +135,23 @@ for loc in locations if "locations" in locals() else []:
         continue
     for raw in parser.jsonld:
         try:
-            json.loads(raw)
-            check(True, "")
+            document = json.loads(raw)
+            check(isinstance(document, (dict, list)), f"{page.relative_to(ROOT)}: JSON-LD root must be an object or array")
+            if isinstance(document, dict):
+                check(bool(document.get("@context")), f"{page.relative_to(ROOT)}: JSON-LD is missing @context")
+                check(bool(document.get("@graph") or document.get("@type")), f"{page.relative_to(ROOT)}: JSON-LD must declare @type or @graph")
+            def validate_schema_nodes(value):
+                if isinstance(value, dict):
+                    if "@type" in value:
+                        types = value["@type"] if isinstance(value["@type"], list) else [value["@type"]]
+                        check(bool(types) and all(isinstance(item, str) and bool(item.strip()) for item in types),
+                              f"{page.relative_to(ROOT)}: JSON-LD @type must contain non-empty type names")
+                    for child in value.values():
+                        validate_schema_nodes(child)
+                elif isinstance(value, list):
+                    for child in value:
+                        validate_schema_nodes(child)
+            validate_schema_nodes(document)
         except Exception as exc:
             errors.append(f"Invalid JSON-LD in {page.relative_to(ROOT)}: {exc}")
     for form in parser.forms:
@@ -157,6 +172,10 @@ for name in sorted(found_tools - expected_tools):
 headers = (ROOT / "_headers").read_text(encoding="utf-8")
 check("Content-Type: application/ai-catalog+json; charset=utf-8" in headers, "_headers must set the ARD manifest content type")
 check("Content-Type: text/markdown; charset=utf-8" in headers, "_headers must set the agent skill content type")
+check("X-Frame-Options: SAMEORIGIN" in headers, "_headers must block framing by other origins")
+check("Content-Security-Policy: frame-ancestors 'self';" in headers, "_headers must declare CSP frame-ancestors protection")
+check("Strict-Transport-Security: max-age=31536000" in headers, "_headers must advertise one-year HSTS")
+check("X-Content-Type-Options: nosniff" in headers, "_headers must prevent MIME sniffing")
 
 
 
