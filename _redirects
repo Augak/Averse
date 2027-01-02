@@ -21,3 +21,5 @@ https://www.averse.site/* https://averse.site/:splat 301!
 /web-design /web-design/index.html 200
 /journey.html /journey 301!
 /journey /journey.html 200
+/join.html /join 301!
+/join /join.html 200
