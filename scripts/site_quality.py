@@ -92,6 +92,7 @@ check("https://averse.site/" in llms, "llms.txt must identify the canonical webs
 robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
 check("Sitemap: https://averse.site/sitemap.xml" in robots, "robots.txt must advertise the XML sitemap")
 check("Agentmap: https://averse.site/.well-known/ard.json" in robots, "robots.txt must advertise the ARD manifest")
+check("Agentmap: https://averse.site/.well-known/ard.json" in robots, "robots.txt must advertise the ARD manifest")
 
 # Sitemap structure, uniqueness and local target coverage.
 try:
@@ -173,6 +174,8 @@ for name in sorted(found_tools - expected_tools):
     errors.append(f"Unexpected WebMCP tool form (review allow-list): {name}")
 
 headers = (ROOT / "_headers").read_text(encoding="utf-8")
+check("Content-Type: text/plain; charset=utf-8" in headers, "_headers must set robots.txt to text/plain")
+check("Content-Type: application/xml; charset=utf-8" in headers, "_headers must set sitemap.xml to application/xml")
 check("Content-Type: application/ai-catalog+json; charset=utf-8" in headers, "_headers must set the ARD manifest content type")
 check("Content-Type: text/markdown; charset=utf-8" in headers, "_headers must set the agent skill content type")
 check("X-Frame-Options: SAMEORIGIN" in headers, "_headers must block framing by other origins")
