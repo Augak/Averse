@@ -44,8 +44,12 @@ def resolve_local(raw: str, source: Path) -> tuple[Path | None, str]:
     target = target.resolve()
     try: target.relative_to(ROOT.resolve())
     except ValueError: return None, ""
-    if target.is_dir(): target = target / "index.html"
-    if not target.exists() and not target.suffix:
+    if target.is_dir():
+        index = target / "index.html"
+        if index.is_file(): target = index
+        elif target.with_suffix(".html").is_file(): target = target.with_suffix(".html")
+        else: target = index
+    elif not target.exists() and not target.suffix:
         if target.with_suffix(".html").is_file(): target = target.with_suffix(".html")
         elif (target / "index.html").is_file(): target = target / "index.html"
     return target, parsed.fragment
