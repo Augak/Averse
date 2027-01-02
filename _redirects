@@ -13,3 +13,12 @@ https://www.averse.site/* https://averse.site/:splat 301!
 /web-design.html /web-design 301!
 /journey.html /journey 301!
 /join.html /join 301!
+/services /services.html 200
+/web-design /web-design.html 200
+/portfolio /portfolio.html 200
+/pricing /pricing.html 200
+/about /about.html 200
+/contact /contact.html 200
+/kastine-augak /kastine-augak.html 200
+/moses-kamps /moses-kamps.html 200
+/paul-byamukama /paul-byamukama.html 200
