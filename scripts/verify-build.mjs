@@ -11,22 +11,26 @@ const collectHtml = dir => readdirSync(dir, { withFileTypes: true }).flatMap(ent
   return entry.isDirectory() ? collectHtml(path) : entry.isFile() && entry.name.endsWith('.html') ? [path] : [];
 });
 const pages = collectHtml(dist).map(file => readFileSync(file, 'utf8'));
-const legacyCount = pages.reduce((n, html) => n + (html.match(/©\s*2026\s*Averse|averselabs@gmail\.com|globallyglob/gi) || []).length, 0);
+const legacyAssets = ['assets/main.js', '.well-known/security.txt'].filter(file => existsSync(join(dist, file))).map(read);
+const legacyCount = [...pages, ...legacyAssets].reduce((n, html) => n + (html.match(/©\s*2026\s*Averse|averselabs@gmail\.com|globallyglob|augak\.github\.io\/Averse|href=["']\/Averse(?:\/|["'])|moseskamps1@gmail\.com|paulbyams@gmail\.com|\+256\s*746\s*648\s*757|\+256\s*740\s*593\s*707/gi) || []).length, 0);
 const home = read('index.html');
 const redirects = read('_redirects');
+const redirectLines = redirects.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+const externalRedirects = redirectLines.filter(line => /^https?:\/\//i.test(line));
+const relativeRedirects = redirectLines.filter(line => line.startsWith('/'));
 const robots = read('robots.txt');
 const sitemap = read('sitemap.xml');
 const header = home.match(/<header[\s\S]*?<\/header>/i)?.[0] || '';
 const footer = home.match(/<footer[\s\S]*?<\/footer>/i)?.[0] || '';
 const coreRouteIndexes = ['services/index.html','web-design/index.html','portfolio/index.html','products/index.html','pricing/index.html','about/index.html','contact/index.html','kastine-augak/index.html','moses-kamps/index.html','paul-byamukama/index.html'];
 const checks = [
-  [legacyCount === 0, 'no legacy copyright, email or globallyglob typo in deployed HTML'],
+  [legacyCount === 0, 'no legacy URLs, contacts or copy defects in deployed files'],
   [(header.match(/aria-label="Averse home"/g)||[]).length === 1 && header.includes('alt="" aria-hidden="true"') && !header.includes('brand-name') && !header.includes('>Averse</a>'), 'single accessible image-based header brand link without duplicate Averse text link'],
   [['Services','Web Design','Portfolio','Pricing','About','Contact'].every(label => header.includes('>'+label+'</a>')), 'six concise primary navigation links'],
   [footer.includes('© 2027 Averse') && footer.includes('hello@averse.site') && footer.includes('+256 775 991642') && !footer.includes('Sitemap · ·'), 'unified current footer'],
   [coreRouteIndexes.every(file => existsSync(join(dist, file))), 'core clean routes have pre-rendered directory index pages'],
-  [!redirects.includes('301!') && !redirects.includes('https://'), 'Cloudflare-compatible redirect syntax'],
-  [!redirects.includes('301!') && !redirects.includes('https://'), 'Cloudflare-compatible relative redirect syntax'],
+  [externalRedirects.length === 1 && externalRedirects[0] === 'https://www.averse.site/* https://averse.site/:splat 301!', 'Cloudflare-compatible www-to-apex redirect'],
+  [relativeRedirects.length > 0 && relativeRedirects.every(rule => /^\/\S+\s+\/\S*\s+301!?$/.test(rule)) && !relativeRedirects.some(rule => /\s+200!?$/.test(rule)) && !relativeRedirects.includes('/* /index.html 200'), 'Cloudflare-compatible relative redirects without SPA catch-all'],
   [['/products.html /products 301','/products/somagpt.html /products/somagpt 301','/products/soma-analytics.html /products/soma-analytics 301','/products/jobora.html /products/jobora 301','/products/iverifyai.html /products/iverifyai 301'].every(rule => redirects.includes(rule)), 'legacy product URLs redirect directly to clean routes'],
   [read('products.html').includes('href="https://averse.site/products"') && ['somagpt','soma-analytics','jobora','iverifyai'].every(slug => read('products/'+slug+'.html').includes('href="https://averse.site/products/'+slug+'"')), 'product canonical URLs use clean routes'],
   [robots.includes('Sitemap: https://averse.site/sitemap.xml'), 'robots.txt advertises sitemap'],

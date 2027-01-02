@@ -43,7 +43,7 @@
 // Put your WhatsApp number here: country code + number, digits only (e.g. 2567XXXXXXXX).
 const WHATSAPP = '256775991642';
 const WHATSAPP_BUSINESS_GROUP_URL = 'https://chat.whatsapp.com/DRfy8Es1vZmEEKLu9Mpsku?s=cl&p=a&iam=2';
-const EMAIL = 'averselabs@gmail.com';
+const EMAIL = 'hello@averse.site';
 const waLink = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
 const burger = document.querySelector('.burger'), nav = document.querySelector('nav');
@@ -352,8 +352,6 @@ if (!calmMotion && 'IntersectionObserver' in window) {
 // Contact shortcuts: let visitors choose the number before opening their phone app.
 (() => {
   const numbers = [
-    {label:'+256 746 648757', value:'+256746648757'},
-    {label:'+256 740 593707', value:'+256740593707'},
     {label:'+256 775 991642', value:'+256775991642'}
   ];
   const makeChooser = (mode) => {
