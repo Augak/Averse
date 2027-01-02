@@ -33,6 +33,7 @@ const checks = [
   [sitemap.includes('<urlset') && sitemap.includes('<loc>https://averse.site/services</loc>') && sitemap.includes('<loc>https://averse.site/portfolio</loc>') && sitemap.includes('<loc>https://averse.site/web-design</loc>'), 'XML sitemap includes services, portfolio and web-design routes'],
   [['portfolio.html','web-design.html'].every(file => /href=["']\/?assets\/css\/page-system\.css["']/.test(read(file)) && read(file).includes('class="page-hero"') && read(file).includes('class="section"')), 'portfolio and web-design pages use the shared responsive stylesheet and page layout'],
   [read('web-design.html').includes('Websites made for the people who use them') && read('web-design.html').includes('class=\"contact-band\"'), 'web-design page is generated with complete content and contact CTA'],
+  [read('assets/css/page-system.css').includes('@import url(\"../style.css\")') && read('assets/css/page-system.css').includes('[data-theme=dark] .card'), 'shared page stylesheet imports global styles and preserves dark-theme surfaces'],
   [read('_headers').includes('Content-Type: text/plain') && read('_headers').includes('Content-Type: application/xml'), 'crawler resources have explicit MIME types'],
   [home.includes('<title>Averse | Web Design, Software &amp; AI Studio</title>') && home.includes('SiteNavigationElement'), 'homepage title and SiteNavigationElement schema'],
   [!home.includes('<summary>How do I start?</summary>') && !home.includes('How long does it take to build a website?'), 'duplicate homepage questions removed'],
