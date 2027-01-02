@@ -1,5 +1,5 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, readFileSync, writeFileSync, statSync } from 'node:fs';
-import { join, extname } from 'node:path';
+import { join, extname, relative, posix } from 'node:path';
 import sharp from 'sharp';
 
 const root = process.cwd();
@@ -43,8 +43,11 @@ const staticRouteAliases = {
   join: 'join.html',
   help: 'help.html',
   privacy: 'privacy.html',
-  terms: 'terms.html'
+  'terms': 'terms.html'
 };
+const cleanRouteByFile = new Map(Object.entries(staticRouteAliases).map(([route, file]) => [file.toLowerCase(), '/' + route]));
+cleanRouteByFile.set('index.html', '/');
+cleanRouteByFile.set('projects.html', '/projects.html');
 for (const [route, sourceName] of Object.entries(staticRouteAliases)) {
   const source = join(output, sourceName);
   const routeIndex = join(output, route, 'index.html');
@@ -135,11 +138,31 @@ function normalizeRootReferences(directory) {
     if (entry.isDirectory()) { updated += normalizeRootReferences(file); continue; }
     if (!entry.isFile() || extname(entry.name).toLowerCase() !== '.html') continue;
     const original = readFileSync(file, 'utf8');
+    const pageDirectory = posix.dirname(relative(output, file).replace(/\\/g, '/'));
     const normalized = original
       .replace(/\b(src|href|poster)=(["'])assets\//gi, '$1=$2/assets/')
       .replace(/url\((["']?)assets\//gi, 'url($1/assets/')
       .replace(/href=(["'])index\.html\1/gi, 'href=$1/$1')
-      .replace(/href=(["'])([A-Za-z0-9_.-]+\.html)(#[^"']*)?\1/gi, (all, quote, path, hash = '') => 'href=' + quote + '/' + path + hash + quote);
+      .replace(/href=(["'])([^"']+\.html)(\?[^"']*)?(#[^"']*)?\1/gi, (all, quote, path, query = '', hash = '') => {
+        if (/^(?:https?:|mailto:|tel:|javascript:|data:|\/\/)/i.test(path)) return all;
+        const legacyAverse = /^\/?Averse(?:\/|$)/i.test(path);
+        const absolute = path.startsWith('/') || legacyAverse;
+        let localPath = path.replace(/^\/+/, '');
+        if (/^Averse(?:\/|$)/i.test(localPath)) localPath = localPath.replace(/^Averse\/?/i, '');
+        if (!localPath) return 'href=' + quote + '/' + query + hash + quote;
+        let target = cleanRouteByFile.get(localPath.toLowerCase());
+        if (!target) {
+          const existsAtRoot = existsSync(join(output, localPath));
+          const resolved = absolute || existsAtRoot
+            ? localPath
+            : posix.normalize(posix.join(pageDirectory === '.' ? '' : pageDirectory, localPath));
+          const safePath = resolved.replace(/^(?:\.\.\/)+/, '').replace(/^\/+/, '');
+          target = cleanRouteByFile.get(safePath.toLowerCase());
+          if (!target) target = /^products\/.+\.html$/i.test(safePath) ? '/' + safePath.slice(0, -5) : '/' + safePath;
+        }
+        return 'href=' + quote + target + query + hash + quote;
+      })
+      .replace(/href=(["'])\/Averse\/?\1/gi, 'href=$1/$1');
     if (normalized !== original) { writeFileSync(file, normalized); updated += 1; }
   }
   return updated;
@@ -147,7 +170,55 @@ function normalizeRootReferences(directory) {
 const normalizedRootReferences = normalizeRootReferences(output);
 console.log('Normalized root asset and page references on ' + normalizedRootReferences + ' HTML pages.');
 
-
+function normalizeSiteContent(directory) {
+  const redirectMap = new Map();
+  for (const line of readFileSync(join(output, '_redirects'), 'utf8').split(/\r?\n/)) {
+    const [source, destination] = line.trim().split(/\s+/);
+    if (source?.startsWith('/') && destination?.startsWith('/') && !source.includes('*')) redirectMap.set(source, destination);
+  }
+  function canonicalize(value) {
+    const normalized = value.replace(/https?:\/\/augak\.github\.io\/Averse(?=\/|$)/i, 'https://averse.site');
+    try {
+      const url = new URL(normalized);
+      if (url.hostname.toLowerCase() === 'www.averse.site') url.hostname = 'averse.site';
+      if (url.protocol === 'http:') url.protocol = 'https:';
+      const destination = url.hostname.toLowerCase() === 'averse.site' ? redirectMap.get(url.pathname) : null;
+      if (destination) url.pathname = destination;
+      return url.toString();
+    } catch { return normalized; }
+  }
+  function rewriteUrlAttribute(tag, name) {
+    const pattern = new RegExp(name + "=(\"[^\"]*\"|'[^']*')", 'i');
+    return tag.replace(pattern, (all, value) => {
+      const quote = value[0];
+      return name + '=' + quote + canonicalize(value.slice(1, -1)) + quote;
+    });
+  }
+  let updated = 0;
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const file = join(directory, entry.name);
+    if (entry.isDirectory()) { updated += normalizeSiteContent(file); continue; }
+    if (!entry.isFile() || extname(entry.name).toLowerCase() !== '.html') continue;
+    const original = readFileSync(file, 'utf8');
+    const normalized = original
+      .replace(/https?:\/\/augak\.github\.io\/Averse(?=\/|["'\s?#])/gi, 'https://averse.site')
+      .replace(/augak\.github\.io\/Averse/gi, 'averse.site')
+      .replace(/moseskamps1@gmail\.com/gi, 'moses@averse.site')
+      .replace(/Use any of the phone numbers listed in the Studio details section above\./gi, 'Use the studio number listed above.')
+      .replace(/paulbyams@gmail\.com/gi, 'paul@averse.site')
+      .replace(/\+256[\s.-]*746[\s.-]*648[\s.-]*757/gi, '+256 775 991642')
+      .replace(/\+256[\s.-]*740[\s.-]*593[\s.-]*707/gi, '+256 775 991642')
+      .replace(/globallyglob/gi, 'globally')
+      .replace(/<h2\b[^>]*>(?:(?!<\/h2>)[\s\S])*Built in Uganda, aiming to be useful(?:(?!<\/h2>)[\s\S])*<\/h2>/gi, '<h2>Built in Uganda, aiming to be useful globally</h2>')
+      .replace(/<link\b[^>]*\brel=["']canonical["'][^>]*>/gi, tag => rewriteUrlAttribute(tag, 'href'))
+      .replace(/<meta\b[^>]*\bproperty=["']og:url["'][^>]*>/gi, tag => rewriteUrlAttribute(tag, 'content'))
+      .replace(/<meta\b[^>]*\bproperty=["']og:image["'][^>]*>/gi, tag => rewriteUrlAttribute(tag, 'content'));
+    if (normalized !== original) { writeFileSync(file, normalized); updated += 1; }
+  }
+  return updated;
+}
+const normalizedSiteContent = normalizeSiteContent(output);
+console.log('Normalized Averse contact, canonical and mission content on ' + normalizedSiteContent + ' HTML pages.');
 
 // Re-encode deployed JPEG and PNG assets without changing dimensions, filenames,
 // transparency or source files. Only replace an asset when the result is smaller.
