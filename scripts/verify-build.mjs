@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const dist = join(process.cwd(), 'dist');
@@ -16,6 +16,15 @@ if (missing.length) {
 }
 
 const read = file => readFileSync(join(dist, file), 'utf8');
+const collectHtml = directory => readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
+  const file = join(directory, entry.name);
+  return entry.isDirectory() ? collectHtml(file) : (entry.isFile() && entry.name.endsWith('.html') ? [file] : []);
+});
+const htmlFiles = collectHtml(dist);
+const legacyFooterFiles = htmlFiles.filter(file => {
+  const source = readFileSync(file, 'utf8');
+  return /©\s*2026\s+Averse|averselabs@gmail\.com/i.test(source);
+});
 const html = read('index.html');
 const redirects = read('_redirects');
 const robots = read('robots.txt');
@@ -32,14 +41,19 @@ const checks = [
   [html.includes('hello@averse.site'), 'primary studio email is present'],
   [robots.includes('Sitemap: https://averse.site/sitemap.xml'), 'robots sitemap declaration'],
   [sitemap.includes('<urlset'), 'XML sitemap content'],
+  [sitemap.includes('<loc>https://averse.site/kastine-augak</loc>') && sitemap.includes('<loc>https://averse.site/terms</loc>'), 'canonical clean founder and policy routes are listed'],
+  [legacyFooterFiles.length === 0, 'no legacy 2026 copyright or legacy studio email remains in deployed HTML'],
   [!existsSync(join(dist, 'CNAME')), 'no CNAME in deployment output']
 ];
 
 for (const page of ['kastine-augak.html', 'moses-kamps.html', 'paul-byamukama.html']) {
-  checks.push([existsSync(join(dist, page)), page + ' is present as a static founder page']);
   const pageExists = existsSync(join(dist, page));
+  checks.push([pageExists, page + ' is present as a static founder page']);
   const pageHtml = pageExists ? read(page) : '';
   checks.push([pageExists && pageHtml.includes('class="founder-socials"') && pageHtml.includes('href="https://'), page + ' has real social profile links']);
+  const header = pageHtml.match(/<header[\s\S]*?<\/header>/i)?.[0] || '';
+  checks.push([(header.match(/aria-label="Averse home"/g) || []).length === 1 && !/<img(?![^>]*alt="")/i.test(header), page + ' exposes one accessible header brand link']);
+  checks.push([pageExists && pageHtml.includes('© 2027 Averse') && pageHtml.includes('hello@averse.site') && pageHtml.includes('+256 775 991642') && !pageHtml.includes('Sitemap · ·'), page + ' uses the current footer details']);
 }
 
 for (const [ok, label] of checks) console.log((ok ? 'PASS ' : 'FAIL ') + label);
