@@ -21,7 +21,7 @@ const footer = home.match(/<footer[\s\S]*?<\/footer>/i)?.[0] || '';
 const coreRouteIndexes = ['services/index.html','web-design/index.html','portfolio/index.html','pricing/index.html','about/index.html','contact/index.html','kastine-augak/index.html','moses-kamps/index.html','paul-byamukama/index.html'];
 const checks = [
   [legacyCount === 0, 'no legacy copyright, email or globallyglob typo in deployed HTML'],
-  [(header.match(/aria-label="Averse home"/g)||[]).length === 1 && header.includes('alt="" aria-hidden="true"') && !/<a\\b[^>]*>\\s*Averse\\s*<\\/a>/i.test(header), 'single accessible image-based header brand link without duplicate Averse text link'],
+  [(header.match(/aria-label="Averse home"/g)||[]).length === 1 && header.includes('alt="" aria-hidden="true"') && !header.includes('brand-name') && !header.includes('>Averse</a>'), 'single accessible image-based header brand link without duplicate Averse text link'],
   [['Services','Web Design','Portfolio','Pricing','About','Contact'].every(label => header.includes('>'+label+'</a>')), 'six concise primary navigation links'],
   [footer.includes('© 2027 Averse') && footer.includes('hello@averse.site') && footer.includes('+256 775 991642') && !footer.includes('Sitemap · ·'), 'unified current footer'],
   [coreRouteIndexes.every(file => existsSync(join(dist, file))), 'core clean routes have pre-rendered directory index pages'],
