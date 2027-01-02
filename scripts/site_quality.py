@@ -61,6 +61,9 @@ def local_file_for_url(url: str) -> Path | None:
     candidate = ROOT / (path or "index.html")
     if candidate.is_file():
         return candidate
+    html_candidate = candidate.with_suffix(".html")
+    if html_candidate.is_file():
+        return html_candidate
     index = candidate / "index.html"
     if index.is_file():
         return index

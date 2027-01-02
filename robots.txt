@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://averse.site/sitemap.xml
+Agentmap: https://averse.site/.well-known/ard.json

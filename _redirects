@@ -19,3 +19,5 @@ https://www.averse.site/* https://averse.site/:splat 301!
 /moses-kamps /moses-kamps.html 200
 /paul-byamukama /paul-byamukama.html 200
 /web-design /web-design/index.html 200
+/journey.html /journey 301!
+/journey /journey.html 200
