@@ -41,7 +41,7 @@ The founders explain the name through two ideas: **A** represents a triangle sym
 ### SomaGPT
 An AI-supported educational platform for students and educators, including learning assistance, exam preparation and educational resources. **Status: paused.**
 
-- Product: https://somagptofficial.netlify.app/
+- Product: https://soma-gpt.netlify.app
 - Averse overview: https://averse.site/products/somagpt.html
 
 ### Soma Analytics
