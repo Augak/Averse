@@ -1,6 +1,5 @@
-https://www.averse.site/* https://averse.site/:splat 301!
-/Averse / 301!
-/Averse/* /:splat 301!
+/Averse / 301
+/Averse/* /:splat 301
 /index.html / 301
 /services.html /services 301
 /web-design.html /web-design 301
