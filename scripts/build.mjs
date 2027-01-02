@@ -31,6 +31,7 @@ const staticRouteAliases = {
   services: 'services.html',
   'web-design': 'web-design.html',
   portfolio: 'portfolio.html',
+  products: 'products.html',
   pricing: 'pricing.html',
   about: 'about.html',
   contact: 'contact.html',
