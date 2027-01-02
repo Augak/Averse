@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const dist = join(process.cwd(), 'dist');
-const required = ['_redirects', '_headers', 'robots.txt', 'sitemap.xml', 'assets/css/style.css', 'index.html', 'services.html', 'web-design.html', 'portfolio.html', 'products.html', 'pricing.html', 'about.html', 'contact.html', 'kastine-augak.html', 'moses-kamps.html', 'paul-byamukama.html'];
+const required = ['_redirects', '_headers', 'robots.txt', 'sitemap.xml', 'assets/css/page-system.css', 'index.html', 'services.html', 'web-design.html', 'portfolio.html', 'products.html', 'pricing.html', 'about.html', 'contact.html', 'kastine-augak.html', 'moses-kamps.html', 'paul-byamukama.html'];
 const missing = required.filter(file => !existsSync(join(dist, file)));
 if (missing.length) { console.error('Missing build files: ' + missing.join(', ')); process.exit(1); }
 const read = file => readFileSync(join(dist, file), 'utf8');
