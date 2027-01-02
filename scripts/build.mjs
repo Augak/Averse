@@ -25,6 +25,34 @@ for (const name of ['robots.txt', 'sitemap.xml']) {
   if (existsSync(source)) cpSync(source, join(output, name));
 }
 
+// Emit directory index pages for clean routes so Cloudflare Pages can serve
+// them natively without depending on rewrite rules.
+const staticRouteAliases = {
+  services: 'services.html',
+  'web-design': 'web-design.html',
+  portfolio: 'portfolio.html',
+  pricing: 'pricing.html',
+  about: 'about.html',
+  contact: 'contact.html',
+  'kastine-augak': 'kastine-augak.html',
+  'moses-kamps': 'moses-kamps.html',
+  'paul-byamukama': 'paul-byamukama.html',
+  journey: 'journey.html',
+  team: 'team.html',
+  join: 'join.html',
+  help: 'help.html',
+  privacy: 'privacy.html',
+  terms: 'terms.html'
+};
+for (const [route, sourceName] of Object.entries(staticRouteAliases)) {
+  const source = join(output, sourceName);
+  const routeIndex = join(output, route, 'index.html');
+  if (!existsSync(source)) throw new Error('Missing static route source: ' + sourceName);
+  if (existsSync(routeIndex)) continue;
+  mkdirSync(join(output, route), { recursive: true });
+  cpSync(source, routeIndex);
+}
+
 // Normalize the brand link on every generated HTML page so theme-specific logo
 // images remain decorative and the link exposes exactly one accessible name.
 function normalizeBrandLinks(directory) {
