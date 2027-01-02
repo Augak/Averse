@@ -18,13 +18,14 @@ const robots = read('robots.txt');
 const sitemap = read('sitemap.xml');
 const header = home.match(/<header[\s\S]*?<\/header>/i)?.[0] || '';
 const footer = home.match(/<footer[\s\S]*?<\/footer>/i)?.[0] || '';
-const coreRoutes = ['/services /services.html 200','/web-design /web-design.html 200','/portfolio /portfolio.html 200','/pricing /pricing.html 200','/about /about.html 200','/contact /contact.html 200'];
+const coreRouteIndexes = ['services/index.html','web-design/index.html','portfolio/index.html','pricing/index.html','about/index.html','contact/index.html','kastine-augak/index.html','moses-kamps/index.html','paul-byamukama/index.html'];
 const checks = [
   [legacyCount === 0, 'no legacy copyright, email or globallyglob typo in deployed HTML'],
   [(header.match(/aria-label="Averse home"/g)||[]).length === 1 && header.includes('alt="" aria-hidden="true"') && header.includes('<span class="brand-name">Averse</span>'), 'single accessible header brand link'],
   [['Services','Web Design','Portfolio','Pricing','About','Contact'].every(label => header.includes('>'+label+'</a>')), 'six concise primary navigation links'],
   [footer.includes('© 2027 Averse') && footer.includes('hello@averse.site') && footer.includes('+256 775 991642') && !footer.includes('Sitemap · ·'), 'unified current footer'],
-  [coreRoutes.every(rule => redirects.includes(rule)), 'core clean routes rewrite to their static HTML pages'],
+  [coreRouteIndexes.every(file => existsSync(join(dist, file))), 'core clean routes have pre-rendered directory index pages'],
+  [!redirects.includes('301!') && !redirects.includes('https://'), 'Cloudflare-compatible redirect syntax'],
   [!redirects.includes('301!') && !redirects.includes('https://'), 'Cloudflare-compatible relative redirect syntax'],
   [robots.includes('Sitemap: https://averse.site/sitemap.xml'), 'robots.txt advertises sitemap'],
   [sitemap.includes('<urlset') && sitemap.includes('<loc>https://averse.site/services</loc>') && sitemap.includes('<loc>https://averse.site/portfolio</loc>'), 'XML sitemap includes core routes'],
