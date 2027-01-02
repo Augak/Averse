@@ -31,56 +31,60 @@
 })();
 
 
+// Accessible shared navigation for both the current site header and legacy page headers.
 (() => {
+  const burger = document.querySelector('header .burger');
+  const nav = document.querySelector('header nav');
+  if (burger && nav) {
+    const setOpen = (open, restoreFocus = false) => {
+      nav.classList.toggle('on', open);
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      if (restoreFocus) burger.focus();
+    };
+    burger.addEventListener('click', () => setOpen(burger.getAttribute('aria-expanded') !== 'true'));
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') setOpen(false, true);
+    });
+    document.addEventListener('click', event => {
+      if (burger.getAttribute('aria-expanded') === 'true' && !nav.contains(event.target) && !burger.contains(event.target)) setOpen(false);
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1100 && burger.getAttribute('aria-expanded') === 'true') setOpen(false);
+    });
+  }
   const menu = document.querySelector('.menu');
   const links = document.querySelector('.links');
-
   if (menu && links) {
-    const setMenu = (open) => {
+    const setMenu = open => {
       links.classList.toggle('open', open);
       menu.setAttribute('aria-expanded', String(open));
       menu.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
       menu.textContent = open ? 'Close' : 'Menu';
     };
-
-    menu.addEventListener('click', () => {
-      setMenu(menu.getAttribute('aria-expanded') !== 'true');
+    menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+    links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { setMenu(false); menu.focus(); }
     });
-    links.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setMenu(false));
+    document.addEventListener('click', event => {
+      if (menu.getAttribute('aria-expanded') === 'true' && !links.contains(event.target) && !menu.contains(event.target)) setMenu(false);
     });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-        setMenu(false);
-        menu.focus();
-      }
-    });
-    document.addEventListener('click', (event) => {
-      if (menu.getAttribute('aria-expanded') === 'true' && !links.contains(event.target) && !menu.contains(event.target)) {
-        setMenu(false);
-      }
-    });
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 900 && menu.getAttribute('aria-expanded') === 'true') setMenu(false);
-    });
+    window.addEventListener('resize', () => { if (window.innerWidth > 900) setMenu(false); });
   }
-
-  document.querySelectorAll('[data-year]').forEach((element) => {
-    element.textContent = new Date().getFullYear();
-  });
+  document.querySelectorAll('[data-year]').forEach(element => { element.textContent = new Date().getFullYear(); });
 })();
 
-
-// Shared theme control for the portfolio and web-design page system.
+// Restore and operate the site-wide light/dark theme on every page using this script.
 (() => {
   const root = document.documentElement;
   const button = document.querySelector('button.theme');
   if (!button) return;
   let saved = null;
   try { saved = localStorage.getItem('theme'); } catch {}
-  const valid = saved === 'dark' || saved === 'light';
-  const preferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  root.dataset.theme = valid ? saved : preferred;
+  const preferred = window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  root.dataset.theme = saved === 'dark' || saved === 'light' ? saved : preferred;
   const sync = () => {
     const dark = root.dataset.theme === 'dark';
     button.setAttribute('aria-pressed', String(dark));
