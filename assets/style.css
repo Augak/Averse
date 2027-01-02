@@ -78,6 +78,7 @@ footer .legal{padding-bottom:3rem}
 nav.on{display:block}nav>ul{display:block}nav li{display:flex;flex-wrap:wrap;justify-content:space-between}.sub{position:static;width:100%;border:0;border-left:3px solid var(--peach)}nav a{padding:.6rem 0}}
 @media(max-width:900px){.split,.cols,.cols.four,.grid,.members,.story li,.posts a,.rows .row{grid-template-columns:1fr;gap:1.25rem}.hero{padding:4rem 0}section{padding:3rem 0}.stats{gap:1.5rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(min-width:1101px){nav li.escape-closed>.sub{display:none!important}}
 .towns{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;padding:0;list-style:none}.post h2{font-size:1.4rem;margin-top:2rem}
 footer .cols.four{grid-template-columns:repeat(5,1fr)}footer .legal a{display:inline}
 @media(max-width:900px){footer .cols.four{grid-template-columns:1fr}}
