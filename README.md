@@ -349,3 +349,13 @@ The GitHub Actions static-quality workflow and the two hosting deployments must 
 - Replaced the third-party QR-code image request with the repository-hosted WhatsApp group QR SVG. Footer QR and logo images now resolve from the shared script's detected site root, including nested pages.
 
 - The production copy step now excludes repository-only documentation, package manifests, the unused legacy site generator and Git metadata from `dist/`. Build verification fails if these developer-only files are accidentally published.
+
+
+## January 2027 transport security and clickjacking protection
+
+- Enabled Cloudflare **Always Use HTTPS** for the `averse.site` zone (confirmed live in zone settings). HTTP requests are redirected to HTTPS at the edge; HTTPS automatic rewrites are also enabled. The existing permanent `www` to apex redirect remains in place.
+- Raised the minimum TLS version from TLS 1.0 to **TLS 1.2**. TLS 1.3 remains enabled.
+- Enabled Cloudflare Strict Transport Security with a one-year max-age and `nosniff`; subdomain inclusion and preload remain disabled until every subdomain has been verified to support HTTPS.
+- Added `Content-Security-Policy: frame-ancestors 'self'` alongside `X-Frame-Options: SAMEORIGIN` to prevent framing by untrusted origins and mitigate clickjacking. The policy deliberately does not impose a restrictive `default-src` that could break the site's existing assets or forms.
+- Kept the existing JSON-LD syntax audit and documented that schema validation must be checked against the visible page content and Schema.org vocabulary; a valid JSON parse alone is not proof of rich-result eligibility.
+- Live configuration was read back from Cloudflare after the change. Recheck response headers and HTTP redirect chains after the Pages deployment; repository settings and Cloudflare zone settings are separate layers.
