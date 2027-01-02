@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const dist = join(process.cwd(), 'dist');
-const required = ['_redirects', '_headers', 'robots.txt', 'sitemap.xml', 'index.html', 'services.html', 'web-design.html', 'portfolio.html', 'products.html', 'pricing.html', 'about.html', 'contact.html', 'kastine-augak.html', 'moses-kamps.html', 'paul-byamukama.html'];
+const required = ['_redirects', '_headers', 'robots.txt', 'sitemap.xml', 'assets/css/style.css', 'index.html', 'services.html', 'web-design.html', 'portfolio.html', 'products.html', 'pricing.html', 'about.html', 'contact.html', 'kastine-augak.html', 'moses-kamps.html', 'paul-byamukama.html'];
 const missing = required.filter(file => !existsSync(join(dist, file)));
 if (missing.length) { console.error('Missing build files: ' + missing.join(', ')); process.exit(1); }
 const read = file => readFileSync(join(dist, file), 'utf8');
@@ -30,7 +30,9 @@ const checks = [
   [['/products.html /products 301','/products/somagpt.html /products/somagpt 301','/products/soma-analytics.html /products/soma-analytics 301','/products/jobora.html /products/jobora 301','/products/iverifyai.html /products/iverifyai 301'].every(rule => redirects.includes(rule)), 'legacy product URLs redirect directly to clean routes'],
   [read('products.html').includes('href="https://averse.site/products"') && ['somagpt','soma-analytics','jobora','iverifyai'].every(slug => read('products/'+slug+'.html').includes('href="https://averse.site/products/'+slug+'"')), 'product canonical URLs use clean routes'],
   [robots.includes('Sitemap: https://averse.site/sitemap.xml'), 'robots.txt advertises sitemap'],
-  [sitemap.includes('<urlset') && sitemap.includes('<loc>https://averse.site/services</loc>') && sitemap.includes('<loc>https://averse.site/portfolio</loc>'), 'XML sitemap includes core routes'],
+  [sitemap.includes('<urlset') && sitemap.includes('<loc>https://averse.site/services</loc>') && sitemap.includes('<loc>https://averse.site/portfolio</loc>') && sitemap.includes('<loc>https://averse.site/web-design</loc>'), 'XML sitemap includes services, portfolio and web-design routes'],
+  [['portfolio.html','web-design.html'].every(file => read(file).includes('href=\"assets/css/style.css\"') && read(file).includes('class=\"page-hero\"') && read(file).includes('class=\"section\"')), 'portfolio and web-design pages use the shared editorial stylesheet and page layout'],
+  [read('web-design.html').includes('Websites made for the people who use them') && read('web-design.html').includes('class=\"contact-band\"'), 'web-design page is generated with complete content and contact CTA'],
   [read('_headers').includes('Content-Type: text/plain') && read('_headers').includes('Content-Type: application/xml'), 'crawler resources have explicit MIME types'],
   [home.includes('<title>Averse | Web Design, Software &amp; AI Studio</title>') && home.includes('SiteNavigationElement'), 'homepage title and SiteNavigationElement schema'],
   [!home.includes('<summary>How do I start?</summary>') && !home.includes('How long does it take to build a website?'), 'duplicate homepage questions removed'],
