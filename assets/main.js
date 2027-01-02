@@ -46,15 +46,77 @@ const WHATSAPP_BUSINESS_GROUP_URL = 'https://chat.whatsapp.com/DRfy8Es1vZmEEKLu9
 const EMAIL = 'hello@averse.site';
 const waLink = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
-const burger = document.querySelector('.burger'), nav = document.querySelector('nav');
-if (burger && nav) burger.addEventListener('click', () => burger.setAttribute('aria-expanded', nav.classList.toggle('on')));
-document.querySelectorAll('.sub-t').forEach(b => b.addEventListener('click', () =>
-  b.setAttribute('aria-expanded', b.parentElement.classList.toggle('open'))));
-addEventListener('keydown', e => {
-  if (e.key !== 'Escape' || !nav) return;
-  nav.classList.remove('on'); document.querySelectorAll('li.open').forEach(li => li.classList.remove('open'));
-  document.activeElement.blur();
-});
+const burger = document.querySelector('.burger');
+const nav = burger?.closest('header')?.querySelector('nav');
+if (burger && nav) {
+  const mobileNav = () => window.matchMedia('(max-width: 1100px)').matches;
+  const setNavOpen = open => {
+    nav.classList.toggle('on', open);
+    burger.setAttribute('aria-expanded', String(open));
+  };
+  const closeSubmenus = (escapeItem = null) => {
+    nav.querySelectorAll('.sub-t').forEach(button => {
+      const item = button.closest('li');
+      item?.classList.remove('open');
+      button.setAttribute('aria-expanded', 'false');
+      if (item && item === escapeItem) item.classList.add('escape-closed');
+    });
+  };
+
+  burger.addEventListener('click', () => {
+    setNavOpen(burger.getAttribute('aria-expanded') !== 'true');
+  });
+  nav.querySelectorAll('.sub-t').forEach(button => button.addEventListener('click', () => {
+    const item = button.closest('li');
+    if (!item) return;
+    item.classList.remove('escape-closed');
+    const open = !item.classList.contains('open');
+    item.classList.toggle('open', open);
+    button.setAttribute('aria-expanded', String(open));
+  }));
+  nav.querySelectorAll('li').forEach(item => item.addEventListener('pointerenter', () => {
+    item.classList.remove('escape-closed');
+  }));
+  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    if (mobileNav() && burger.getAttribute('aria-expanded') === 'true') {
+      closeSubmenus();
+      setNavOpen(false);
+    }
+  }));
+  document.addEventListener('click', event => {
+    if (mobileNav() && burger.getAttribute('aria-expanded') === 'true' &&
+        !nav.contains(event.target) && !burger.contains(event.target)) {
+      closeSubmenus();
+      setNavOpen(false);
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (mobileNav() && burger.getAttribute('aria-expanded') === 'true') {
+      closeSubmenus();
+      setNavOpen(false);
+      burger.focus();
+      event.preventDefault();
+      return;
+    }
+    const activeItem = event.target.closest?.('.sub')?.parentElement || event.target.closest?.('li');
+    const hasSubmenu = activeItem?.querySelector(':scope > .sub');
+    const openItems = [...nav.querySelectorAll('li.open')];
+    const escapeItem = hasSubmenu ? activeItem : openItems.find(item => item.contains(event.target)) || openItems[0];
+    if (hasSubmenu || openItems.length) {
+      closeSubmenus(escapeItem);
+      const trigger = escapeItem?.querySelector(':scope > .sub-t');
+      trigger?.focus();
+      event.preventDefault();
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (!mobileNav() && burger.getAttribute('aria-expanded') === 'true') {
+      setNavOpen(false);
+      if (document.activeElement === burger) nav.querySelector('a')?.focus();
+    }
+  });
+}
 
 
 if (WHATSAPP_BUSINESS_GROUP_URL) document.querySelectorAll('a[data-wa], a.wa').forEach(a => {
@@ -126,13 +188,47 @@ document.querySelectorAll('.crs').forEach(c => {
   c.querySelector('[data-next]').onclick = () => go(1);
 });
 
-const themeBtn = document.querySelector('.theme'), root = document.documentElement;
-const setPressed = () => themeBtn?.setAttribute('aria-pressed', root.dataset.theme === 'dark');
-setPressed();
+let themeBtn = document.querySelector('.theme');
+const root = document.documentElement;
+if (!themeBtn && !document.querySelector('.menu') && !document.querySelector('.theme-toggle')) {
+  themeBtn = document.createElement('button');
+  themeBtn.type = 'button';
+  themeBtn.className = 'theme';
+  themeBtn.setAttribute('aria-label', 'Dark theme');
+  themeBtn.innerHTML = '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></svg>';
+  const burger = document.querySelector('.burger');
+  const headerWrap = document.querySelector('header .wrap');
+  const nav = document.querySelector('header nav');
+  if (burger) burger.insertAdjacentElement('afterend', themeBtn);
+  else if (headerWrap) headerWrap.append(themeBtn);
+  else if (nav) nav.append(themeBtn);
+  else {
+    themeBtn.classList.add('theme-floating');
+    document.body.append(themeBtn);
+  }
+}
+if (root.dataset.theme !== 'dark' && root.dataset.theme !== 'light') {
+  let saved;
+  try { saved = localStorage.getItem('theme'); } catch {}
+  root.dataset.theme = saved === 'dark' || saved === 'light' ? saved :
+    (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+}
+const themeColor = document.querySelector('meta[name="theme-color"]');
+const setThemeState = () => {
+  const dark = root.dataset.theme === 'dark';
+  themeBtn?.setAttribute('aria-pressed', String(dark));
+  if (themeBtn) {
+    const label = dark ? 'Use light theme' : 'Use dark theme';
+    themeBtn.setAttribute('aria-label', label);
+    themeBtn.title = label;
+  }
+  if (themeColor) themeColor.content = dark ? '#0b1322' : '#ffffff';
+};
+setThemeState();
 themeBtn?.addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   try { localStorage.setItem('theme', root.dataset.theme); } catch {}
-  setPressed();
+  setThemeState();
 });
 
 // Keep the homepage background still; no automatic image rotation.
