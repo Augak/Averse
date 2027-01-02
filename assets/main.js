@@ -46,15 +46,30 @@ const WHATSAPP_BUSINESS_GROUP_URL = 'https://chat.whatsapp.com/DRfy8Es1vZmEEKLu9
 const EMAIL = 'hello@averse.site';
 const waLink = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
-const burger = document.querySelector('.burger'), nav = document.querySelector('nav');
-if (burger && nav) burger.addEventListener('click', () => burger.setAttribute('aria-expanded', nav.classList.toggle('on')));
+const burger = document.querySelector('header .burger'), nav = document.querySelector('header nav');
+const setNavOpen = (open, restoreFocus = false) => {
+  if (!burger || !nav) return;
+  nav.classList.toggle('on', open);
+  burger.setAttribute('aria-expanded', String(open));
+  burger.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+  if (restoreFocus) burger.focus();
+};
+if (burger && nav) {
+  burger.addEventListener('click', () => setNavOpen(burger.getAttribute('aria-expanded') !== 'true'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setNavOpen(false)));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') {
+      setNavOpen(false, true);
+      document.querySelectorAll('li.open').forEach(li => li.classList.remove('open'));
+    }
+  });
+  document.addEventListener('click', e => {
+    if (burger.getAttribute('aria-expanded') === 'true' && !nav.contains(e.target) && !burger.contains(e.target)) setNavOpen(false);
+  });
+  addEventListener('resize', () => { if (innerWidth > 1100) setNavOpen(false); });
+}
 document.querySelectorAll('.sub-t').forEach(b => b.addEventListener('click', () =>
   b.setAttribute('aria-expanded', b.parentElement.classList.toggle('open'))));
-addEventListener('keydown', e => {
-  if (e.key !== 'Escape' || !nav) return;
-  nav.classList.remove('on'); document.querySelectorAll('li.open').forEach(li => li.classList.remove('open'));
-  document.activeElement.blur();
-});
 
 
 if (WHATSAPP_BUSINESS_GROUP_URL) document.querySelectorAll('a[data-wa], a.wa').forEach(a => {
@@ -127,7 +142,16 @@ document.querySelectorAll('.crs').forEach(c => {
 });
 
 const themeBtn = document.querySelector('.theme'), root = document.documentElement;
-const setPressed = () => themeBtn?.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+let savedTheme = null;
+try { savedTheme = localStorage.getItem('theme'); } catch {}
+const preferredTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+root.dataset.theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : preferredTheme;
+const setPressed = () => {
+  const dark = root.dataset.theme === 'dark';
+  themeBtn?.setAttribute('aria-pressed', String(dark));
+  themeBtn?.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  if (themeBtn) themeBtn.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
+};
 setPressed();
 themeBtn?.addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
