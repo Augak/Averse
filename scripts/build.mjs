@@ -16,6 +16,15 @@ for (const entry of readdirSync(root, { withFileTypes: true })) {
 const publicDir = join(root, 'public');
 if (existsSync(publicDir)) cpSync(publicDir, output, { recursive: true, force: true });
 
+// Keep crawler entry points at the deployment root even when the source is
+// reorganized between the repository root and public/ in a future build.
+for (const name of ['robots.txt', 'sitemap.xml']) {
+  const rootFile = join(root, name);
+  const publicFile = join(publicDir, name);
+  const source = existsSync(rootFile) ? rootFile : publicFile;
+  if (existsSync(source)) cpSync(source, join(output, name));
+}
+
 // Normalize the brand link on every generated HTML page so theme-specific logo
 // images remain decorative and the link exposes exactly one accessible name.
 function normalizeBrandLinks(directory) {
@@ -29,15 +38,17 @@ function normalizeBrandLinks(directory) {
     if (!entry.isFile() || extname(entry.name).toLowerCase() !== '.html') continue;
     const html = readFileSync(file, 'utf8');
     const normalized = html.replace(
-      /(<a\b(?=[^>]*\bclass=["'][^"']*\blogo\b[^"']*["'])[^>]*>)([\s\S]*?)(<\/a>)/gi,
+      /(<a\\b[^>]*>)([\\s\\S]*?)(<\\/a>)/gi,
       (whole, opening, contents, closing) => {
-        const link = /\baria-label=["']Averse home["']/i.test(opening)
+        const isBrandLink = /\\bclass=["'][^"']*(?:\\blogo\\b|footer-home-link)[^"']*["']|\\baria-label=["']Averse home["']/i.test(opening);
+        if (!isBrandLink) return whole;
+        const link = /\\baria-label=["']Averse home["']/i.test(opening)
           ? opening
           : opening.replace(/>$/, ' aria-label="Averse home">');
         const images = contents.replace(
-          /<img\b([^>]*?)\balt=(["'])[^"']*\2([^>]*)>/gi,
+          /<img\\b([^>]*?)\\balt=(["'])[^"']*\\2([^>]*)>/gi,
           (tag, before, quote, after) => {
-            const attrs = (before + ' ' + after).replace(/\saria-hidden=(["'])[^"']*\1/gi, '');
+            const attrs = (before + ' ' + after).replace(/\\saria-hidden=(["'])[^"']*\\1/gi, '');
             return '<img' + attrs + ' alt="" aria-hidden="true">';
           }
         );
